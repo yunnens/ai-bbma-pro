@@ -1,3 +1,4 @@
+const fs = require("node:fs");
 const token = process.env.TELEGRAM_BOT_TOKEN;
 const chat = process.env.TELEGRAM_CHAT_ID;
 
@@ -134,7 +135,29 @@ async function main(){
     signal="EARLY BUY READINESS";
   else if(m5.down && m5.pk>=90)
     signal="EARLY SELL READINESS";
+  const stateFile = "signal-state.json";
 
+  let previous = "WAIT";
+
+  if (fs.existsSync(stateFile)) {
+    previous = JSON.parse(
+      fs.readFileSync(stateFile, "utf8")
+    ).signal;
+  }
+
+  if (signal === "WAIT") {
+    fs.writeFileSync(
+      stateFile,
+      JSON.stringify({signal})
+    );
+    console.log("WAIT - No alert");
+    return;
+  }
+
+  if (signal === previous) {
+    console.log("Duplicate alert blocked");
+    return;
+  }
   let msg="AI BBMA PRO\nBTC/USD\n";
   msg+="Stochastic (3,3,3)\n";
   msg+="Levels: 90 / 6\n\n";
@@ -161,7 +184,7 @@ async function main(){
   );
 
   if(!r.ok) throw Error("Telegram delivery failed");
-
+console.log("Monitoring report sent");
   console.log("Monitoring report sent");
 }
 
