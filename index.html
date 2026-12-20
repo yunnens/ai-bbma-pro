@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101722">
-<title>AI BBMA PRO V1.9.5</title>
+<title>AI BBMA PRO V1.9.6</title>
 <style>
 :root{color-scheme:dark;--bg:#0b111a;--panel:#131d2a;--line:#273548;--text:#eaf1fa;--muted:#99adc3;--mint:#55d6b7;--red:#ff8990;--amber:#f5c66f;--blue:#81acff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{color:var(--mint)}.shell{max-width:1080px;margin:auto;padding:20px 15px max(28px,env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;height:40px;width:40px;border-radius:11px;background:#123a38;color:var(--mint);font-weight:900;font-size:15px;border:1px solid #28625a}.title{font-size:19px;font-weight:750;letter-spacing:-.5px;line-height:1.15}.sub{font-size:11px;color:var(--muted);margin-top:4px}.version{font-size:11px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--muted);white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;overflow:hidden}.market{padding:14px}.marketrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.symbol{font-size:16px;font-weight:750}.symbol small{display:block;color:var(--muted);font-size:11px;font-weight:500}.price{font-size:29px;font-weight:750;letter-spacing:-.9px;line-height:1.15;text-align:right}.label{font-size:11px;color:var(--muted);font-weight:600}.market-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:14px 0 10px}button,select,input[type=number],input[type=file]{border:1px solid #3a4b60;background:#1b293b;color:var(--text);border-radius:8px;padding:10px;min-height:42px;max-width:100%}button.primary{background:var(--mint);color:#092b26;font-weight:750;border-color:var(--mint)}button.secondary{color:var(--muted);font-weight:650}.statusline{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.dot{width:8px;height:8px;background:var(--amber);border-radius:50%;flex:none;margin-top:5px}.dot.green{background:var(--mint)}.dot.red{background:var(--red)}.dot.gray{background:#728398}.grid{display:grid;gap:12px;grid-template-columns:1fr}.grid .panel{margin:0}.hero{position:relative;border-top:3px solid var(--amber)}.hero[data-tone=green]{border-top-color:var(--mint)}.hero[data-tone=red]{border-top-color:var(--red)}.herohead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#233043;color:var(--muted);white-space:nowrap}.pill.green{color:var(--mint);background:#133b36}.pill.red{color:var(--red);background:#3e252f}.pill.amber{color:var(--amber);background:#383020}.decision{font-size:24px;line-height:1.15;letter-spacing:-.6px;margin:10px 0 8px;font-weight:800;color:var(--amber);overflow-wrap:anywhere}.green{color:var(--mint)}.red{color:var(--red)}.amber{color:var(--amber)}.reason{font-size:13px;color:#c6d2e0;min-height:18px;margin:0 0 14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric{border:1px solid var(--line);border-radius:9px;background:#101927;padding:9px 8px;min-width:0}.metric .value{font-weight:750;font-size:15px;margin-top:4px;overflow-wrap:anywhere}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}.sectionhead h2{font-size:15px;letter-spacing:-.2px;margin:0}.sectionhead .muted{font-size:11px;color:var(--muted)}.planzone{border-radius:10px;background:#101927;border:1px solid var(--line);padding:12px;margin-bottom:10px}.zoneval{font-size:20px;letter-spacing:-.4px;font-weight:750;margin:3px 0 0;overflow-wrap:anywhere}.planwatch{font-size:12px;color:var(--muted);margin-top:6px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.level strong{display:block;font-size:17px;letter-spacing:-.25px;margin-top:3px;overflow-wrap:anywhere}.level.entry{border-color:#3b806f;background:#142d2b}.note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.5}.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.checks li{display:flex;align-items:center;gap:7px;font-size:12px;border-bottom:1px solid #233143;padding:7px 0;min-width:0;color:#d7e2ed}.ico{width:17px;height:17px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:800;background:#343027;color:var(--amber)}.ico.ok{background:#153b35;color:var(--mint)}.progress{height:5px;overflow:hidden;border-radius:5px;background:#29384a;margin-bottom:10px}.progress span{display:block;height:100%;background:var(--mint);width:0;transition:width .25s}.table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.table th{font-size:10px;color:var(--muted);font-weight:650;text-align:left;padding:8px 3px;line-height:1.3}.table td{padding:10px 3px;border-top:1px solid var(--line);white-space:nowrap;letter-spacing:-.2px}.table th:nth-child(1){width:13%}.table th:nth-child(2){width:18%}.table th:nth-child(3),.table th:nth-child(4){width:24%}.table th:nth-child(5){width:21%;text-align:right}.table td:last-child{text-align:right}.tag{font-size:10px;font-weight:750;display:inline-block;padding:3px 6px;border-radius:5px;color:var(--muted);background:#243143}.tag.yes{color:var(--mint);background:#173935}.tag.no{color:var(--amber);background:#383020}.chartwrap{height:120px;border-radius:9px;background:#101927;overflow:hidden;position:relative}.chartwrap canvas{width:100%;height:100%;display:block}.emptychart{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;pointer-events:none}.volstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.volstats>div{background:#101927;border-radius:8px;padding:9px}.volstats strong{display:block;font-size:17px;margin-top:3px}details.panel{padding:0}details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;cursor:pointer;font-size:14px;font-weight:700}details summary::-webkit-details-marker{display:none}details summary::after{content:'+';font-size:19px;color:var(--muted);line-height:1}details[open] summary::after{content:'−'}details[open] summary{border-bottom:1px solid var(--line)}.detailbody{padding:14px 16px}.detailbody p{margin:0 0 10px;font-size:12px;color:#bdcbd9}.detailbody table{border-collapse:collapse;width:100%;font-size:11px}.detailbody td,.detailbody th{text-align:left;border-bottom:1px solid var(--line);padding:8px 2px;overflow-wrap:anywhere}.detailbody th{color:var(--muted)}.replayrow{display:flex;gap:8px;align-items:center;margin-top:10px}.replayrow input{width:100px}.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}.stack{margin-top:12px}.hidden{display:none!important}
@@ -56,11 +56,16 @@
 @media(max-width:360px){.tailTable{font-size:11px}.tailTable td:last-child{font-size:9px}.tailStats strong,.tailExtremes strong{font-size:15px}}
 
 .halfRow{background:#142b2b}.halfRef{display:block;color:var(--muted);font-size:9px;line-height:1;margin-top:2px}.halfScale{padding:10px;background:#101927;border:1px solid var(--line);border-radius:9px}.halfScale b{display:block;margin:4px 0 12px;font-size:14px}.halfTrack{height:7px;background:linear-gradient(90deg,#47796b,#58677a,#8a6267);position:relative;border-radius:6px;margin:6px 7px 8px}.halfTrack:before{content:'';position:absolute;left:50%;height:11px;top:-2px;width:1px;background:#d8e2ed}.halfTrack span{position:absolute;width:13px;height:13px;top:50%;transform:translate(-50%,-50%);border:2px solid #111923;background:#f5c66f;border-radius:50%;visibility:hidden}.halfScaleLabels{display:flex;justify-content:space-between;color:var(--muted);font-size:10px}
+
+/* V1.9.6: independent broker candle comparison. */
+.brokerQuick{display:flex;align-items:center;justify-content:space-between;gap:9px;border:1px solid var(--line);margin-top:10px;padding:8px 10px;border-radius:9px;background:#101927}
+.brokerQuick strong{font-size:11px;line-height:1.3;overflow-wrap:anywhere}.brokerQuick button{font-size:11px;min-height:32px;padding:5px 10px;flex:none}
+.brokerForm{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}.brokerForm label{display:block;min-width:0;color:var(--muted);font-size:11px}.brokerForm input,.brokerForm select{display:block;width:100%;margin-top:4px;font-size:16px;min-width:0}.brokerForm .wide{grid-column:1/-1}.brokerForm input[type=datetime-local]{border:1px solid #3a4b60;background:#1b293b;color:var(--text);border-radius:8px;padding:10px;min-height:42px}.brokerForm button{font-size:12px}.brokerCompare{width:100%;border-collapse:collapse;font-size:12px;table-layout:fixed}.brokerCompare td,.brokerCompare th{padding:8px 3px;text-align:right;border-bottom:1px solid var(--line);overflow-wrap:anywhere}.brokerCompare th{color:var(--muted);font-size:10px}.brokerCompare td:first-child,.brokerCompare th:first-child{text-align:left;width:18%}.brokerCompare .delta{font-size:11px}.brokerChart{margin-top:10px;background:#101927;border:1px solid var(--line);border-radius:9px;overflow:hidden}.brokerChart svg{width:100%;height:auto;display:block}.brokerChart:empty{display:none}.brokerActions{display:flex;gap:8px}.brokerActions>*{flex:1}.brokerWarning{border-color:#806432}.brokerWarning.red{border-color:#8a414c}
 </style>
 </head>
 <body>
 <main class="shell">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility monitor</div></div></div><span class="version">V1.9.5</span></header>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility monitor</div></div></div><span class="version">V1.9.6</span></header>
 <section class="panel market" aria-label="Market controls">
 <div class="marketrow"><div class="symbol" id="marketName">XAU/USD<small id="provider">Biquote · closed M5</small></div><div><div class="price" id="price">—</div><div class="label" style="text-align:right" id="priceTime">Last completed candle</div></div></div>
 <p id="liveQuote" class="note" style="margin:6px 0 8px">Live quote: awaiting provider.</p><div class="market-actions"><select id="symbol" aria-label="Market"><option>XAU/USD</option><option>BTC/USD</option></select><button class="primary" id="start">Start</button><button class="secondary" id="stop">Stop</button></div>
@@ -72,6 +77,7 @@
 <div class="decision" id="decision" role="status">WAIT</div><p class="reason" id="reason">Waiting for validated market data.</p>
 <div class="metrics"><div class="metric"><div class="label">Weekly trend</div><div class="value" id="bias">—</div></div><div class="metric"><div class="label">Trading session</div><div class="value" id="session">—</div></div><div class="metric"><div class="label">H4 overlap</div><div class="value" id="overlap">—</div></div></div>
 <div class="routeLine"><span id="routeType">Setup route: —</span><span id="routeSession">NY 10:30–16:00</span></div><div class="confirmstep" id="confirmStep" data-stage="wait"><span>Trigger confirmation</span><strong class="amber" id="confirmStage">WAIT</strong></div>
+<div class="brokerQuick"><div><div class="label">W1 source verification</div><strong id="brokerQuickStatus" class="amber">WAITING FOR DATA</strong></div><button type="button" id="brokerJump">Verify W1</button></div>
 <div class="signalstrip"><div><div class="label">Last confirmed signal</div><strong id="lastSignal">No confirmation recorded</strong></div><button id="sound" type="button" aria-pressed="false">Enable sound</button></div>
 </section>
 <section class="panel" id="plan">
@@ -100,6 +106,27 @@
 <table class="table"><thead><tr><th>TF</th><th>Previous</th><th>Body edge</th><th>Tail edge</th><th>Touch</th></tr></thead><tbody id="rows"></tbody></table>
 <p class="note" style="margin-top:9px">W0.5 is an optional half-week reference. It is not counted in the four required structure touches.</p>
 <p class="note" id="trendExplain">Previous completed candle. W1 sets the bias; W1 zone touch is not required.</p>
+<p class="note" id="structureSource">Candles are from the selected provider, not MT5.</p>
+</section>
+<section class="panel full" id="brokerEngine">
+<div class="sectionhead"><h2>W1 · MT5 / HFM verification</h2><span class="pill amber" id="brokerBadge">UNVERIFIED</span></div>
+<div class="tailSummary" id="brokerVerdictBox"><div class="label">Previous completed weekly candle</div><strong id="brokerVerdict" class="amber">WAITING FOR DATA</strong><p id="brokerReason">Compare the same completed week from the provider and your broker.</p><p id="brokerCoverage">Source weekly coverage: —</p></div>
+<div class="volstats"><div><span class="label" id="brokerSourceLabel">Provider W1</span><strong id="brokerSourceDir">—</strong></div><div><span class="label">HFM / MT5 W1 (manual)</span><strong id="brokerManualDir">—</strong></div></div>
+<p class="note" id="brokerSourcePeriod">Provider week: —</p><p class="note" id="brokerManualPeriod">MT5 week: not entered</p>
+<div class="brokerChart" id="brokerChart" role="img" aria-label="Previous weekly source and manually entered MT5 candle comparison"></div>
+<table class="brokerCompare" aria-label="Weekly OHLC comparison"><thead><tr><th>Price</th><th>Provider</th><th>MT5</th><th>Difference %</th></tr></thead><tbody id="brokerRows"></tbody></table>
+<div class="brokerForm">
+<label class="wide">Verification mode<select id="brokerPolicy"><option value="require">Require matching HFM W1 before signals</option><option value="compare">Provider monitoring · block entered conflicts</option></select></label>
+<label class="wide">Previous completed MT5 W1 opening time (selected broker clock)<input id="brokerDate" type="datetime-local" step="60" aria-label="MT5 previous weekly candle opening time"></label>
+<button class="wide" id="brokerCopyDate" type="button">Use provider week start (check MT5 first)</button>
+<label>MT5 Open<input id="brokerO" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="Open"></label>
+<label>MT5 High<input id="brokerH" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="High"></label>
+<label>MT5 Low<input id="brokerL" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="Low"></label>
+<label>MT5 Close<input id="brokerC" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="Close"></label>
+<div class="brokerActions wide"><button class="primary" type="button" id="brokerSave">Compare &amp; save</button><button type="button" id="brokerClear">Clear MT5 reference</button></div>
+</div>
+<p id="brokerFormMessage" class="note" role="status">In MT5, use W1 crosshair on the previous closed candle to read its opening time and OHLC.</p>
+<p class="note">Same week, same body direction and each OHLC difference ≤0.10% of the entered MT5 price is a comparison pass (experimental tolerance, not exact feed matching). Any direction, date or price conflict blocks new live confirmations. A new week requires a new reference. No direct HFM connection: MT5 values are stored on this device and never substitute for provider trading prices. Historical replay is unchanged.</p>
 </section>
 <section class="panel full" id="halfEngine">
 <div class="sectionhead"><h2>W0.5 · Half-week trend &amp; range</h2><span class="pill" id="halfMode">ADVISORY</span></div>
@@ -141,9 +168,9 @@
 <p id="testStatus" class="note" role="status">No comparison run.</p><div id="testResults" class="testResults"></div>
 <p class="note">Exploratory signal study only. Entry assumed at following candle open; exits use frozen illustrative SL and 2R based on simulated fill, through next 12 candles. Both-hit candles counted SL-first; missing candles, no next open or invalid risk unresolved. Spread, fees and slippage excluded. Not a validated trading backtest.</p>
 </div></details>
-<details class="panel"><summary>Trading formula &amp; limitations</summary><div class="detailbody"><p>W1 previous completed candle sets direction. D1/H12/H8/H4 previous candle body or tail zones: at least two touches and H4 BBMA overlap. H1 narrows the area; M15 reversal and M5 momentum, reversal or base retest provide conditional timing. NY weekday window: 10:30–16:00 by default; broader optional modes are available in Intel settings.</p><p>BB20 (2 deviations), LWMA5/10, EMA50+5 and EMA200 (when available). M5 classic strong-body threshold ≥2× preceding 20-candle mean (Adaptive can change it); sudden volatility ≥3×. Pattern labels are simplified candidates. V1.8 adds M5 market-phase, compression, adaptive threshold and directional false-breakout analysis, plus a frozen ATR extension guard. Quality is a diagnostic count, not a probability.</p><p>Full H1/M15/M5 readiness locks the M5 high (buy) or low (sell). A later completed M5 must close beyond it within three consecutive candles in Classic/Strict, or six in Balanced, while direction, structure, M15 readiness, session and data remain valid. Invalidation or missed candles cancels the setup. Replay has no live alert.</p><p>V1.9.5 W0.5 is an advisory reference derived from existing hourly and closed M5 bars. The previous three contiguous, validated half-weeks are compared for progression or range overlap. Live previews do not change any confirmation rules.</p><p>V1.9.4 Dynamic tail detection compares each prior high/low and body edge with the observed developing candle. It uses the same candle boundaries and source as the existing popup. Tail/recovery states are advisory only and do not enter historical signal comparisons or alter the original rules.</p><p>Unvalidated rule-based signals, not profit probabilities. No automatic orders or guaranteed fills. Illustrative SL/TP omit spread and slippage.</p></div></details>
+<details class="panel"><summary>Trading formula &amp; limitations</summary><div class="detailbody"><p>W1 previous completed candle sets direction. D1/H12/H8/H4 previous candle body or tail zones: at least two touches and H4 BBMA overlap. H1 narrows the area; M15 reversal and M5 momentum, reversal or base retest provide conditional timing. NY weekday window: 10:30–16:00 by default; broader optional modes are available in Intel settings.</p><p>BB20 (2 deviations), LWMA5/10, EMA50+5 and EMA200 (when available). M5 classic strong-body threshold ≥2× preceding 20-candle mean (Adaptive can change it); sudden volatility ≥3×. Pattern labels are simplified candidates. V1.8 adds M5 market-phase, compression, adaptive threshold and directional false-breakout analysis, plus a frozen ATR extension guard. Quality is a diagnostic count, not a probability.</p><p>Full H1/M15/M5 readiness locks the M5 high (buy) or low (sell). A later completed M5 must close beyond it within three consecutive candles in Classic/Strict, or six in Balanced, while direction, structure, M15 readiness, session and data remain valid. Invalidation or missed candles cancels the setup. Replay has no live alert.</p><p>V1.9.6 compares the previous weekly provider candle against the manually entered MT5 OHLC for the same opening time. The live verification guard never replaces provider data or changes the W0.5 reference, checklist, or historical strategy study.</p><p>V1.9.5 W0.5 is an advisory reference derived from existing hourly and closed M5 bars. The previous three contiguous, validated half-weeks are compared for progression or range overlap. Live previews do not change any confirmation rules.</p><p>V1.9.4 Dynamic tail detection compares each prior high/low and body edge with the observed developing candle. It uses the same candle boundaries and source as the existing popup. Tail/recovery states are advisory only and do not enter historical signal comparisons or alter the original rules.</p><p>Unvalidated rule-based signals, not profit probabilities. No automatic orders or guaranteed fills. Illustrative SL/TP omit spread and slippage.</p></div></details>
 </div>
-<footer class="footer">Closed-candle signals · Half-week reference · V1.9.5</footer>
+<footer class="footer">Closed-candle signals · W1 broker verification · V1.9.6</footer>
 </main>
 <div id="frameOverlay" class="frameOverlay hidden">
 <section id="frameViewer" class="frameViewer" role="dialog" aria-modal="true" aria-labelledby="viewerHeading">
@@ -153,6 +180,8 @@
  <p class="note" id="frameLiveNote">Developing candle preview is separate from the completed M5 scan.</p><div class="frameBoundaries" style="margin-top:10px">
    <div><span class="label">Previous body edge</span><strong id="frameBodyEdge">—</strong><small id="frameBodyRole">—</small></div><div><span class="label">Previous tail edge</span><strong id="frameTailEdge">—</strong><small id="frameTailRole">—</small></div>
  </div>
+<div class="tailPopup hidden" id="frameBroker"><h4>W1 broker reference</h4><p id="frameBrokerStatus" class="note"></p><div class="brokerChart" id="frameBrokerChart"></div><p class="note">The main chart above uses provider candles. Close this popup and tap Verify W1 to enter the completed MT5 candle.</p></div>
+<div class="tailPopup hidden" id="frameHalfNote"><h4>Half-week versus weekly</h4><p class="note">A green W0.5 can occur inside a red W1 because they use different opening prices and time windows. Half-week color does not override the weekly bias. These are provider candles, not HFM quotes.</p></div>
 <div class="tailPopup"><h4>Actual tail comparison</h4><div class="tailExtremes">
  <div><span class="label">Previous → observed low</span><strong id="frameActualLow">—</strong><small id="frameLowCompare">—</small></div>
  <div><span class="label">Previous → observed high</span><strong id="frameActualHigh">—</strong><small id="frameHighCompare">—</small></div></div>
@@ -516,8 +545,8 @@ function captureFrames({sets,end,fresh,q,half}){
  for(const s of sets){const minute=tf.find(v=>v[0]===s.name)[1];next[s.name]={name:s.name,minute,p:copyCandle(s.p),cur:copyCandle(s.cur),bias:q.bias,edge:s.edge,tail:s.tail,hit:!!s.hit,structural:true,observedClosed:false}}
  next['W0.5']=half;frameSnapshots=next;frameMeta={symbol:$('symbol').value,end,fresh,live:liveMode,bias:q.bias,h4:q.h4,m5Trigger:q.trigger,scanClose:chartData.at(-1)?.c};frameLoading=false;if(frameOpen)renderFrameViewer()
 }
-function clearFrameSnapshots(){frameSnapshots={};frameMeta=null;frameLoading=false;renderTailEngine();if(frameOpen)renderFrameViewer()}
-function setFrameLoading(){frameLoading=true;renderTailEngine();if(frameOpen)renderFrameViewer()}
+function clearFrameSnapshots(){frameSnapshots={};frameMeta=null;frameLoading=false;brokerAudit=null;renderBrokerComparison();renderTailEngine();if(frameOpen)renderFrameViewer()}
+function setFrameLoading(){frameLoading=true;renderBrokerComparison();renderTailEngine();if(frameOpen)renderFrameViewer()}
 function zoneForFrame(v){return v?.p&&v.bias&&Number.isFinite(v.edge)&&Number.isFinite(v.tail)?{lo:Math.min(v.edge,v.tail),hi:Math.max(v.edge,v.tail)}:null}
 function explainFrameTouch(v){
  const zone=zoneForFrame(v),p=v?.p,c=v?.cur;
@@ -598,7 +627,7 @@ function renderTailEngine(now=Date.now()){
  const assessed=tailAssessment(rows,bias);
  const verdict=!meta?{title:'WAITING FOR DATA',reason:'Comparing previous and developing candle structure.',tone:'amber'}:stale?{title:'STALE DATA — REFERENCE ONLY',reason:'The last M5 scan is no longer fresh. No current directional conclusion.',tone:'amber'}:assessed;
  put('tailConclusion',verdict.title);$('tailConclusion').className=verdict.tone;
- put('tailReason',verdict.reason);
+ put('tailReason',verdict.reason+(meta?.live&&$('brokerQuickStatus').textContent!=='W1 COMPARISON PASS'?' Provider-only directional reference; see W1 verification.':''));
  const mode=!meta?'ADVISORY':stale?'STALE':!meta.live?'REPLAY':frameLoading?'UPDATING':rows.some(x=>x.preview)?'LIVE PREVIEW':'SCAN';
  put('tailMode',mode);$('tailMode').className='pill '+(stale?'amber':rows.some(x=>x.preview)?'green':'');
  const count=(x,n)=>x.total?x.bull+' bull · '+x.bear+' bear'+(x.doji?' · '+x.doji+' doji':''):'—';
@@ -733,7 +762,7 @@ function frameRole(v){
 }
 function renderFrameViewer(){
  const v=frameSnapshots[selectedFrame],info=explainFrameTouch(v),zone=zoneForFrame(v),preview=makeLivePreview(v);
- put('viewerHeading',selectedFrame+' · '+frameNames[selectedFrame]+' chart');put('viewerMarket',(frameMeta?.symbol||$('symbol').value)+(frameMeta?' · '+(frameMeta.bias>0?'Weekly BUY':frameMeta.bias<0?'Weekly SELL':'No bias'):''));
+ put('viewerHeading',selectedFrame+' · '+frameNames[selectedFrame]+' chart');put('viewerMarket',(frameMeta?.symbol||$('symbol').value)+(frameMeta?' · '+(frameMeta.live?sourceName(frameMeta.symbol):'Replay')+' · '+(frameMeta.bias>0?'W1 BUY':frameMeta.bias<0?'W1 SELL':'No bias'):''));
  put('viewerStamp',frameMeta?(frameLoading?'Updating · last scan ':!frameMeta.fresh?'STALE · ':frameMeta.live?'As of ':'REPLAY · ')+mytime(frameMeta.end):(frameLoading?'Updating market data':'No validated data'));
  put('viewerTouch',(frameMeta?.live?'SCAN · ':'')+info.badge);$('viewerTouch').className='pill '+(info.kind==='yes'?'green':info.kind==='no'?'amber':'');
  put('frameBodyEdge',fmt(v?.edge));put('frameTailEdge',fmt(v?.tail));
@@ -747,6 +776,9 @@ function renderFrameViewer(){
  const ohlc=x=>x?'O '+fmt(x.o)+' · H '+fmt(x.h)+' · L '+fmt(x.l)+' · C '+fmt(x.c):'—';
  put('frameOHLC',pv?'Previous OHLC: '+ohlc(pv)+(cv?' | '+(preview.view.preview?'Developing (observed)':'Current scan')+': '+ohlc(cv):''):'');
  put('frameLiveNote',preview.note);renderFrameTail(preview);
+ $('frameBroker').classList.toggle('hidden',selectedFrame!=='W1');$('frameHalfNote').classList.toggle('hidden',selectedFrame!=='W0.5');
+ if(selectedFrame==='W1'){const source=sourceName(frameMeta?.symbol||$('symbol').value),b=brokerStored(frameMeta?.symbol||$('symbol').value);const a=frameMeta?assessBroker(pv,b,frameMeta.end,frameMeta.symbol,brokerPolicy(frameMeta.symbol),brokerAudit,frameMeta.live):null;put('frameBrokerStatus',a?a.label+' · '+a.reason:'Awaiting W1 data.');$('frameBrokerChart').innerHTML=frameMeta?.live?brokerCompareSVG(pv,b,source):'';}
+
 }
 function safeText(v){return String(v).replace(/[&<>"']/g,k=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[k]))}
 function makeFrameChart(v){
@@ -796,6 +828,101 @@ function makeFrameChart(v){
  parts.push('</svg>');return parts.join('');
 }
 
+
+// V1.9.6 — independent, manual HFM reference. Never mutate actual OHLC or weekly bias.
+const BROKER_TOL=.001, brokerFields=['o','h','l','c'], brokerLabels={o:'Open',h:'High',l:'Low',c:'Close'};
+let brokerReferences={},brokerPolicies={},brokerAudit=null;
+try{const r=JSON.parse(localStorage.getItem('bbma-v196-broker')||'{}');if(r&&typeof r==='object'){brokerReferences=r.references||{};brokerPolicies=r.policies||{}}}catch(_){}
+function brokerPolicy(symbol){return ['require','compare'].includes(brokerPolicies[symbol])?brokerPolicies[symbol]:symbol==='BTC/USD'?'require':'compare'}
+function sourceName(symbol){return symbol==='BTC/USD'?'Coinbase':'Biquote'}
+function brokerFmt(x){return Number.isFinite(x)?x.toLocaleString('en-US',{useGrouping:false,minimumFractionDigits:2,maximumFractionDigits:6}):'—'}
+function brokerDir(x){return !x?'—':x.c>x.o?'BULLISH':x.c<x.o?'BEARISH':'DOJI'}
+function brokerTone(x){return !x?'':x.c>x.o?'green':x.c<x.o?'red':''}
+function validBrokerBar(x){return !!(x&&typeof x==='object'&&[x.t,x.o,x.h,x.l,x.c].every(Number.isFinite)&&x.l>0&&x.h>=Math.max(x.o,x.c)&&x.l<=Math.min(x.o,x.c)&&x.h>=x.l)}
+function brokerStored(symbol){const x=brokerReferences[symbol];return validBrokerBar(x)?x:null}
+function saveBrokerStorage(){try{localStorage.setItem('bbma-v196-broker',JSON.stringify({references:brokerReferences,policies:brokerPolicies}));return true}catch(_){return false}}
+function wallDate(t,mode=clockMode){return Number.isFinite(t)?new Date(t+offsetHours(t,mode)*60*MIN).toISOString().slice(0,16):''}
+function parseBrokerDate(value,mode=clockMode){
+ if(!/^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}$/.test(value))return NaN;
+ const w=Date.parse(value+':00Z');if(!Number.isFinite(w))return NaN;
+ const t=wallToUTC(w,mode);return wallDate(t,mode)===value?t:NaN
+}
+function weeklyCoverage(p,end,symbol,hourly,m5){
+ if(!p||!validBrokerBar(p))return {ok:false,detail:'No valid completed provider week.'};
+ const current=bucket(end,10080),expectedStart=bucket(current-1,10080),finish=bucketEnd(p.t,10080);
+ if(p.t!==expectedStart||finish!==current)return {ok:false,detail:'Provider W1 is not the immediately preceding calendar week.'};
+ if(symbol!=='BTC/USD')return {ok:true,detail:'Previous calendar week found. Gold session gaps are not independently validated.'};
+ const H=60*MIN,firstFull=m5.length?bucket(m5[0].t+59*MIN,60):Infinity;
+ const hset=new Set(hourly.filter(x=>!x.open&&x.t+H<=end).map(x=>x.t)),
+       mset=new Set(m5.filter(x=>!x.open&&x.t+5*MIN<=end).map(x=>x.t));
+ let count=0,expected=0;
+ for(let t=p.t;t<finish;t+=H){expected++;if(t<firstFull?hset.has(t):Array.from({length:12},(_,i)=>t+i*5*MIN).every(z=>mset.has(z)))count++}
+ return {ok:count===expected&&expected>0,detail:count+'/'+expected+' hourly equivalents covered in the previous BTC week.'}
+}
+function assessBroker(p,b,end,symbol,policy,coverage,live=true){
+ const result=(label,reason,tone,block,extra={})=>({label,reason,tone,block,...extra});
+ if(!live)return result('REPLAY · PROVIDER ONLY','Manual HFM reference is not applied to historical replay.','',false);
+ if(!p||!validBrokerBar(p))return result('WAITING FOR W1','A valid completed provider candle is required.','amber',true);
+ if(!coverage?.ok)return result('W1 COVERAGE ISSUE',coverage?.detail||'Weekly source coverage is unavailable.','red',true);
+ if(!b)return result(policy==='require'?'HFM W1 REQUIRED':'PROVIDER ONLY · UNVERIFIED',policy==='require'?'Enter the previous completed HFM W1 OHLC and opening time to allow new live confirmations.':'Provider monitoring continues. The HFM candle has not been checked.','amber',policy==='require');
+ if(b.t!==p.t)return result('W1 PERIOD MISMATCH','MT5 and provider opening times differ, or the saved week has expired. Enter the same previous closed MT5 W1.','red',true);
+ const differences=brokerFields.map(k=>({k,delta:p[k]-b[k],pct:100*Math.abs(p[k]-b[k])/b[k]})),priceConflict=differences.some(x=>x.pct>BROKER_TOL*100+1e-10);
+ if(brokerDir(p)!==brokerDir(b))return result('W1 DIRECTION CONFLICT',sourceName(symbol)+' shows '+brokerDir(p)+'; HFM shows '+brokerDir(b)+'. New confirmations blocked. Neither candle is recolored.','red',true,{differences,sameWeek:true});
+ if(priceConflict)return result('W1 PRICE MISMATCH','Weekly candle colors agree, but at least one OHLC price differs by more than 0.10%. New confirmations blocked.','red',true,{differences,sameWeek:true});
+ return result('W1 COMPARISON PASS','Same opening time and candle direction, with all OHLC differences within 0.10%. Other entry conditions still apply.','green',false,{differences,sameWeek:true});
+}
+function brokerCompareSVG(p,b,source){
+ if(!validBrokerBar(p)||!validBrokerBar(b)||p.t!==b.t)return '';
+ const low=Math.min(p.l,b.l),high=Math.max(p.h,b.h),span=Math.max(high-low,high*.00001),y=z=>147-(z-low+span*.08)/(span*1.16)*106;
+ const line=(x,z)=>'<line x1="8" x2="312" y1="'+z.toFixed(2)+'" y2="'+z.toFixed(2)+'" stroke="#314054" stroke-dasharray="4 4"/>';
+ function candle(v,x,label){
+  const color=brokerTone(v)==='green'?'#55d6b7':brokerTone(v)==='red'?'#ff8990':'#c3cedb',top=Math.min(y(v.o),y(v.c)),height=Math.max(1.5,Math.abs(y(v.o)-y(v.c)));
+  return '<text x="'+x+'" y="15" fill="#a5b6ca" font-size="10" text-anchor="middle">'+label+'</text><text x="'+x+'" y="30" fill="'+color+'" font-size="11" font-weight="700" text-anchor="middle">'+brokerDir(v)+'</text><line x1="'+x+'" y1="'+y(v.h).toFixed(2)+'" x2="'+x+'" y2="'+y(v.l).toFixed(2)+'" stroke="'+color+'" stroke-width="2.5"/><rect x="'+(x-23)+'" y="'+top.toFixed(2)+'" width="46" height="'+height.toFixed(2)+'" fill="'+color+'"/><text x="'+x+'" y="163" fill="#eaf1fa" text-anchor="middle" font-size="10">C '+brokerFmt(v.c)+'</text>'
+ }
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 173" font-family="system-ui,sans-serif"><rect width="320" height="173" fill="#101927"/>'+line(0,y(high))+line(0,y(low))+candle(p,80,source)+candle(b,240,'HFM · manual')+'</svg>'
+}
+function renderBrokerComparison(){
+ const symbol=$('symbol').value,p=frameSnapshots.W1?.p,b=brokerStored(symbol),meta=frameMeta,source=sourceName(symbol);
+ const audit=meta?assessBroker(p,b,meta.end,symbol,brokerPolicy(symbol),brokerAudit,meta.live):{label:'WAITING FOR W1',reason:'Waiting for a validated provider candle.',tone:'amber',block:true};
+ const oldScan=!!(meta?.live&&(frameLoading||!meta.fresh||Date.now()-meta.end>=10*MIN||Date.now()<meta.end));
+ const label=oldScan?'UPDATING / STALE W1':audit.label,tone=oldScan?'amber':audit.tone;
+ put('brokerQuickStatus',label);$('brokerQuickStatus').className=tone;put('brokerBadge',oldScan?'WAIT':audit.block?'BLOCKED':audit.label==='W1 COMPARISON PASS'?'PASS':'REFERENCE');$('brokerBadge').className='pill '+tone;
+ put('brokerVerdict',label);$('brokerVerdict').className=tone;put('brokerReason',oldScan?'Last scan shown for reference. Waiting for fresh data. '+audit.reason:audit.reason);
+ $('brokerVerdictBox').className='tailSummary '+(audit.block?'brokerWarning ':'')+tone;
+ put('brokerCoverage',brokerAudit?.detail||'Source weekly coverage: awaiting live scan.');
+ put('brokerSourceLabel',source+' W1 (closed)');put('brokerSourceDir',brokerDir(p));$('brokerSourceDir').className=brokerTone(p);
+ put('brokerManualDir',brokerDir(b));$('brokerManualDir').className=brokerTone(b);
+ put('brokerSourcePeriod',p?'Provider week: '+brokerTime(p.t)+' → '+brokerTime(bucketEnd(p.t,10080)):'Provider week: —');
+ put('brokerManualPeriod',b?'MT5 entered week: '+brokerTime(b.t)+' · manual reference':'MT5 week: not entered');
+ $('brokerChart').innerHTML=brokerCompareSVG(p,b,source);
+ $('brokerRows').innerHTML=brokerFields.map(k=>{let d=p&&b&&p.t===b.t?100*Math.abs(p[k]-b[k])/b[k]:NaN;return '<tr><td>'+brokerLabels[k]+'</td><td>'+brokerFmt(p?.[k])+'</td><td>'+brokerFmt(b?.[k])+'</td><td class="delta '+(Number.isFinite(d)&&d>BROKER_TOL*100+1e-10?'red':'')+'">'+(Number.isFinite(d)?d.toFixed(3)+'%':'—')+'</td></tr>'}).join('');
+ put('structureSource',(meta&&!meta.live?'Replay CSV':source+' prices')+' · '+clockDescription(meta?.end||Date.now())+' · '+label+'. W1 color is based on its own open/close.');
+ $('brokerCopyDate').disabled=!p||!meta?.live;
+}
+function loadBrokerForm(){
+ const symbol=$('symbol').value,b=brokerStored(symbol);$('brokerPolicy').value=brokerPolicy(symbol);$('brokerDate').value=b?wallDate(b.t):'';
+ for(const k of brokerFields)$('broker'+k.toUpperCase()).value=b?String(b[k]):'';
+ put('brokerFormMessage','In MT5, open W1 and use the crosshair on the previous completed candle. Enter its opening time and OHLC.');
+}
+function brokerChanged(message){
+ const stored=saveBrokerStorage();resetConfirmation();lastCancelledAt=frameMeta?.end??null;
+ put('brokerFormMessage',message+(stored?'':' · Device storage unavailable; this reference lasts only until reload.'));
+ if(running&&liveMode&&!activeController&&frameMeta?.live&&data.length>=25&&frameMeta.symbol===$('symbol').value){analyze()}else{renderBrokerComparison();if(frameOpen)renderFrameViewer()}
+}
+function initBroker(){
+ $('brokerJump').onclick=()=>{if(frameOpen)closeFrame();$('brokerEngine').scrollIntoView({behavior:'smooth',block:'start'})};
+ $('brokerCopyDate').onclick=()=>{const p=frameSnapshots.W1?.p;if(p&&frameMeta?.live){$('brokerDate').value=wallDate(p.t);put('brokerFormMessage','Provider opening time copied. Confirm it against the MT5 crosshair before saving.')}};
+ $('brokerPolicy').onchange=()=>{brokerPolicies[$('symbol').value]=$('brokerPolicy').value;brokerChanged('Verification mode changed. Any armed setup was cancelled.')};
+ $('brokerSave').onclick=()=>{
+  const date=$('brokerDate').value,t=parseBrokerDate(date),values=Object.fromEntries(brokerFields.map(k=>[k,Number($('broker'+k.toUpperCase()).value)])),b={t,...values};
+  if(!date||brokerFields.some(k=>!$('broker'+k.toUpperCase()).value.trim())||!validBrokerBar(b)){put('brokerFormMessage','Invalid candle: enter opening time, four positive prices, high ≥ open/close and low ≤ open/close. Nothing saved.');return}
+  if(t>=bucket(Date.now(),10080)){put('brokerFormMessage','Select a completed weekly candle, not the developing or future week. Nothing saved.');return}
+  brokerReferences[$('symbol').value]=b;brokerChanged('Manual MT5 reference saved for this symbol. Check the verdict above. Any armed setup was cancelled.');
+ };
+ $('brokerClear').onclick=()=>{delete brokerReferences[$('symbol').value];loadBrokerForm();brokerChanged('Manual reference cleared. Verification mode still applies.')};
+ loadBrokerForm()
+}
+
 function analyze(){
  const a=data.slice(0,Math.max(0,Math.min(data.length,+$('idx').value||data.length)));if(a.length<25){resetConfirmation();resetAnalysis();setDecision('WAIT — INSUFFICIENT DATA','At least 25 completed M5 candles are required.');return}
  const x=a.at(-1),end=x.t+5*MIN,now=Date.now(),fresh=!liveMode||(now>=end&&now-end<10*MIN),session=parts(liveMode?now:end),barSession=parts(end),active=sessionAllowed(session,settings,$('symbol').value)&&sessionAllowed(barSession,settings,$('symbol').value);showPrice(a);put('mode',liveMode?'LIVE SCAN':'HISTORICAL REPLAY');
@@ -806,10 +933,12 @@ function analyze(){
  const half=halfFrame(liveMode?(liveSets?.['W0.5']||[]):halfWeekBars([],a,end,$('symbol').value),end,bias);
  renderSmart(smart,liveMode&&!fresh);
  $('rows').innerHTML=sets.map(s=>'<tr data-tf="'+s.name+'" tabindex="0" aria-haspopup="dialog"><td><b>'+s.name+'</b></td><td class="'+(s.direction==='Bull'?'green':s.direction==='Bear'?'red':'')+'">'+s.direction+'</td><td>'+fmt(s.edge)+'</td><td>'+fmt(s.tail)+'</td><td><span class="tag '+(s.hit?'yes':'no')+'">'+(!s.p||!bias?'—':s.hit?'YES':'NO')+'</span></td></tr>'+ (s.name==='W1'?halfRow(half):'')).join('');
- captureFrames({sets,end,fresh,q,half});
+ brokerAudit=liveMode?weeklyCoverage(sets[0].p,end,$('symbol').value,cache?.h||[],a):null;
+ const audit=assessBroker(sets[0].p,brokerStored($('symbol').value),end,$('symbol').value,brokerPolicy($('symbol').value),brokerAudit,liveMode);
+ captureFrames({sets,end,fresh,q,half});renderBrokerComparison();
  $('indRows').innerHTML=sets.map(s=>'<tr><td>'+s.name+'</td><td>'+fmt(s.ind.mid)+'</td><td>'+fmt(s.e50)+'</td><td>'+fmt(s.e200)+'</td><td>'+s.closed.length+'/200</td></tr>').join('');
  setChecks(checks);
- color('bias',side,bias>0?'green':bias<0?'red':'');color('session',active?'OPEN':'CLOSED',active?'green':'amber');put('routeSession',sessionLabel(settings,$('symbol').value));put('routeType','Setup route: '+(q.route||'Waiting'));color('overlap',h4?'YES':'NO',h4?'green':'amber');put('touchCount',hits+' / 4 touched');
+ color('bias',side+(liveMode?' · source':''),bias>0?'green':bias<0?'red':'');color('session',active?'OPEN':'CLOSED',active?'green':'amber');put('routeSession',sessionLabel(settings,$('symbol').value));put('routeType','Setup route: '+(q.route||'Waiting'));color('overlap',h4?'YES':'NO',h4?'green':'amber');put('touchCount',hits+' / 4 touched');
  const trendText=!bias?'No weekly directional body yet.':smart.conflicts>=3?side+' weekly bias, but '+smart.conflicts+'/'+smart.available+' intermediate candles oppose it. Possible pullback or reversal; '+side+' only after zone and lower-timeframe confirmation.':smart.aligned>=3?side+' weekly bias with supporting intermediate candle bodies. Direction still requires entry confirmation.':side+' weekly bias with mixed intermediate candle bodies. Wait for setup alignment.';
  put('trendExplain',trendText+' W1 touch is optional.');put('ratio',fmt(ratio)+'×');put('trigger',trigger||'Waiting');put('volTag',ratio>=3?'SUDDEN MOVE':ratio>=smart.threshold?'STRONG':'NORMAL');$('volTag').className='pill '+(ratio>=3?'red':ratio>=smart.threshold?'amber':'');
  put('clock','Last closed M5: '+mytime(end)+' · NY '+barSession.time+' · '+new Date(end).toISOString());put('history',historyOK?'Full EMA200 history available.':'Core requires 20 per structural TF; some EMA200 history is unavailable and optional.');
@@ -819,6 +948,7 @@ function analyze(){
  put('h1detail','H1: '+h.length+' candles · M15: '+m.length+' candles. H1 MA5 / MA10: '+fmt(levels[0])+' / '+fmt(levels[1])+'. BB mid / outer: '+fmt(levels[2])+' / '+fmt(levels[3])+'. EMA50: '+fmt(levels[4])+'. H1 overlap: '+(inside.length?'YES':'NO')+' · H1 touch: '+(touched?'YES':'NO')+' · M15 readiness: '+(rev?q.m15.kind:'WAIT')+'.');
  let state,reason,tone='amber';
  if(!fresh){state='STALE DATA — WAIT';reason='Last M5 close is older than 10 minutes. Signals and trigger prices are blocked.'}
+ else if(audit.block){state=audit.label+' — WAIT';reason=audit.reason;}
  else if(!active){state='SESSION CLOSED — WAIT';reason='Allowed window: '+sessionLabel(settings,$('symbol').value)+'.'}
  else if(!coreOK){state='INSUFFICIENT HISTORY — WAIT';reason='One or more structural timeframes has fewer than 20 completed candles.'}
  else if(!bias){state='WAIT — NO WEEKLY BIAS';reason='The last completed weekly candle has no directional body.'}
@@ -840,10 +970,11 @@ function analyze(){
  else if(!fresh)put('referenceNotice','Stale market data · no live price plan.');
  else put('referenceNotice','Zone reference · lock the M5 trigger only when all entry conditions are met.');
  if(!fresh){put('planNote','Historical reference only. No fresh entry trigger, SL or TP.')}
- processConfirmation({end,x,bias,ready:!!h1Ready,allowed:q.validContext,checks,entry,sl,r,zl,zh,center,invalid:q.invalid,smart,route:q.route,policy:{...settings}});
+ if(audit.block){resetConfirmation();lastCancelledAt=end;stage('wait','W1 VERIFICATION BLOCK');put('smartGate',audit.label);$('smartGate').className='pill '+audit.tone;put('referenceNotice',audit.reason+' · provider zone reference only.');put('planType','REFERENCE ONLY');put('planNote','New trigger, confirmation, SL and TP hidden until W1 verification permits monitoring.');}
+ else processConfirmation({end,x,bias,ready:!!h1Ready,allowed:q.validContext,checks,entry,sl,r,zl,zh,center,invalid:q.invalid,smart,route:q.route,policy:{...settings}});
  renderTailEngine();
 }
-function updateMarket(){const s=$('symbol').value; $('marketName').firstChild.nodeValue=s;put('provider',(s==='XAU/USD'?'Biquote':'Coinbase')+' · closed M5 · '+clockDescription());clockStatus();try{localStorage.setItem('bbma-symbol',s)}catch(_){}}
+function updateMarket(){loadBrokerForm();renderBrokerComparison();const s=$('symbol').value; $('marketName').firstChild.nodeValue=s;put('provider',(s==='XAU/USD'?'Biquote':'Coinbase')+' · closed M5 · '+clockDescription());clockStatus();try{localStorage.setItem('bbma-symbol',s)}catch(_){}}
 function clearPrice(){put('price','—');put('priceTime','Last completed candle')}
 function stopLive(show=true){stopQuote();cancelComparison();resetConfirmation();running=false;generation++;clearTimeout(timer);if(activeController)activeController.abort();activeController=null;$('start').textContent='Start';$('stop').disabled=true;if(show){resetAnalysis();clearPrice();put('mode','STOPPED');setDecision('MONITORING STOPPED','Tap Start to resume scanning.');setConnection('Monitoring stopped','gray')}}
 function pause(ms){return new Promise(r=>setTimeout(r,ms))}
@@ -928,7 +1059,7 @@ function cancelComparison(){if(comparisonRunning){comparisonGeneration++;compari
 function saveSettings(){const next={adaptive:$('policy').value!=='classic',balanced:$('policy').value==='balanced',maxDistance:+$('distanceLimit').value,session:$('sessionPolicy').value};if(![1.5,2,3].includes(next.maxDistance))next.maxDistance=2;settings=next;try{localStorage.setItem('bbma-v19-settings',JSON.stringify(settings))}catch(_){}resetConfirmation();resetSmart();cancelComparison();if(running){if(!activeController){clearTimeout(timer);refresh(generation)}}else if(!liveMode&&data.length>=25)analyze()}
 $('brokerClock').value=clockMode;$('brokerClock').onchange=()=>{
  const mode=$('brokerClock').value;if(!['hfm','plus2','plus3','utc'].includes(mode)||mode===clockMode)return;
- clockMode=mode;try{localStorage.setItem('bbma-v193-clock',mode)}catch(_){}
+ clockMode=mode;loadBrokerForm();try{localStorage.setItem('bbma-v193-clock',mode)}catch(_){}
  cancelComparison();resetConfirmation();clockStatus();
  if(running)startLive();else if(!liveMode&&data.length>=25)analyze();else resetAnalysis()
 };
@@ -995,7 +1126,7 @@ async function compareHistory(){
 $('testRun').onclick=compareHistory;$('testCancel').onclick=cancelComparison;
 
 try{let saved=localStorage.getItem('bbma-symbol');if(['XAU/USD','BTC/USD'].includes(saved))$('symbol').value=saved}catch(_){}
-updateMarket();resetAnalysis();startLive();
+initBroker();updateMarket();resetAnalysis();startLive();
 </script>
 </body>
 </html>
