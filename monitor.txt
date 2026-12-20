@@ -1,0 +1,62 @@
+const fs = require('node:fs');
+const token = process.env.TELEGRAM_BOT_TOKEN;
+const chat = process.env.TELEGRAM_CHAT_ID;
+const frames = {M5:300,M15:900,M30:1800,H1:3600,H4:14400,D1:86400};
+const stateFile = 'signal-state.json';
+const sleep = ms => new Promise(r=>setTimeout(r,ms));
+function safe(e){let s=String(e?.message || e); for(const v of [token,chat]) if(v) s=s.split(v).join('[REDACTED]'); return s;}
+async function candles(sec){
+ const base=sec===1800?900:sec===14400?3600:sec;
+ const r=await fetch('https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity='+base,{signal:AbortSignal.timeout(10000)});
+ if(!r.ok) throw Error(`Coinbase HTTP ${r.status}`);
+ const data=await r.json();
+ if(!Array.isArray(data)) throw Error('Invalid candle response');
+ const now=Math.floor(Date.now()/1000), groups=new Map();
+ for(const c of data.sort((a,b)=>a[0]-b[0])){
+  if(!Array.isArray(c)||c.length<6||!c.slice(0,6).every(Number.isFinite)||c[2]<c[1]||c[4]<c[1]||c[4]>c[2]) throw Error('Invalid candle values');
+  if(c[0]+base>now) continue;
+  const t=Math.floor(c[0]/sec)*sec; if(t+sec>now) continue;
+  const g=groups.get(t)||[]; g.push(c); groups.set(t,g);
+ }
+ const bars=[...groups.entries()].filter(([t,g])=>g.length===sec/base&&g.every((c,i)=>c[0]===t+i*base)).map(([t,g])=>({t,high:Math.max(...g.map(c=>c[2])),low:Math.min(...g.map(c=>c[1])),close:g.at(-1)[4]}));
+ if(bars.length<10) throw Error('Insufficient candles');
+ if(now-bars.at(-1).t-sec>sec+60) throw Error('Stale market data');
+ for(let i=bars.length-9;i<bars.length;i++) if(bars[i].t-bars[i-1].t!==sec) throw Error('Missing candles');
+ return bars;
+}
+async function scan(name,sec){
+ for(let attempt=1;attempt<=3;attempt++){
+  try {const x=stochastic(await candles(sec)); console.log(`${name}: ${x.status} K=${x.k.toFixed(1)} D=${x.d.toFixed(1)}`); return x;}
+  catch(e){console.error(`${name} attempt ${attempt}/3: ${safe(e)}`); if(attempt===3) throw Error(`${name}: ${safe(e)}`); await sleep(attempt*1500);}
+ }
+}
+function sma(a,n){return a.slice(n-1).map((_,i)=>a.slice(i,i+n).reduce((s,v)=>s+v,0)/n);}
+function stochastic(bars){
+ const raw=[]; for(let i=2;i<bars.length;i++){const w=bars.slice(i-2,i+1),h=Math.max(...w.map(c=>c.high)),l=Math.min(...w.map(c=>c.low)); raw.push(h===l?50:100*(bars[i].close-l)/(h-l));}
+ const ks=sma(raw,3),ds=sma(ks,3),k=ks.at(-1),d=ds.at(-1),pk=ks.at(-2),pd=ds.at(-2);
+ const up=pk<=pd&&k>d,down=pk>=pd&&k<d;
+ let status='WEAKENING MOMENTUM';
+ if(up) status='FRESH BUY CROSS'; else if(down) status='FRESH SELL CROSS'; else if(k<=6) status='OVERSOLD'; else if(k>=90) status='OVERBOUGHT'; else if(k>d&&k>pk) status='BULLISH CONTINUATION'; else if(k<d&&k<pk) status='BEARISH CONTINUATION';
+ return {k,d,pk,up,down,status};
+}
+function save(signal){fs.writeFileSync(stateFile+'.tmp',JSON.stringify({signal,timestamp:new Date().toISOString()}));fs.renameSync(stateFile+'.tmp',stateFile);}
+async function main(){
+ if(!token||!chat) throw Error('Missing Telegram secrets');
+ const results={}, failures=[];
+ for(const [name,sec] of Object.entries(frames)){try{results[name]=await scan(name,sec);}catch(e){failures.push(safe(e));}}
+ if(failures.length) throw Error('DATA INVALID - alerts suppressed: '+failures.join('; '));
+ const a=Object.values(results),bulls=a.filter(x=>x.k>x.d).length,bears=a.filter(x=>x.k<x.d).length,m5=results.M5,m15=results.M15;
+ let signal='WAIT';
+ if(bulls>=4&&(m5.up||m15.up)) signal='BUY WATCH'; else if(bears>=4&&(m5.down||m15.down)) signal='SELL WATCH'; else if(m5.up&&m5.pk<=6) signal='EARLY BUY READINESS'; else if(m5.down&&m5.pk>=90) signal='EARLY SELL READINESS';
+ let previous='WAIT'; if(fs.existsSync(stateFile)) {try{previous=JSON.parse(fs.readFileSync(stateFile,'utf8')).signal;}catch{throw Error('Invalid signal-state.json');}}
+ if(signal==='WAIT'){if(previous!=='WAIT'||!fs.existsSync(stateFile))save(signal); console.log('WAIT - No alert');return;}
+ if(signal===previous){console.log('Duplicate alert blocked');return;}
+ let msg='AI BBMA PRO\nBTC/USD\nStochastic (3,3,3)\nLevels: 90 / 6\n\n';
+ for(const [name,x] of Object.entries(results)) msg+=`${name}: K ${x.k.toFixed(1)} / D ${x.d.toFixed(1)}\n${x.status}\n\n`;
+ msg+=`Bullish alignment: ${bulls}/6\nBearish alignment: ${bears}/6\nSignal: ${signal}\nClosed candles only`;
+ const r=await fetch(`https://api.telegram.org/bot${token}/sendMessage`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chat,text:msg}),signal:AbortSignal.timeout(15000)});
+ if(!r.ok) throw Error(`Telegram HTTP ${r.status}`);
+ const response=await r.json(); if(response.ok!==true) throw Error('Telegram delivery not confirmed');
+ save(signal); console.log('Monitoring report sent');
+}
+main().catch(e=>{console.error('MONITOR FAILED:',safe(e));process.exitCode=1;});
