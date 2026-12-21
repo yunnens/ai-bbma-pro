@@ -2,12 +2,16 @@ name: AI BBMA Telegram Monitor
 
 on:
   workflow_dispatch:
+    inputs:
+      diagnostic_only:
+        description: 'Check market data and Telegram access without sending an alert'
+        type: boolean
+        default: true
   schedule:
-        - cron: '2-57/5 * * * *'
+    - cron: '2-57/5 * * * *'
 
 permissions:
   contents: write
-  
 
 concurrency:
   group: bbma-monitor
@@ -15,12 +19,15 @@ concurrency:
 
 jobs:
   monitor:
+    if: ${{ github.ref == 'refs/heads/main' }}
     runs-on: ubuntu-latest
-    timeout-minutes: 3
-
+    timeout-minutes: 5
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
 
       - name: Setup Node.js
         uses: actions/setup-node@v4
@@ -28,18 +35,39 @@ jobs:
           node-version: '22'
 
       - name: Run AI BBMA Monitor
+        id: scan
         env:
+          DIAGNOSTIC_ONLY: ${{ github.event_name == 'workflow_dispatch' && inputs.diagnostic_only && 'true' || 'false' }}
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
-        run: node monitor.js      
+        run: node monitor.js
+
+      # Persist both verified signal state and incident status, even on an escalated failure.
       - name: Save signal memory
+        if: ${{ !cancelled() && !(github.event_name == 'workflow_dispatch' && inputs.diagnostic_only) && (steps.scan.outcome == 'success' || steps.scan.outcome == 'failure') }}
         run: |
-          if [ -f signal-state.json ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-            git add signal-state.json
-            if ! git diff --cached --quiet; then
-              git commit -m "Update signal memory"
-              git push
-            fi
+          set -euo pipefail
+          if [ ! -f signal-state.json ]; then
+            echo "No signal memory to save."
+            exit 0
           fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- signal-state.json
+          if git diff --cached --quiet; then
+            echo "Signal memory unchanged."
+            exit 0
+          fi
+          git commit -m "Update signal memory"
+          for attempt in 1 2 3; do
+            git fetch origin main
+            if ! git rebase origin/main; then
+              git rebase --abort || true
+              echo "::error::Signal memory conflict. Refusing to overwrite remote changes."
+              exit 1
+            fi
+            if git push origin HEAD:main; then exit 0; fi
+            sleep 2
+          done
+          echo "::error::Unable to save signal memory after 3 attempts."
+          exit 1
