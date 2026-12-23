@@ -1,277 +1,220 @@
+
 'use strict';
-// AI BBMA Telegram Monitor 2.1 — BTC/USD, original Stochastic (3,3,3), 90/6.
-// Independent of the browser dashboard. No orders, only watch notifications.
-const fs = require('node:fs');
-const VERSION = '2.1';
-const FRAMES = Object.freeze({M5:300,M15:900,M30:1800,H1:3600,H4:14400,D1:86400});
-const GROUPS = [[300,['M5']],[900,['M15','M30']],[3600,['H1','H4']],[86400,['D1']]];
-const SIGNALS = new Set(['WAIT','BUY WATCH','SELL WATCH','EARLY BUY READINESS','EARLY SELL READINESS']);
-const ATTEMPTS = 3;
-const sleep = ms => new Promise(resolve=>setTimeout(resolve,ms));
-const file = 'signal-state.json';
-class MonitorError extends Error {
-  constructor(code,message,{temporary=false,uncertain=false}={}) {
-    super(message); this.name='MonitorError'; this.code=code; this.temporary=temporary; this.uncertain=uncertain;
-  }
-}
-const problem=(code,msg,temporary=false)=>new MonitorError(code,msg,{temporary});
-function safeError(e) {
-  // Only allow our own controlled messages. Never output raw fetch URLs, bodies or secrets.
-  return e instanceof MonitorError ? e : problem('UNEXPECTED','Unexpected internal error; inspect code and configuration.');
-}
-function readState(p) {
-  if(!fs.existsSync(p)) return {signal:'WAIT'};
-  let s;
-  try {s=JSON.parse(fs.readFileSync(p,'utf8'));}
-  catch {throw problem('STATE_INVALID','signal-state.json cannot be read as JSON; restore a valid backup. No alert sent.');}
-  if(!s||typeof s!=='object'||Array.isArray(s)||!SIGNALS.has(s.signal))
-    throw problem('STATE_INVALID','signal-state.json has an invalid signal; restore a valid backup. No alert sent.');
-  if(s.pendingSignal!==undefined&&(!SIGNALS.has(s.pendingSignal)||s.pendingSignal==='WAIT'))
-    throw problem('STATE_INVALID','signal-state.json has an invalid pending signal; restore a valid backup.');
-  const h=s.monitorHealth;
-  if(h!==undefined&&(!h||typeof h!=='object'||!Number.isInteger(h.count)||h.count<1||h.count>3||typeof h.reported!=='boolean'||typeof h.code!=='string'))
-    throw problem('STATE_INVALID','signal-state.json has invalid monitor health data; restore a valid backup.');
-  // Copy only known, non-secret state fields; support existing {"signal":"WAIT"}.
-  return {signal:s.signal,...(typeof s.timestamp==='string'?{timestamp:s.timestamp}:{}),
-    ...(s.pendingSignal?{pendingSignal:s.pendingSignal}:{}),
-    ...(h?{monitorHealth:{count:h.count,reported:h.reported,code:h.code}}:{})};
-}
-function saveState(p,s) {
-  // Don't create redundant commits on normal WAIT/duplicate scans.
-  const next=JSON.stringify(s,null,2)+'\n';
-  try {
-    if(fs.existsSync(p)&&fs.readFileSync(p,'utf8')===next)return;
-    const tmp=p+'.tmp';
-    fs.writeFileSync(tmp,next,{mode:0o600});
-    fs.renameSync(tmp,p);
-  } catch {throw problem('STATE_WRITE','Cannot save signal memory; monitor stopped.');}
-}
-function summary(status,detail) {
+// AI BBMA PRO Telegram monitor 3.0 — confirmed entries only.
+// Deploy beside the unmodified V2.0.8 index.html. Existing monitor.yml works.
+// Browser localStorage is NOT shared with GitHub Actions.
+const CONFIG = Object.freeze({
+  symbol: 'BTC/USD',
+  clock: 'hfm',
+  routeMode: 'multi',
+  policy: {adaptive:true, balanced:true, maxDistance:2, session:'ny'},
+  broker: {references:{}, policies:{}, policyVersion:201},
+  goldClosures: ''
+});
+const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
+const crypto=require('node:crypto'), {spawnSync}=require('node:child_process');
+const VERSION='3.0', ENGINE='2.0.8', BAR=300000, STATE='signal-state.json';
+const ENGINE_SHA='d4742a4cad8d4911b061423fdcb46158ddf89238928dfd566554f1e062262cfe';
+const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
+const clone=x=>JSON.parse(JSON.stringify(x));
+const key=c=>digest(JSON.stringify(c));
+const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
+function fail(code,detail,temporary=false){return Object.assign(new Error(detail),{code,temporary});}
+function safe(e){return e&&typeof e.code==='string'&&typeof e.temporary==='boolean'?e:fail('INTERNAL','Unexpected monitor error. Review Actions logs; no new verified alert.');}
+function summary(status,detail){
   const line='['+status+'] '+detail;
   console.log(line);
-  if(process.env.GITHUB_ACTIONS==='true'&&status.startsWith('DEGRADED'))
-    console.warn('::warning title=AI BBMA monitor paused::'+detail.replace(/%/g,'%25').replace(/\r/g,'%0D').replace(/\n/g,'%0A'));
-  if(process.env.GITHUB_STEP_SUMMARY) {
-    try {fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## AI BBMA Monitor '+VERSION+'\n\n**'+status+'** — '+detail+'\n\n');}
-    catch {console.warn('Could not write an Actions summary.');}
+  if(process.env.GITHUB_STEP_SUMMARY)try{fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY,'## AI BBMA monitor '+VERSION+'\n\n**'+status+'** — '+detail+'\n\n');}catch{}
+}
+function validateConfig(c){
+  const p=c.policy,b=c.broker;
+  if(!['BTC/USD','XAU/USD'].includes(c.symbol)||!['hfm','plus2','plus3','utc'].includes(c.clock)||!['multi','original'].includes(c.routeMode)||
+     !isObj(p)||typeof p.adaptive!=='boolean'||typeof p.balanced!=='boolean'||(p.balanced&&!p.adaptive)||![1.5,2,3].includes(p.maxDistance)||!['ny','extended','btc247'].includes(p.session)||
+     !isObj(b)||b.policyVersion!==201||!isObj(b.references)||!isObj(b.policies)||typeof c.goldClosures!=='string')
+    throw fail('CONFIG','Invalid monitor settings.');
+  for(const v of Object.values(b.policies))if(!['auto','require'].includes(v))throw fail('CONFIG','Invalid broker verification setting.');
+  for(const v of Object.values(b.references))if(!isObj(v)||![v.t,v.o,v.h,v.l,v.c].every(Number.isFinite)||v.l<=0||v.h<Math.max(v.o,v.c)||v.l>Math.min(v.o,v.c))throw fail('CONFIG','Invalid HFM reference.');
+}
+function aligned(t){return Number.isSafeInteger(t)&&t>0&&t%BAR===0;}
+function validPlan(p,c,confirmed=false){
+  return isObj(p)&&p.symbol===c.symbol&&p.mode==='live'&&['A','B','C'].includes(p.routeId)&&[1,-1].includes(p.bias)&&
+  aligned(p.armedAt)&&aligned(p.lastSeenAt)&&p.lastSeenAt>=p.armedAt&&
+  [p.entry,p.sl,p.r,p.zl,p.zh,p.center,p.invalid].every(Number.isFinite)&&p.entry>0&&p.r>0&&p.zl>0&&p.zh>=p.zl&&
+  p.bias*(p.entry-p.invalid)>0&&typeof p.route==='string'&&p.route.length<200&&
+  isObj(p.policy)&&typeof p.policy.adaptive==='boolean'&&(!p.policy.adaptive||(Number.isFinite(p.atr)&&p.atr>0&&[1.5,2,3].includes(p.policy.maxDistance)))&&
+  (p.routeId==='A'||typeof p.episode==='string')&&(!confirmed||(aligned(p.confirmedAt)&&p.confirmedAt===p.lastSeenAt&&p.confirmedAt>p.armedAt&&Number.isFinite(p.confirmPrice)&&p.bias*(p.confirmPrice-p.entry)>0));
+}
+function emptyEngine(){return {pendingSetup:null,currentConfirmation:null,rearmBlocked:false,lastCancelledAt:null,storage:{},cache:null};}
+function readState(file,c) {
+  if(!fs.existsSync(file))return {schema:3,config:key(c),engine:emptyEngine(),lastReserved:null};
+  let x;
+  try{x=JSON.parse(fs.readFileSync(file,'utf8'));}catch{throw fail('STATE_INVALID','Signal memory is unreadable; restore it instead of resetting.');}
+  if(!isObj(x))throw fail('STATE_INVALID','Invalid signal memory.');
+  if(x.schema!==3){
+    if(x.schema!==undefined||!['WAIT','BUY WATCH','SELL WATCH','EARLY BUY READINESS','EARLY SELL READINESS'].includes(x.signal))throw fail('STATE_INVALID','Unknown previous signal memory format.');
+    return {schema:3,config:key(c),engine:emptyEngine(),lastReserved:null};
   }
+  if(typeof x.config!=='string'||!isObj(x.engine)||!(x.lastReserved===null||isObj(x.lastReserved)&&aligned(x.lastReserved.at)&&typeof x.lastReserved.symbol==='string'&&['reserved','delivered','uncertain','rejected','expired'].includes(x.lastReserved.status)))throw fail('STATE_INVALID','Invalid confirmed monitor memory.');
+  if(x.config!==key(c)){
+    return {schema:3,config:key(c),engine:emptyEngine(),lastReserved:x.lastReserved};
+  }
+  const e=x.engine;
+  if(!isObj(e.storage)||typeof e.rearmBlocked!=='boolean'||!(e.lastCancelledAt===null||aligned(e.lastCancelledAt))||
+     !(e.pendingSetup===null||validPlan(e.pendingSetup,c))||!(e.currentConfirmation===null||validPlan(e.currentConfirmation,c,true))||
+     !(e.cache===null||isObj(e.cache)&&e.cache.symbol===c.symbol&&e.cache.clockMode===c.clock&&Number.isFinite(e.cache.at)&&['h','d','w','nativeH4','nativeD1','nativeErrors'].every(k=>Array.isArray(e.cache[k]))))
+    throw fail('STATE_INVALID','Invalid engine memory. No order or alert issued.');
+  const allowedStorage=['bbma-v197-sunday-confirmations','bbma-v205-route-memory','bbma-v208-gold-native-archive'];
+  if(Object.entries(e.storage).some(([k,v])=>!allowedStorage.includes(k)||typeof v!=='string'))throw fail('STATE_INVALID','Invalid engine storage.');
+  for(const v of Object.values(e.storage))try{if(!isObj(JSON.parse(v)))throw 0;}catch{throw fail('STATE_INVALID','Unreadable engine storage.');}
+  return x;
 }
-function reportFailure(s,e) {
-  e=safeError(e);
-  const old=s.monitorHealth;
-  const count=Math.min(3,(old?.count||0)+1);
-  // Immediate escalation for credentials/configuration/ambiguous delivery; on
-  // transient feed issues escalate on the third failed scan. One email per
-  // continuous incident, while each subsequent scan remains visibly degraded.
-  const escalate=!old?.reported&&(!e.temporary||count>=3);
-  s.monitorHealth={count,reported:!!old?.reported||escalate,code:e.code};
-  return {escalate,detail:e.code+': '+e.message+' | '+(count>=3?'3+':count)+' consecutive failed scan(s). No new verified alert. '+(escalate?'Incident escalated.':s.monitorHealth.reported?'Incident already reported; see Actions summary.':'Will retry at next scheduled run.')};
+function saveState(file,s){
+  const bytes=JSON.stringify(s)+'\n';
+  if(fs.existsSync(file)&&fs.readFileSync(file,'utf8')===bytes)return;
+  fs.writeFileSync(file+'.tmp',bytes,{mode:0o600});
+  fs.renameSync(file+'.tmp',file);
 }
-function recover(s) { delete s.monitorHealth; }
-const timestamp = sec=>new Date(sec*1000).toISOString();
-function validateBars(raw,sec,base,asOf,name) {
-  if(!Array.isArray(raw))throw problem('MARKET_RESPONSE',name+' Coinbase response is not a candle array.',true);
-  const end=Math.floor(asOf/sec)*sec;
-  const groups=new Map(), seen=new Map();
-  for(const c of raw) {
-    if(!Array.isArray(c)||c.length<6||!c.slice(0,6).every(Number.isFinite))
-      throw problem('MARKET_VALUES',name+' has non-numeric candle data.',true);
-    const [t,l,h,o,close]=c;
-    if(!Number.isInteger(t)||t%base!==0||l<=0||h<l||o<l||o>h||close<l||close>h||c[5]<0)
-      throw problem('MARKET_VALUES',name+' has invalid OHLC or alignment.',true);
-    if(t+base>end)continue; // Never include a developing or future candle.
-    const old=seen.get(t);
-    if(old) {
-      if(old.slice(0,6).some((v,i)=>v!==c[i]))throw problem('MARKET_DUPLICATE',name+' has conflicting duplicate candles.',true);
-      continue; // exact duplicate is harmless
+function loadEngine(file){
+  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.0.8 dashboard index.html beside this monitor.');}
+  if(digest(html)!==ENGINE_SHA)throw fail('ENGINE_MISMATCH','Dashboard does not match verified V2.0.8. Update the monitor together with the dashboard; no signal generated.');
+  const match=html.match(/<script>([\s\S]*?)<\/script>/);
+  if(!match)throw fail('ENGINE_MISSING','Dashboard engine not found.');
+  let src=match[1];
+  for(const [a,b] of [
+    ['initBroker();updateMarket();resetAnalysis();startLive();',''],
+    [' mtfLoadM1(g,end);',' /* headless: optional M1 advisory omitted */'],
+    ['timer=setTimeout(()=>refresh(g),60000)','timer=null']
+  ]){
+    if(src.split(a).length!==2)throw fail('ENGINE_MISMATCH','Unexpected dashboard startup code.');
+    src=src.replace(a,b);
+  }
+  return src;
+}
+function runtime(source,c,engine,fetchFn,now){
+  const storage={...engine.storage,
+    'bbma-symbol':c.symbol,'bbma-v193-clock':c.clock,'bbma-v19-settings':JSON.stringify(c.policy),
+    'bbma-v205-route-mode':c.routeMode,'bbma-v196-broker':JSON.stringify(c.broker),'bbma-v208-gold-verified-closures':c.goldClosures};
+  const nodes=new Map();
+  function node(id){
+    if(!nodes.has(id)){
+      const classes=new Set(['hidden']);
+      nodes.set(id,{id,value:id==='symbol'?c.symbol:'',textContent:'',innerHTML:'',className:'',dataset:{},style:{},firstChild:{nodeValue:''},
+        classList:{add(x){classes.add(x)},remove(x){classes.delete(x)},contains(x){return classes.has(x)},toggle(x,v){if(v===undefined)v=!classes.has(x);v?classes.add(x):classes.delete(x)}},
+        setAttribute(){},addEventListener(){},querySelector(){return node('__query')},getBoundingClientRect(){return {width:0,height:0}},focus(){},scrollIntoView(){},scrollTop:0});
     }
-    seen.set(t,c);
-    const start=Math.floor(t/sec)*sec;
-    const arr=groups.get(start)||[]; arr.push(c);groups.set(start,arr);
+    return nodes.get(id);
   }
-  const bars=[];
-  for(const [t,g] of groups) {
-    g.sort((a,b)=>a[0]-b[0]);
-    if(g.length!==sec/base||!g.every((c,i)=>c[0]===t+i*base))continue;
-    bars.push({t,high:Math.max(...g.map(c=>c[2])),low:Math.min(...g.map(c=>c[1])),close:g.at(-1)[4]});
+  const fetchMarket=(url,options)=>{
+    const u=new URL(url);
+    if(u.protocol!=='https:'||!['api.exchange.coinbase.com','api.biquote.io'].includes(u.hostname)||u.username||u.password)throw fail('MARKET_URL','Unexpected provider endpoint.');
+    return fetchFn(url,{...options,redirect:'error'});
+  };
+  class Clock extends Date {constructor(...args){super(...(args.length?args:[now()]));}static now(){return now();}}
+  const ctx=vm.createContext({console:{log(){},warn(){},error(){}},document:{getElementById:node,addEventListener(){},activeElement:null},window:{addEventListener(){}},
+    localStorage:{getItem(k){return storage[k]??null;},setItem(k,v){storage[k]=String(v);}},
+    Date:Clock,AbortController,setTimeout,clearTimeout,fetch:fetchMarket});
+  vm.runInContext(source,ctx,{timeout:10000});
+  ctx.__memory=clone(engine);
+  vm.runInContext(`
+    pendingSetup=__memory.pendingSetup;currentConfirmation=__memory.currentConfirmation;
+    lastCancelledAt=__memory.lastCancelledAt;rearmBlocked=__memory.rearmBlocked;cache=__memory.cache;
+    liveMode=true;running=true;generation=1;
+    if(goldClosureText!==${JSON.stringify(c.goldClosures)})throw Error('Gold closure settings not applied');
+  `,ctx,{timeout:10000});
+  function snapshot(){
+    const e=vm.runInContext(`({pendingSetup,currentConfirmation,lastCancelledAt,rearmBlocked,cache})`,ctx,{timeout:10000});
+    e.storage=Object.fromEntries(['bbma-v197-sunday-confirmations','bbma-v205-route-memory','bbma-v208-gold-native-archive'].filter(k=>storage[k]!==undefined).map(k=>[k,storage[k]]));
+    return clone(e);
   }
-  bars.sort((a,b)=>a.t-b.t);
-  if(bars.length<10)throw problem('MARKET_HISTORY',name+' has fewer than 10 complete candles.',true);
-  const last=bars.at(-1);
-  if(last.t!==end-sec)
-    throw problem('MARKET_STALE',name+' latest completed candle unavailable; expected '+timestamp(end-sec)+'.',true);
-  for(let i=bars.length-9;i<bars.length;i++)if(bars[i].t-bars[i-1].t!==sec)
-    throw problem('MARKET_GAP',name+' has a missing candle in the last 10 completed bars.',true);
-  return bars;
+  return {ctx,node,snapshot};
 }
-async function requestCandles(base,asOf,fetchFn) {
-  const end=Math.floor(asOf/base)*base;
-  // Coinbase's supported granularities, bounded to at most 280 base intervals.
-  const q=new URLSearchParams({granularity:String(base),start:timestamp(end-280*base),end:timestamp(end)});
-  let r;
-  try {r=await fetchFn('https://api.exchange.coinbase.com/products/BTC-USD/candles?'+q,{signal:AbortSignal.timeout(10000),headers:{Accept:'application/json'}});}
-  catch {throw problem('MARKET_NETWORK','Coinbase request failed or timed out (base '+base+'s).',true);}
-  if(!r.ok) {
-    const status=Number(r.status)||0;
-    throw problem('MARKET_HTTP_'+status,'Coinbase HTTP '+status+' (base '+base+'s).',status===408||status===429||status>=500||!status);
-  }
-  try {return await r.json();}
-  catch {throw problem('MARKET_JSON','Coinbase returned unreadable JSON (base '+base+'s).',true);}
+async function scan(source,c,engine,fetchFn,now){
+  const rt=runtime(source,c,engine,fetchFn,now);
+  const before=vm.runInContext('lastRecord($("symbol").value)?.confirmedAt??0',rt.ctx);
+  await vm.runInContext('refresh(generation)',rt.ctx,{timeout:10000});
+  const next=rt.snapshot(),state=rt.node('decision').textContent;
+  if(state==='DATA UNAVAILABLE — WAIT')return {engine:next,decision:state,error:fail('MARKET_DATA','Dashboard engine could not refresh provider candles.',true)};
+  const end=vm.runInContext('data.at(-1)?.t+5*MIN',rt.ctx),p=next.currentConfirmation;
+  const record=vm.runInContext('lastRecord($("symbol").value)',rt.ctx);
+  const confirmed=validPlan(p,c,true)&&p.confirmedAt===end&&p.confirmedAt>before&&record?.confirmedAt===end&&
+    record?.bias===p.bias&&record?.confirmPrice===p.confirmPrice&&rt.node('confirmStep').dataset.stage==='confirmed'&&
+    state===(p.bias>0?'CONFIRMED BUY':'CONFIRMED SELL')?p:null;
+  return {engine:next,decision:state,end,confirmed,verification:rt.node('brokerVerdict').textContent,
+    session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
 }
-async function scanGroup(base,names,asOf,fetchFn,wait=sleep) {
-  for(let n=1;n<=ATTEMPTS;n++) {
-    try {
-      const raw=await requestCandles(base,asOf,fetchFn), out={};
-      for(const name of names)out[name]=stochastic(validateBars(raw,FRAMES[name],base,asOf,name));
-      return out;
-    } catch(err) {
-      const e=safeError(err);
-      console.warn(names.join('/')+' attempt '+n+'/'+ATTEMPTS+' | '+e.code+': '+e.message);
-      if(!e.temporary||n===ATTEMPTS)throw e;
-      await wait(n*2000);
-    }
-  }
+function eligible(result,state,c,now){
+  const p=result.confirmed;
+  return validPlan(p,c,true)&&p.confirmedAt===result.end&&Math.floor(now/BAR)*BAR===p.confirmedAt&&
+    (!state.lastReserved||state.lastReserved.symbol!==c.symbol||p.confirmedAt>state.lastReserved.at);
 }
-function sma(a,n){return a.slice(n-1).map((_,i)=>a.slice(i,i+n).reduce((s,v)=>s+v,0)/n);}
-function stochastic(bars) {
-  const raw=[];
-  for(let i=2;i<bars.length;i++) {
-    const w=bars.slice(i-2,i+1),h=Math.max(...w.map(c=>c.high)),l=Math.min(...w.map(c=>c.low));
-    raw.push(h===l?50:100*(bars[i].close-l)/(h-l));
-  }
-  const ks=sma(raw,3),ds=sma(ks,3),k=ks.at(-1),d=ds.at(-1),pk=ks.at(-2),pd=ds.at(-2);
-  const up=pk<=pd&&k>d,down=pk>=pd&&k<d;
-  let status='WEAKENING MOMENTUM';
-  if(up)status='FRESH BUY CROSS';
-  else if(down)status='FRESH SELL CROSS';
-  else if(k<=6)status='OVERSOLD';
-  else if(k>=90)status='OVERBOUGHT';
-  else if(k>d&&k>pk)status='BULLISH CONTINUATION';
-  else if(k<d&&k<pk)status='BEARISH CONTINUATION';
-  return {k,d,pk,up,down,status};
+function formatMessage(p,c){
+  const price=x=>x.toFixed(2);
+  const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(p.confirmedAt));
+  return (p.bias>0?'🟢 CONFIRMED BUY':'🔴 CONFIRMED SELL')+'\nAI BBMA PRO · '+c.symbol+'\n\nStrategy: '+p.route+'\nConfirmation: M5 closed\nConfirmed price: '+price(p.confirmPrice)+'\nLocked trigger: '+price(p.entry)+'\nReference zone: '+price(p.zl)+' – '+price(p.zh)+'\nStructure invalidation: '+price(p.invalid)+'\nTime: '+time+' MYT\n\nSL: manual / your control\nSource: '+(c.symbol==='BTC/USD'?'Coinbase':'Biquote')+' (not HFM quotes)\nRule-based confirmation; not an executed order.';
 }
-function decide(results) {
-  const a=Object.values(results),bulls=a.filter(x=>x.k>x.d).length,bears=a.filter(x=>x.k<x.d).length;
-  const m5=results.M5,m15=results.M15;
-  let signal='WAIT';
-  // Exactly the existing monitor.js watch-signal rules.
-  if(bulls>=4&&(m5.up||m15.up))signal='BUY WATCH';
-  else if(bears>=4&&(m5.down||m15.down))signal='SELL WATCH';
-  else if(m5.up&&m5.pk<=6)signal='EARLY BUY READINESS';
-  else if(m5.down&&m5.pk>=90)signal='EARLY SELL READINESS';
-  return {signal,bulls,bears};
+async function telegram(token,chat,method,fetchFn,body){
+  let response,j;
+  try{response=await fetchFn('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',redirect:'error',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:AbortSignal.timeout(15000)});j=await response.json();}
+  catch{throw fail(method==='sendMessage'?'TELEGRAM_UNCERTAIN':'TELEGRAM_CHECK','Telegram '+method+' response unavailable; no automatic repeat of a reserved alert.',method!=='sendMessage');}
+  if(response.ok&&j?.ok===true&&j.result&&(method!=='sendMessage'||Number.isInteger(j.result.message_id)))return;
+  if(j?.ok===false&&Number.isInteger(j.error_code)&&j.error_code<500)throw fail('TELEGRAM_REJECTED','Telegram rejected '+method+' (API '+j.error_code+').',j.error_code===429);
+  throw fail('TELEGRAM_UNCERTAIN','Telegram delivery or access could not be verified.',method!=='sendMessage');
 }
-function message(results,{signal,bulls,bears}) {
-  let msg='AI BBMA PRO\nBTC/USD\nStochastic (3,3,3)\nLevels: 90 / 6\n\n';
-  for(const name of Object.keys(FRAMES)) {
-    const x=results[name];msg+=name+': K '+x.k.toFixed(1)+' / D '+x.d.toFixed(1)+'\n'+x.status+'\n\n';
-  }
-  return msg+'Bullish alignment: '+bulls+'/6\nBearish alignment: '+bears+'/6\nSignal: '+signal+'\nClosed candles only';
+function reserveRemote(file){
+  if(process.env.GITHUB_ACTIONS!=='true')return;
+  if(path.resolve(file)!==path.resolve(STATE)||process.env.GITHUB_REF!=='refs/heads/main')throw fail('STATE_REMOTE','Refusing alert outside the configured main-branch workflow.');
+  const git=(args)=>{const p=spawnSync('git',args,{stdio:'ignore',timeout:25000});if(p.status!==0)throw fail('STATE_REMOTE','Could not persist delivery reservation to GitHub; no Telegram alert sent.');};
+  git(['config','user.name','github-actions[bot]']);
+  git(['config','user.email','41898282+github-actions[bot]@users.noreply.github.com']);
+  git(['add','--',STATE]);
+  git(['commit','-m','Reserve confirmed BBMA alert','--',STATE]);
+  git(['push','origin','HEAD:main']);
 }
-async function sendTelegram(token,chat,text,fetchFn) {
-  let r;
-  try {r=await fetchFn('https://api.telegram.org/bot'+token+'/sendMessage',{
-    method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({chat_id:chat,text}),
-    signal:AbortSignal.timeout(15000)
-  });} catch {
-    // POST might already have succeeded. Never blindly resend an uncertain notification.
-    throw new MonitorError('TELEGRAM_UNCERTAIN','Telegram request timed out or disconnected; delivery unknown. Same signal will not be automatically resent.',{uncertain:true});
-  }
-  let response;
-  try {response=await r.json();} catch {
-    if([400,401,403,404,429].includes(r.status))throw problem('TELEGRAM_HTTP_'+r.status,'Telegram rejected request (HTTP '+r.status+').',r.status===429);
-    throw new MonitorError('TELEGRAM_UNCERTAIN','Telegram response could not be verified; same signal will not be automatically resent.',{uncertain:true});
-  }
-  if(r.ok&&response?.ok===true&&Number.isInteger(response.result?.message_id))return;
-  if(response?.ok===false&&Number.isInteger(response.error_code)&&response.error_code<500) {
-    const code=response.error_code;
-    const advice=code===401||code===404?'Check the bot token in GitHub Secrets.':code===400||code===403?'Check the chat ID and whether the bot can message that chat.':code===429?'Rate limit; will retry on a later scan.':'Telegram rejected the request.';
-    throw problem('TELEGRAM_HTTP_'+code,'Telegram API '+code+'. '+advice,code===429);
-  }
-  throw new MonitorError('TELEGRAM_UNCERTAIN','Telegram delivery was not confirmed (HTTP '+(Number(r.status)||0)+'). Same signal will not be automatically resent.',{uncertain:true});
-}
-async function scanAll(fetchFn,now,wait) {
-    const asOf=Math.floor(now()/1000);
-    // One shared snapshot for all six timeframes, only four base requests.
-    const scans=await Promise.allSettled(GROUPS.map(([base,names])=>scanGroup(base,names,asOf,fetchFn,wait)));
-    const rejected=scans.find(x=>x.status==='rejected'&&!safeError(x.reason).temporary)||scans.find(x=>x.status==='rejected');
-    if(rejected)throw rejected.reason;
-    const results=Object.assign({},...scans.map(x=>x.value));
-    if(Object.keys(results).length!==6)throw problem('MARKET_INCOMPLETE','Not all six timeframes were available.',true);
-    // If the M5 boundary moved during retries, the old snapshot cannot trigger an alert.
-    if(Math.floor(now()/1000/300)!==Math.floor(asOf/300))
-      throw problem('MARKET_ROLLOVER','A new M5 candle closed during the scan; wait for a fresh snapshot.',true);
-    for(const name of Object.keys(FRAMES)){const x=results[name];console.log(name+': '+x.status+' K='+x.k.toFixed(1)+' D='+x.d.toFixed(1));}
-    return results;
-}
-async function telegramDiagnostic(token,chat,fetchFn) {
-  for(const [method,params] of [['getMe',{}],['getChat',{chat_id:chat}]]) {
-    let r,body;
-    try {r=await fetchFn('https://api.telegram.org/bot'+token+'/'+method,{
-       method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(params),
-       signal:AbortSignal.timeout(10000)
-     }); body=await r.json();}
-    catch {throw problem('TELEGRAM_CHECK_NETWORK',method+' request failed or returned unreadable JSON.',true);}
-    if(!r.ok||body?.ok!==true||!body?.result){
-      const code=Number(body?.error_code)||Number(r.status)||0;
-      throw problem('TELEGRAM_CHECK_'+code,method+' failed (HTTP/API '+code+'). '+(method==='getMe'?'Check bot token.':'Check chat ID and bot access.'),code===429||code>=500);
-    }
-    console.log(method+' PASS (no token or chat details printed)');
-  }
-}
-async function runDiagnostics({statePath=file,token=process.env.TELEGRAM_BOT_TOKEN,chat=process.env.TELEGRAM_CHAT_ID,fetchFn=fetch,now=()=>Date.now(),wait=sleep}={}) {
-  const failures=[];
-  try {readState(statePath);console.log('Signal memory PASS');}catch(e){failures.push(safeError(e));}
-  const [market,telegram]=await Promise.allSettled([
-    scanAll(fetchFn,now,wait),
-    !token?.trim()||!chat?.trim()?Promise.reject(problem('TELEGRAM_SECRETS','Missing Telegram token or chat ID.')):telegramDiagnostic(token,chat,fetchFn)
-  ]);
-  for(const x of [market,telegram])if(x.status==='rejected')failures.push(safeError(x.reason));
-  if(failures.length){
-    summary('DIAGNOSTIC FAILED',failures.map(e=>e.code+': '+e.message).join(' | '));return 1;
-  }
-  summary('DIAGNOSTIC PASS','Six candle timeframes valid; Telegram bot authentication and chat lookup passed; state valid. No message sent, no signal state changed. Send permission is only verified during actual delivery.');
-  return 0;
-}
-async function runMonitor({statePath=file,token=process.env.TELEGRAM_BOT_TOKEN,chat=process.env.TELEGRAM_CHAT_ID,fetchFn=fetch,now=()=>Date.now(),wait=sleep}={}) {
-  // Invalid state is never overwritten (otherwise duplicates become possible).
+async function run({config=CONFIG,statePath=STATE,enginePath='index.html',fetchFn=fetch,now=()=>Date.now(),reserve=reserveRemote,diagnostic=process.env.DIAGNOSTIC_ONLY==='true',token=process.env.TELEGRAM_BOT_TOKEN,chat=process.env.TELEGRAM_CHAT_ID,scanner=scan}={}){
   let state;
-  try {state=readState(statePath);} catch(err) {
-    const e=safeError(err);summary('ERROR',e.code+': '+e.message);return 1;
-  }
-  try {
-    if(!token?.trim()||!chat?.trim())throw problem('TELEGRAM_SECRETS','Missing TELEGRAM_BOT_TOKEN or TELEGRAM_CHAT_ID in GitHub Actions secrets.');
-    const results=await scanAll(fetchFn,now,wait);
-    const d=decide(results),signal=d.signal;
-    if(state.pendingSignal&&state.pendingSignal!==signal)delete state.pendingSignal;
-    if(signal==='WAIT') {
-      if(state.signal!=='WAIT'){state.signal='WAIT';state.timestamp=new Date(now()).toISOString();}
-      recover(state);saveState(statePath,state);summary('HEALTHY','All six closed-candle timeframes validated. WAIT — no alert.');return 0;
+  try{
+    validateConfig(config);
+    if(!token?.trim()||!chat?.trim())throw fail('TELEGRAM_SECRETS','Missing existing Telegram bot token or chat ID.');
+    const source=loadEngine(enginePath);state=readState(statePath,config);
+    const result=await scanner(source,config,state.engine,fetchFn,now);
+    summary('SCAN',config.symbol+' · '+result.decision+' · '+(result.session||'session check')+' · dashboard engine '+ENGINE);
+    if(diagnostic){
+      if(result.error)throw result.error;
+      await telegram(token,chat,'getMe',fetchFn,{});
+      await telegram(token,chat,'getChat',fetchFn,{chat_id:chat});
+      summary('DIAGNOSTIC PASS','Dashboard engine ran; Telegram bot and chat accessible. No alert sent; memory unchanged.');
+      return 0;
     }
-    if(signal===state.signal) {
-      delete state.pendingSignal;recover(state);saveState(statePath,state);summary('HEALTHY','Duplicate '+signal+' blocked. All data valid.');return 0;
+    state.engine=result.engine;
+    if(result.error)throw result.error;
+    delete state.health;
+    if(!eligible(result,state,config,now())){
+      saveState(statePath,state);
+      summary('SILENT','No new current confirmed entry. WATCH / WAIT / pending / duplicates / stale confirmations never notify.');
+      return 0;
     }
-    if(state.pendingSignal===signal)
-      throw new MonitorError('TELEGRAM_UNCERTAIN','A previous delivery may have succeeded; duplicate blocked until the signal changes or WAIT.',{uncertain:true});
-    // Validate state-write access before dispatch. Do not change the confirmed signal yet.
-    state.pendingSignal=signal;saveState(statePath,state);
-    try {await sendTelegram(token,chat,message(results,d),fetchFn);}
-    catch(err) {
-      if(!safeError(err).uncertain)delete state.pendingSignal; // explicit rejection may be retried next scan
-      throw err;
+    const p=result.confirmed;
+    state.lastReserved={symbol:config.symbol,at:p.confirmedAt,status:'reserved'};
+    saveState(statePath,state);
+    reserve(statePath);
+    if(Math.floor(now()/BAR)*BAR!==p.confirmedAt){
+      state.lastReserved.status='expired';saveState(statePath,state);summary('SILENT','M5 advanced while saving; expired confirmation not sent.');return 0;
     }
-    // Commit this only after the API explicitly confirms successful delivery.
-    state.signal=signal;state.timestamp=new Date(now()).toISOString();delete state.pendingSignal;
-    recover(state);saveState(statePath,state);summary('HEALTHY','Telegram delivery verified: '+signal+'. Signal memory saved.');return 0;
-  } catch(err) {
-    const e=safeError(err),{escalate,detail}=reportFailure(state,e);
-    try {saveState(statePath,state);}
-    catch {summary('ERROR','STATE_WRITE: Cannot persist monitor health or delivery state. No retry attempted.');return 1;}
-    summary(escalate?'ERROR — ALERTS PAUSED':'DEGRADED — ALERTS PAUSED',detail);
-    return escalate?1:0;
+    try{await telegram(token,chat,'sendMessage',fetchFn,{chat_id:chat,text:formatMessage(p,config)});}
+    catch(e){state.lastReserved.status=e.code==='TELEGRAM_REJECTED'?'rejected':'uncertain';throw e;}
+    state.lastReserved.status='delivered';saveState(statePath,state);
+    summary('DELIVERED',config.symbol+' · '+(p.bias>0?'CONFIRMED BUY':'CONFIRMED SELL')+' · '+new Date(p.confirmedAt).toISOString());
+    return 0;
+  }catch(err){
+    const e=safe(err);
+    if(!diagnostic&&state){
+      state.health={code:e.code,count:Math.min(3,(state.health?.count||0)+1)};
+      try{saveState(statePath,state);}catch{summary('ERROR','Signal memory write failed. No repeat attempted.');return 1;}
+      const halt=!e.temporary||state.health.count>=3;
+      summary(halt?'ERROR':'DEGRADED',e.code+': '+e.message);return halt?1:0;
+    }
+    summary('ERROR',e.code+': '+e.message);return 1;
   }
 }
-if(require.main===module)(process.env.DIAGNOSTIC_ONLY==='true'?runDiagnostics():runMonitor()).then(code=>{process.exitCode=code;}).catch(()=>{
-  console.error('ERROR — Unexpected startup failure. No verified alert.');process.exitCode=1;
-});
-module.exports={FRAMES,validateBars,stochastic,decide,readState,saveState,reportFailure,sendTelegram,scanGroup,scanAll,runMonitor,runDiagnostics,MonitorError};
+if(require.main===module)run().then(n=>{process.exitCode=n}).catch(()=>{console.error('Monitor startup error; no verified alert.');process.exitCode=1;});
+module.exports={CONFIG,loadEngine,runtime,scan,run,readState,saveState,emptyEngine,validPlan,eligible,formatMessage};
