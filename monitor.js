@@ -1,22 +1,21 @@
-
 'use strict';
-// AI BBMA PRO Telegram monitor 3.4 — confirmed entries only.
-// Deploy beside the unmodified V2.3.0 index.html. Existing monitor.yml works.
+// AI BBMA PRO Telegram monitor 3.5 — confirmed entries only.
+// Deploy beside the unmodified V2.4.0 index.html. Existing monitor.yml works.
 // Default matches the dashboard's factory settings and the previous BTC monitor.
 // To deliberately change these settings, edit CONFIG to match your dashboard.
 // Browser localStorage is NOT shared with GitHub Actions.
 const CONFIG = Object.freeze({
   symbol: 'BTC/USD', // optional: 'XAU/USD' (Biquote)
   clock: 'hfm',
-  routeMode: 'multi', // baseline; after backtest, set 'cisd' in both monitor and dashboard to enable E
+  routeMode: 'multi', // baseline; after backtest, set 'minimum' in both monitor and dashboard to enable V2.4 minimum (or 'cisd' for prior research)
   policy: {adaptive:true, balanced:true, maxDistance:2, session:'ny'},
   broker: {references:{}, policies:{}, policyVersion:201},
   goldClosures: '' // only independently verified dated UTC closure intervals
 });
 const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const crypto=require('node:crypto'), {spawnSync}=require('node:child_process');
-const VERSION='3.4', ENGINE='2.3.0', BAR=300000, STATE='signal-state.json';
-const ENGINE_SHA='b5d2cfbad10b801703c2eed8f27a4a1c70af93e97cf467053f2e71495a531988';
+const VERSION='3.5', ENGINE='2.4.0', BAR=300000, STATE='signal-state.json';
+const ENGINE_SHA='303be2fe29ad6f5ebdc115ab1cd59aacdffdffc0bfb3b560d53d64c5ad524c3f';
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 const clone=x=>JSON.parse(JSON.stringify(x));
 const key=c=>digest(JSON.stringify({engine:ENGINE,config:c}));
@@ -30,7 +29,7 @@ function summary(status,detail){
 }
 function validateConfig(c){
   const p=c.policy,b=c.broker;
-  if(!['BTC/USD','XAU/USD'].includes(c.symbol)||!['hfm','plus2','plus3','utc'].includes(c.clock)||!['multi','original','cisd'].includes(c.routeMode)||
+  if(!['BTC/USD','XAU/USD'].includes(c.symbol)||!['hfm','plus2','plus3','utc'].includes(c.clock)||!['multi','original','cisd','minimum'].includes(c.routeMode)||
      !isObj(p)||typeof p.adaptive!=='boolean'||typeof p.balanced!=='boolean'||(p.balanced&&!p.adaptive)||![1.5,2,3].includes(p.maxDistance)||!['ny','extended','btc247'].includes(p.session)||
      !isObj(b)||b.policyVersion!==201||!isObj(b.references)||!isObj(b.policies)||typeof c.goldClosures!=='string')
     throw fail('CONFIG','Invalid monitor settings.');
@@ -44,7 +43,7 @@ function validPlan(p,c,confirmed=false){
   [p.entry,p.sl,p.r,p.zl,p.zh,p.center,p.invalid].every(Number.isFinite)&&p.entry>0&&p.r>0&&p.zl>0&&p.zh>=p.zl&&
   p.bias*(p.entry-p.invalid)>0&&typeof p.route==='string'&&p.route.length<200&&
   isObj(p.policy)&&typeof p.policy.adaptive==='boolean'&&(!p.policy.adaptive||(Number.isFinite(p.atr)&&p.atr>0&&[1.5,2,3].includes(p.policy.maxDistance)))&&
-  (p.routeId!=='E'||(c.routeMode==='cisd'&&isObj(p.cisd)&&p.cisd.level===p.entry&&aligned(p.cisd.legStart)&&aligned(p.cisd.legEnd)&&p.cisd.legStart<p.cisd.legEnd&&p.cisd.legEnd<=p.armedAt&&p.cisd.executionAt===p.confirmedAt&&p.armedAt===p.confirmedAt-BAR))&&
+  (p.routeId!=='E'||(['cisd','minimum'].includes(c.routeMode)&&isObj(p.cisd)&&p.cisd.level===p.entry&&aligned(p.cisd.legStart)&&aligned(p.cisd.legEnd)&&p.cisd.legStart<p.cisd.legEnd&&p.cisd.legEnd<=p.armedAt&&p.cisd.executionAt===p.confirmedAt&&p.armedAt===p.confirmedAt-BAR))&&
   (p.routeId==='A'||typeof p.episode==='string')&&(!confirmed||(aligned(p.confirmedAt)&&p.confirmedAt===p.lastSeenAt&&p.confirmedAt>p.armedAt&&Number.isFinite(p.confirmPrice)&&p.bias*(p.confirmPrice-p.entry)>0&&isObj(p.direction)&&p.direction.bias===p.bias&&isObj(p.direction.d)&&Number.isFinite(p.direction.d.price)&&p.bias*(p.confirmPrice-p.direction.d.price)>0));
 }
 function emptyEngine(){return {pendingSetup:null,currentConfirmation:null,rearmBlocked:false,lastCancelledAt:null,storage:{},cache:null};}
@@ -79,12 +78,12 @@ function saveState(file,s){
   fs.renameSync(file+'.tmp',file);
 }
 function loadEngine(file){
-  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.3.0 dashboard index.html beside this monitor.');}
+  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.4.0 dashboard index.html beside this monitor.');}
   const match=html.match(/<script>([\s\S]*?)<\/script>/);
   if(!match)throw fail('ENGINE_MISSING','Dashboard engine not found.');
   let src=match[1];
   // Pin the signal script rather than unrelated dashboard HTML/CSS.
-  if(digest(src)!==ENGINE_SHA||!src.includes("const SIGNAL_ENGINE_VERSION='"+ENGINE+"';"))throw fail('ENGINE_MISMATCH','Dashboard signal engine does not match verified V2.3.0. Update both files together; no signal generated.');
+  if(digest(src)!==ENGINE_SHA||!src.includes("const SIGNAL_ENGINE_VERSION='"+ENGINE+"';"))throw fail('ENGINE_MISMATCH','Dashboard signal engine does not match verified V2.4.0. Update both files together; no signal generated.');
   // Only suppress browser bootstrap, advisory background M1 and repeat timer.
   // All market loading, checks, setup selection, state transitions and confirmation code remain intact.
   for(const [a,b] of [
@@ -149,7 +148,7 @@ async function scan(source,c,engine,fetchFn,now){
     record?.bias===p.bias&&record?.confirmPrice===p.confirmPrice&&rt.node('confirmStep').dataset.stage==='confirmed'&&
     state===(p.bias>0?'CONFIRMED BUY':'CONFIRMED SELL')?p:null;
   return {engine:next,decision:state,end,confirmed,verification:rt.node('brokerVerdict').textContent,
-    pullback:rt.node('pbState').textContent,cisd:rt.node('routeEState').textContent+' · '+rt.node('routeELevel').textContent+' · '+rt.node('routeEWhy').textContent,direction:rt.node('dwMomentum').textContent,cross:rt.node('dwCross').textContent,session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
+    routeMode:c.routeMode,routeGate:rt.node('routeGlobal').textContent,historyRepair:rt.node('routeHistoryRepair').textContent,routeStates:['A','B','C','E'].map(id=>id+': '+rt.node('route'+id+'State').textContent+' ('+rt.node('route'+id+'Why').textContent+')').join(' | '),pullback:rt.node('pbState').textContent,cisd:rt.node('routeEState').textContent+' · '+rt.node('routeELevel').textContent+' · '+rt.node('routeEWhy').textContent,direction:rt.node('dwMomentum').textContent,cross:rt.node('dwCross').textContent,session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
 }
 function eligible(result,state,c,now){
   const p=result.confirmed;
@@ -188,6 +187,9 @@ async function run({config=CONFIG,statePath=STATE,enginePath='index.html',fetchF
     const source=loadEngine(enginePath);state=readState(statePath,config);
     const result=await scanner(source,config,state.engine,fetchFn,now);
     summary('SCAN',config.symbol+' · '+result.decision+' · '+(result.session||'session check')+' · dashboard engine '+ENGINE);
+    summary('ROUTE MODE',result.routeMode+' · '+(result.routeGate||'Unavailable'));
+    summary('ROUTES',result.routeStates||'Unavailable');
+    summary('HISTORY REPAIR',result.historyRepair||'Unavailable');
     summary('PULLBACK',result.pullback||'Unavailable');
     summary('CISD',result.cisd||'Unavailable');
     summary('D1/W1',(result.direction||'Unavailable')+' · '+(result.cross||'no weekly-open cross'));
