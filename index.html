@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101722">
-<title>AI BBMA PRO V2.4.2</title>
+<title>AI BBMA PRO V2.4.3</title>
 <style>
 :root{color-scheme:dark;--bg:#0b111a;--panel:#131d2a;--line:#273548;--text:#eaf1fa;--muted:#99adc3;--mint:#55d6b7;--red:#ff8990;--amber:#f5c66f;--blue:#81acff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{color:var(--mint)}.shell{max-width:1080px;margin:auto;padding:20px 15px max(28px,env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;height:40px;width:40px;border-radius:11px;background:#123a38;color:var(--mint);font-weight:900;font-size:15px;border:1px solid #28625a}.title{font-size:19px;font-weight:750;letter-spacing:-.5px;line-height:1.15}.sub{font-size:11px;color:var(--muted);margin-top:4px}.version{font-size:11px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--muted);white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;overflow:hidden}.market{padding:14px}.marketrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.symbol{font-size:16px;font-weight:750}.symbol small{display:block;color:var(--muted);font-size:11px;font-weight:500}.price{font-size:29px;font-weight:750;letter-spacing:-.9px;line-height:1.15;text-align:right}.label{font-size:11px;color:var(--muted);font-weight:600}.market-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:14px 0 10px}button,select,input[type=number],input[type=file]{border:1px solid #3a4b60;background:#1b293b;color:var(--text);border-radius:8px;padding:10px;min-height:42px;max-width:100%}button.primary{background:var(--mint);color:#092b26;font-weight:750;border-color:var(--mint)}button.secondary{color:var(--muted);font-weight:650}.statusline{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.dot{width:8px;height:8px;background:var(--amber);border-radius:50%;flex:none;margin-top:5px}.dot.green{background:var(--mint)}.dot.red{background:var(--red)}.dot.gray{background:#728398}.grid{display:grid;gap:12px;grid-template-columns:1fr}.grid .panel{margin:0}.hero{position:relative;border-top:3px solid var(--amber)}.hero[data-tone=green]{border-top-color:var(--mint)}.hero[data-tone=red]{border-top-color:var(--red)}.herohead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#233043;color:var(--muted);white-space:nowrap}.pill.green{color:var(--mint);background:#133b36}.pill.red{color:var(--red);background:#3e252f}.pill.amber{color:var(--amber);background:#383020}.decision{font-size:24px;line-height:1.15;letter-spacing:-.6px;margin:10px 0 8px;font-weight:800;color:var(--amber);overflow-wrap:anywhere}.green{color:var(--mint)}.red{color:var(--red)}.amber{color:var(--amber)}.reason{font-size:13px;color:#c6d2e0;min-height:18px;margin:0 0 14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric{border:1px solid var(--line);border-radius:9px;background:#101927;padding:9px 8px;min-width:0}.metric .value{font-weight:750;font-size:15px;margin-top:4px;overflow-wrap:anywhere}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}.sectionhead h2{font-size:15px;letter-spacing:-.2px;margin:0}.sectionhead .muted{font-size:11px;color:var(--muted)}.planzone{border-radius:10px;background:#101927;border:1px solid var(--line);padding:12px;margin-bottom:10px}.zoneval{font-size:20px;letter-spacing:-.4px;font-weight:750;margin:3px 0 0;overflow-wrap:anywhere}.planwatch{font-size:12px;color:var(--muted);margin-top:6px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.level strong{display:block;font-size:17px;letter-spacing:-.25px;margin-top:3px;overflow-wrap:anywhere}.level.entry{border-color:#3b806f;background:#142d2b}.note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.5}.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.checks li{display:flex;align-items:center;gap:7px;font-size:12px;border-bottom:1px solid #233143;padding:7px 0;min-width:0;color:#d7e2ed}.ico{width:17px;height:17px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:800;background:#343027;color:var(--amber)}.ico.ok{background:#153b35;color:var(--mint)}.progress{height:5px;overflow:hidden;border-radius:5px;background:#29384a;margin-bottom:10px}.progress span{display:block;height:100%;background:var(--mint);width:0;transition:width .25s}.table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.table th{font-size:10px;color:var(--muted);font-weight:650;text-align:left;padding:8px 3px;line-height:1.3}.table td{padding:10px 3px;border-top:1px solid var(--line);white-space:nowrap;letter-spacing:-.2px}.table th:nth-child(1){width:13%}.table th:nth-child(2){width:18%}.table th:nth-child(3),.table th:nth-child(4){width:24%}.table th:nth-child(5){width:21%;text-align:right}.table td:last-child{text-align:right}.tag{font-size:10px;font-weight:750;display:inline-block;padding:3px 6px;border-radius:5px;color:var(--muted);background:#243143}.tag.yes{color:var(--mint);background:#173935}.tag.no{color:var(--amber);background:#383020}.chartwrap{height:120px;border-radius:9px;background:#101927;overflow:hidden;position:relative}.chartwrap canvas{width:100%;height:100%;display:block}.emptychart{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;pointer-events:none}.volstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.volstats>div{background:#101927;border-radius:8px;padding:9px}.volstats strong{display:block;font-size:17px;margin-top:3px}details.panel{padding:0}details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;cursor:pointer;font-size:14px;font-weight:700}details summary::-webkit-details-marker{display:none}details summary::after{content:'+';font-size:19px;color:var(--muted);line-height:1}details[open] summary::after{content:'−'}details[open] summary{border-bottom:1px solid var(--line)}.detailbody{padding:14px 16px}.detailbody p{margin:0 0 10px;font-size:12px;color:#bdcbd9}.detailbody table{border-collapse:collapse;width:100%;font-size:11px}.detailbody td,.detailbody th{text-align:left;border-bottom:1px solid var(--line);padding:8px 2px;overflow-wrap:anywhere}.detailbody th{color:var(--muted)}.replayrow{display:flex;gap:8px;align-items:center;margin-top:10px}.replayrow input{width:100px}.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}.stack{margin-top:12px}.hidden{display:none!important}
@@ -44,7 +44,7 @@
 .tailTable td:first-child small{font-size:10px;color:var(--muted);display:block}
 .tailTable td:last-child{font-size:10px;font-weight:700;line-height:1.35}
 .tailTable td:last-child small{display:block;font-weight:500;color:var(--muted);margin-top:2px}
-.tailTable tr[data-tf]{cursor:pointer}.tailTable tr[data-tf]:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
+.tailLifeStatus{display:block;font-size:10px;line-height:1.35;overflow-wrap:normal}.tailLifeGrid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.tailLifeGrid>div{min-width:0;border:1px solid var(--line);border-radius:8px;padding:9px;background:#151f2d}.tailLifeGrid strong{display:block;font-size:12px;line-height:1.4;margin:5px 0;overflow-wrap:anywhere}.tailLifeGrid p{font-size:11px;line-height:1.5;margin:5px 0;color:var(--muted);overflow-wrap:anywhere}.tailTable tr[data-tf]{cursor:pointer}.tailTable tr[data-tf]:focus-visible{outline:2px solid var(--mint);outline-offset:-2px}
 .tailRecovery{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
 .tailRecovery>div{border:1px solid var(--line);border-radius:8px;padding:9px;min-width:0;background:#101927}
 .tailRecovery b{display:block;font-size:13px;margin-top:3px;overflow-wrap:anywhere}
@@ -121,7 +121,7 @@
 </head>
 <body>
 <main class="shell">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility · multi-route</div></div></div><span class="version">V2.4.2 · Dual-source recovery</span></header>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility · multi-route</div></div></div><span class="version">V2.4.3 · Tail → body recovery</span></header>
 <section class="panel market" aria-label="Market controls">
 <div class="marketrow"><div class="symbol" id="marketName">XAU/USD<small id="provider">Biquote · closed M5</small></div><div><div class="price" id="price">—</div><div class="label" style="text-align:right" id="priceTime">Last completed candle</div></div></div>
 <p id="liveQuote" class="note" style="margin:6px 0 8px">Live quote: awaiting provider.</p><div class="market-actions"><select id="symbol" aria-label="Market"><option>XAU/USD</option><option>BTC/USD</option></select><button class="primary" id="start">Start</button><button class="secondary" id="stop">Stop</button></div>
@@ -266,9 +266,9 @@
 <div class="tailExtremes"><div><span class="label">D1 observed lower tail</span><strong id="tailDayLow">—</strong><small id="tailLowShared">Awaiting data</small></div><div><span class="label">D1 observed upper tail</span><strong id="tailDayHigh">—</strong><small id="tailHighShared">Awaiting data</small></div></div>
 <div class="tailRecovery"><div><span class="label" id="tailBodyLabel">Body recovery level</span><b id="tailBodyLevel">—</b><small id="tailBodyInfo">H12 / H8 / H4</small></div><div><span class="label">Completed M5 confirmation</span><b id="tailM5Status">WAIT</b><small id="tailM5Info">Original entry rules</small></div></div>
 <div class="tailToggle" role="group" aria-label="Tail comparison side"><button id="tailAuto" type="button" aria-pressed="true">Auto · bias</button><button id="tailLower" type="button" aria-pressed="false">Lower tails</button><button id="tailUpper" type="button" aria-pressed="false">Upper tails</button></div>
-<table class="tailTable"><thead><tr><th>TF<br>Prev / now</th><th>Previous tail</th><th>Observed tail</th><th>Zone recovery</th></tr></thead><tbody id="tailRows"></tbody></table>
+<table class="tailTable"><thead><tr><th>TF<br>Prev / now</th><th>Previous tail</th><th>Observed tail</th><th>Tail → body recovery</th></tr></thead><tbody id="tailRows"></tbody></table>
 <p class="note" id="tailDataNote">Waiting for candle data. Tap a timeframe for its chart.</p>
-<p class="note">A tail is the observed low/high, not a confirmed turning point. Shared extremes across overlapping periods are one observation, not independent votes. H1 is an additional advisory reference; the direction counts and H12/H8/H4 recovery checks are unchanged. Advisory only; does not change the entry decision, alerts or risk settings.</p>
+<p class="note">A tail is the observed low/high, not a confirmed turning point. Shared extremes across overlapping periods are one observation, not independent votes. H6, H2 and H1 are additional advisory references; the direction counts and H12/H8/H4 recovery checks are unchanged. Tail → body tracks contact with the previous wick zone, then recovery relative to the current candle’s own opening price. Prior body-edge reclaim remains separate. Live preview is provisional; source gaps show WAIT. Advisory only; does not change the entry decision, alerts or risk settings.</p>
 </section>
 
 </div>
@@ -315,11 +315,11 @@
 <p class="note" id="intelTestStatus" role="status">No H84 research run.</p><div id="intelTestResults" class="testResults"></div>
 <p class="note">A = original confirmations. B = A with matching H84 pressure before 84h, or two post-H84 closes beyond a fixed edge / retest. C = B plus aligned completed H1 or M5 sweep recovery, no conflicting sweep. Evaluate at confirmation time only. Next M5 open, original locked SL, illustrative 2R target, exit after 12 bars if neither hit, SL first when both hit. Modeled cost is a user-set approximation (default 5 bps, not HFM fees). Gaps or invalid fills unresolved. No automated parameter selection, orders or live rule changes. Test unseen data separately.</p></div></details>
 <details class="panel"><summary>Trading formula &amp; limitations</summary><div class="detailbody">
-<p><b>V2.4.2 minimum (experimental):</b> A/B/C/E are alternative routes, not an all-route checklist. B/C require their own continuous history; four-bar H4/H1 alignment is context, not a veto. C may arm after an M5 hourly-open retest and directional reclaim/rejection without the same-hour M15 close; a later closed M5 must confirm. A retains its full 20-candle BBMA requirements. E retains its original closed body CISD rule. Minimum mode enforces ATR distance and false-break protection on A even when Classic is selected. No change to the mandatory D1 open, freshness, selected session, optional strict HFM verification, invalidation or deduplication. Targeted BTC candle repair uses only original provider data. Default A/B/C remains unchanged; select Minimum explicitly and compare historical results before live use.</p><p><b>V2.3.0 experimental E (CISD):</b> D1 bias primary; W1/H84, M15 alignment, local sweep/reclaim and room to the nearest prior opposing H1/H4 extreme are quality context only. Find the recent 2–12 consecutive countertrend M5 bodies, freeze first body open, require at least 0.5 prior ATR depth and 0.35 ATR body delivery; one verified H1/H4 previous open/body edge/extreme or current D1 open within 0.5 ATR of pullback extreme. Up to four completed recovery bars before the new body cross. Confirm first new M5 body close beyond the reference, body at least 0.5 prior ATR and 55% of candle range, minimum clearance 0.05 ATR. Reject earlier closes, same-bar invalidation, directional false-break, excessive extension, stale data, closed session or strict broker blocks. Existing locked A/B/C setup takes precedence; otherwise E may confirm immediately in explicit CISD mode. All routes share the original 15-minute cooldown in multi-mode. Actual next open is not verified in live closed-candle scan; replay uses next recorded M5 open with modeled costs. Default A/B/C unchanged. Thresholds are experimental, not validated win rates.</p><p><b>V2.2.0 baseline rules:</b> Latest closed M5 above current provider D1 open = BUY bias; below = SELL bias; equal or unverified open = WAIT. W1 current open adds alignment and fresh closed-M5 cross context only. Opening prices require the actual aligned first source candle or a user-verified closure before the first traded candle. Prior W1 coverage is advisory in automatic mode. Explicit strict HFM mode still requires its comparison. A uses 20 complete D1/H12/H8/H4 bars, local H1/M15 and continuous M5; B/C retain their own local rules. No automatic entry from an open cross. Historical signal studies use D1 direction as well; older research results are not comparable without re-running. Earlier version descriptions below describe historical behavior, superseded where noted.</p><p><b>V2.0.8 Gold history:</b> Biquote provides limited rolling history (H1 168, H4 180, D1 500). The scanner automatically loads native H4/D1 and accumulates closed source history locally. Native bars may be used only at exact matching clock boundaries, with overlapping finer prices checked for conflicts. Native OHLC is provider-reported, not independently verified tick coverage. An explicitly verified dated UTC closure can bridge a session break; it creates no synthetic candles. The provider has not published an exact historical Gold session calendar, so no automatic inferred closure is trusted. Original W1 calendar-only check remains explicitly labeled; verified higher-timeframe history is used for A and the H4/H1 requirement of B/C. All M5 execution, breakout/retest and confirmation checks remain continuous; no BTC changes.</p><p><b>V2.0.7 progressive monitoring:</b> 1 complete closed candle shows body direction, 2–3 show early close movement, 4–21 show provisional pressure using the latest 4 completed candles, and from 8 candles a simple small-body count is available. Full phase, range, ATR20 and momentum still require 22 consecutive complete candles. Existing history is fetched automatically; no waiting for new candles when validated history already exists. Gaps, partial data, or provider limits can still make a timeframe unavailable. The provisional metrics never replace the full early-watch or entry rules. No additional provider requests.</p>
+<p><b>V2.4.3 minimum (experimental):</b> A/B/C/E are alternative routes, not an all-route checklist. B/C require their own continuous history; four-bar H4/H1 alignment is context, not a veto. C may arm after an M5 hourly-open retest and directional reclaim/rejection without the same-hour M15 close; a later closed M5 must confirm. A retains its full 20-candle BBMA requirements. E retains its original closed body CISD rule. Minimum mode enforces ATR distance and false-break protection on A even when Classic is selected. No change to the mandatory D1 open, freshness, selected session, optional strict HFM verification, invalidation or deduplication. Targeted BTC candle repair uses only original provider data. Default A/B/C remains unchanged; select Minimum explicitly and compare historical results before live use.</p><p><b>V2.3.0 experimental E (CISD):</b> D1 bias primary; W1/H84, M15 alignment, local sweep/reclaim and room to the nearest prior opposing H1/H4 extreme are quality context only. Find the recent 2–12 consecutive countertrend M5 bodies, freeze first body open, require at least 0.5 prior ATR depth and 0.35 ATR body delivery; one verified H1/H4 previous open/body edge/extreme or current D1 open within 0.5 ATR of pullback extreme. Up to four completed recovery bars before the new body cross. Confirm first new M5 body close beyond the reference, body at least 0.5 prior ATR and 55% of candle range, minimum clearance 0.05 ATR. Reject earlier closes, same-bar invalidation, directional false-break, excessive extension, stale data, closed session or strict broker blocks. Existing locked A/B/C setup takes precedence; otherwise E may confirm immediately in explicit CISD mode. All routes share the original 15-minute cooldown in multi-mode. Actual next open is not verified in live closed-candle scan; replay uses next recorded M5 open with modeled costs. Default A/B/C unchanged. Thresholds are experimental, not validated win rates.</p><p><b>V2.2.0 baseline rules:</b> Latest closed M5 above current provider D1 open = BUY bias; below = SELL bias; equal or unverified open = WAIT. W1 current open adds alignment and fresh closed-M5 cross context only. Opening prices require the actual aligned first source candle or a user-verified closure before the first traded candle. Prior W1 coverage is advisory in automatic mode. Explicit strict HFM mode still requires its comparison. A uses 20 complete D1/H12/H8/H4 bars, local H1/M15 and continuous M5; B/C retain their own local rules. No automatic entry from an open cross. Historical signal studies use D1 direction as well; older research results are not comparable without re-running. Earlier version descriptions below describe historical behavior, superseded where noted.</p><p><b>V2.0.8 Gold history:</b> Biquote provides limited rolling history (H1 168, H4 180, D1 500). The scanner automatically loads native H4/D1 and accumulates closed source history locally. Native bars may be used only at exact matching clock boundaries, with overlapping finer prices checked for conflicts. Native OHLC is provider-reported, not independently verified tick coverage. An explicitly verified dated UTC closure can bridge a session break; it creates no synthetic candles. The provider has not published an exact historical Gold session calendar, so no automatic inferred closure is trusted. Original W1 calendar-only check remains explicitly labeled; verified higher-timeframe history is used for A and the H4/H1 requirement of B/C. All M5 execution, breakout/retest and confirmation checks remain continuous; no BTC changes.</p><p><b>V2.0.7 progressive monitoring:</b> 1 complete closed candle shows body direction, 2–3 show early close movement, 4–21 show provisional pressure using the latest 4 completed candles, and from 8 candles a simple small-body count is available. Full phase, range, ATR20 and momentum still require 22 consecutive complete candles. Existing history is fetched automatically; no waiting for new candles when validated history already exists. Gaps, partial data, or provider limits can still make a timeframe unavailable. The provisional metrics never replace the full early-watch or entry rules. No additional provider requests.</p>
 <p><b>V2.0.6 independent history:</b> A keeps its original 20-candle local structural minimum, 20 H1 and 2 M15. B needs the verified current D1 open, 4 consecutive complete H4 and H1 periods, 22 consecutive closed M5 with ATR20, and 21 or more completed M15 or M30 periods for the selected breakout. C needs the verified current D1 open, the same H4/H1/M5 minimum, 22 consecutive M5 before the current hourly open, continuous M5 from that open and a completed same-hour M15. Missing or interrupted required data blocks that route only. Current D1 open verification, session, freshness, directional alignment, false-breakout protection, ATR limits, locked later M5 confirmation and deduplication remain unchanged. No invented candles or live HFM connection.</p>
 <p><b>V2.0.5 experimental multi-route:</b> A retains the original BBMA setup logic with the new D1 direction. B requires a completed M15/M30 breakout of the prior 8-candle range (compact range or smaller bodies versus older candles), then a later M5 zone retest/rejection. C uses the current H1 open, a one-M5-ATR band on the preferred side, completed same-hour M15 direction and M5 rejection. Both require H4/H1 completed 4-candle directional structure, exact local coverage and the current D1 open bias. Both apply ATR distance/false-break guards even in Classic mode. D detects a closed H4 star proxy or M15 sweep/reclaim; FVG and last opposing candle body (OB proxy) are diagnostic references only. These measurable proxies are not validated predictive patterns. No volume feed or institutional-order claims. Multi-mode prioritizes A then B then C, preserves a locked route, deduplicates B/C episodes and waits 15 minutes after a confirmation before any new route. No automatic orders. Original-only mode restores original A rule behavior.</p><p>Current D1 opening price sets direction (V2.2.0); previous W1 is historical reference only. D1/H12/H8/H4 previous candle body or tail zones: at least two touches and H4 BBMA overlap. H1 narrows the area; M15 reversal and M5 momentum, reversal or base retest provide conditional timing. NY weekday window: 10:30–16:00 by default; broader optional modes are available in Intel settings.</p><p>BB20 (2 deviations), LWMA5/10, EMA50+5 and EMA200 (when available). M5 classic strong-body threshold ≥2× preceding 20-candle mean (Adaptive can change it); sudden volatility ≥3×. Pattern labels are simplified candidates. V1.8 adds M5 market-phase, compression, adaptive threshold and directional false-breakout analysis, plus a frozen ATR extension guard. Quality is a diagnostic count, not a probability.</p><p>Full H1/M15/M5 readiness locks the M5 high (buy) or low (sell). A later completed M5 must close beyond it within three consecutive candles in Classic/Strict, or six in Balanced, while direction, structure, M15 readiness, session and data remain valid. Invalidation or missed candles cancels the setup. Replay has no live alert.</p><p>V2.0.4 shows a local-clock countdown to the configured NY session open or close in MYT, including DST and weekends. The timer is display-only and never approves an entry or bypasses a data/session gate.</p><p>V2.0.3 adds separate multi-timeframe monitoring (MN1 through M1), advisory early-watch sensitivity, range and candle diagnostics. The original M5 setup, source gates, and session remain unchanged. New modes do not change original confirmations. Insufficient data stays unavailable.</p><p>V2.0.2 adds H1 to Dynamic tail detection, including previous and current candle comparison and live preview from the same provider. H1 tail monitoring does not change the entry checklist or strategy.</p><p>V2.0.1 automatically validates the previous provider W1 and renews the reference at the Sunday boundary. In automatic mode older matching-calendar MT5 references expire without blocking new signals. Optional current HFM comparison and strict mode remain available. Since V2.2.0, a previous W1 source or manual conflict blocks only in optional strict mode. No HFM feed is connected; no prices are substituted.</p><p>V1.9.9 compares W1 and current H84 OHLC at the same timestamp before they share a display snapshot and chart scale. After hour 84 H84 is fixed, and differences are expected. Any display conflict is reported, not overwritten, without changing signal rules.</p><p>V1.9.7 counts W1 from Sunday 00:00 through Saturday in the selected candle clock. W0.5 is only the first 84 elapsed hours of that W1; the candle does not restart midweek. Three consecutive weekly first-H84 candles are compared for structure. After the lock, newer candles are monitored against the fixed range. Live previews do not change confirmation rules.</p><p>V1.9.4 Dynamic tail detection compares each prior high/low and body edge with the observed developing candle. It uses the same candle boundaries and source as the existing popup. Tail/recovery states are advisory only and do not enter historical signal comparisons or alter the original rules.</p><p>Unvalidated rule-based signals, not profit probabilities. No automatic orders or guaranteed fills. Illustrative SL/TP omit spread and slippage.</p></div></details>
 </div>
-<footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.4.2</footer>
+<footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.4.3</footer>
 </main>
 <div id="frameOverlay" class="frameOverlay hidden">
 <section id="frameViewer" class="frameViewer" role="dialog" aria-modal="true" aria-labelledby="viewerHeading">
@@ -327,6 +327,7 @@
  <div class="viewerStatusLine"><span id="viewerTouch" class="pill">WAIT</span><span class="label" id="viewerStamp">No data loaded</span></div>
  <div class="syncCompact hidden" id="frameSyncStatus"><div class="label" id="frameSyncTitle">W1 / W0.5 · shared chart scale</div><strong id="frameSyncLabel">WAITING</strong><p class="note syncNote" id="frameSyncNote"></p><p class="note" id="frameSyncScale"></p></div>
 <p id="frameClock" class="note">Candle time: —</p><p id="frameOHLC" class="note" style="font-variant-numeric:tabular-nums"></p><div id="frameChart" class="frameChart" role="img" aria-label="Candlestick chart awaiting data"></div>
+<div class="tailPopup" id="frameTailLifecycle"><h4>Tail → body lifecycle</h4><p class="note" id="frameLifeSource">Awaiting validated source intervals.</p><div class="tailLifeGrid" id="frameLifeCards"></div><p class="note">Current candle direction is determined by its own open, not the previous body's edge. A source interval can establish contact and recovery by its close, not the exact intrabar path. Advisory only.</p></div>
  <p id="frameHalfWindows" class="note hidden"></p>
  <p class="note" id="frameLiveNote">Developing candle preview is separate from the completed M5 scan.</p>
 <div class="tailPopup hidden" id="frameSyncPanel">
@@ -358,7 +359,7 @@
 </div>
 <script>
 'use strict';
-const SIGNAL_ENGINE_VERSION='2.4.2';
+const SIGNAL_ENGINE_VERSION='2.4.3';
 const $=x=>document.getElementById(x),fmt=x=>Number.isFinite(x)?x.toFixed(2):'—',range=(lo,hi)=>Number.isFinite(lo)&&Number.isFinite(hi)?fmt(lo)+' – '+fmt(hi):'—',MIN=60000,DAY=86400000;
 const tf=[['W1',10080],['D1',1440],['H12',720],['H8',480],['H4',240]];
 const displayFrames=[tf[0],['W0.5',5040],...tf.slice(1)];
@@ -745,7 +746,7 @@ function calculateSetup(a,sets,h,m,active,fresh,policy,direction){
 }
 
 // V1.9.3: display-only candlestick popup for the original structure table.
-const frameNames={W1:'Weekly','W0.5':'Half-week · H84',D1:'Daily',H12:'12-hour',H8:'8-hour',H4:'4-hour',H1:'1-hour'};
+const frameNames={W1:'Weekly','W0.5':'Half-week · H84',D1:'Daily',H12:'12-hour',H8:'8-hour',H6:'6-hour',H4:'4-hour',H2:'2-hour',H1:'1-hour'};
 let frameOpen=false,selectedFrame='H4',frameSnapshots={},frameMeta=null,frameLoading=false,frameReturnFocus=null;
 function openFrame(name,origin){
  if(!Object.prototype.hasOwnProperty.call(frameNames,name))return;
@@ -832,11 +833,12 @@ function makeRawPreview(v,now=Date.now()){
  const activeBucket=bucket(now,v.minute),scanBucket=bucket(frameMeta.end-1,v.minute);
  // Avoid comparing a new structure period against the old reference while waiting for its closed M5 scan.
  if(activeBucket!==scanBucket)return {view:v,observedAt:frameMeta.end,rollover:true,note:'New '+v.name+' candle started. Waiting for the next completed M5 scan to establish its reference.'};
- let current=copyCandle(v.cur),latest=0,added=false,partial=false;
+ let current=copyCandle(v.cur),extra=null,latest=0,added=false,partial=false;
  const merge=(x,last,observed)=>{
   if(!x||bucket(x.t,v.minute)!==activeBucket||x.t<frameMeta.end||v.name==='W0.5'&&x.t>=bucketEnd(v.t,5040))return;
   if(!current){current={...x,t:activeBucket};partial=true}
   else {current.h=Math.max(current.h,x.h);current.l=Math.min(current.l,x.l);if(last>=latest)current.c=x.c}
+  if(!extra)extra=copyCandle(x);else{extra.h=Math.max(extra.h,x.h);extra.l=Math.min(extra.l,x.l);if(last>=latest)extra.c=x.c}
   latest=Math.max(latest,last);added=true;partial=partial||observed
  };
  if(previewSeed&&previewSeedAt<=now&&now-previewSeedAt<90000&&previewSeed.t===frameMeta.end)merge(previewSeed,previewSeedAt,false);
@@ -845,7 +847,7 @@ function makeRawPreview(v,now=Date.now()){
  }
  if(!added||!current)return base;
  const zone=zoneForFrame(v),liveHit=!!(zone&&current.l<=zone.hi&&current.h>=zone.lo),liveName=frameMeta.symbol==='BTC/USD'?(quoteFresh(now)?'Coinbase live':'Coinbase snapshot'):'Biquote developing snapshot';
- return {view:{...v,cur:current,hit:liveHit,preview:true},observedAt:latest,note:liveName+' · '+fmt(current.c)+' · '+mytime(latest)+' · preview overlap '+(liveHit?'YES':'NO')+'. '+(partial?'Observed range may be incomplete. ':'')+'Scan touch and signals are unchanged. Not HFM quotes.'}
+ return {view:{...v,cur:current,hit:liveHit,preview:true},observedAt:latest,extra,note:liveName+' · '+fmt(current.c)+' · '+mytime(latest)+' · preview overlap '+(liveHit?'YES':'NO')+'. '+(partial?'Observed range may be incomplete. ':'')+'Scan touch and signals are unchanged. Not HFM quotes.'}
 }
 
 
@@ -969,10 +971,16 @@ function hourTailFrame(a,end,bias){
  const hit=!!(p&&cur&&bias&&cur.l<=Math.max(edge,tail)&&cur.h>=Math.min(edge,tail));
  return {name:'H1',minute:60,p,cur,bias,edge,tail,hit,structural:false,observedClosed:false,sourceIncomplete:!p||end>t&&!cur};
 }
-function captureFrames({sets,end,fresh,q,half,hourTail}){
+function captureFrames({sets,end,fresh,q,half,hourTail,source=[]}){
  const next={};
  for(const s of sets){const minute=tf.find(v=>v[0]===s.name)[1];next[s.name]={name:s.name,minute,p:copyCandle(s.p),cur:copyCandle(s.cur),bias:q.bias,edge:s.edge,tail:s.tail,hit:!!s.hit,structural:true,observedClosed:false}}
- next['W0.5']=half;next.H1=hourTail;frameSnapshots=next;frameMeta={symbol:$('symbol').value,end,fresh,live:liveMode,bias:q.bias,h4:q.h4,m5Trigger:q.trigger,scanClose:chartData.at(-1)?.c};frameLoading=false;if(frameOpen)renderFrameViewer()
+ next['W0.5']=half;next.H1=hourTail;
+ for(const name of ['H6','H2']){const minute=MTF_NAMES[name],t=bucket(end,minute),prior=bucket(t-1,minute),p=intelWindow(source,prior,t),cur=intelWindow(source,t,end),bias=q.bias;
+  const edge=p&&bias?(bias>0?Math.min(p.o,p.c):Math.max(p.o,p.c)):NaN,tail=p&&bias?(bias>0?p.l:p.h):NaN;
+  next[name]={name,minute,p,cur,bias,edge,tail,hit:!!(p&&cur&&bias&&cur.l<=Math.max(edge,tail)&&cur.h>=Math.min(edge,tail)),structural:false,observedClosed:false};
+ }
+ for(const v of Object.values(next))v.tailLife=tailLifeCapture(v,source,end);
+ frameSnapshots=next;frameMeta={symbol:$('symbol').value,end,fresh,live:liveMode,bias:q.bias,h4:q.h4,m5Trigger:q.trigger,scanClose:chartData.at(-1)?.c};frameLoading=false;if(frameOpen)renderFrameViewer()
 }
 function clearFrameSnapshots(){mtfReset();intelScan=null;frameSnapshots={};frameMeta=null;frameLoading=false;brokerAudit=null;renderBrokerComparison();renderTailEngine();if(frameOpen)renderFrameViewer()}
 function setFrameLoading(){routeReset("SCANNING");mtfReset("SCANNING");frameLoading=true;renderBrokerComparison();renderTailEngine();if(frameOpen)renderFrameViewer()}
@@ -1017,6 +1025,80 @@ function tailSide(p,c,side){
  const comparison=side>0?(tailCmp(extreme,tail)>0?'Higher low':tailCmp(extreme,tail)<0?'Lower low':'Equal low'):(tailCmp(extreme,tail)>0?'Higher high':tailCmp(extreme,tail)<0?'Lower high':'Equal high');
  return {tail,edge,extreme,comparison,pierced,tailReclaimed,bodyReclaimed,touch,status,tone,relativeClose};
 }
+// V2.4.3 — chronological tail-to-own-open lifecycle. Never used as an entry gate.
+const TAIL_LIFE_FRAMES=['W1','W0.5','D1','H12','H8','H6','H4','H2','H1'];
+function tailLifeStart(p,open,side){
+ return {side,open,tail:side>0?p.l:p.h,edge:side>0?Math.min(p.o,p.c):Math.max(p.o,p.c),touched:false,extreme:null,contact:null,firstTouch:null,firstTouchDuration:null,everRecovered:false,adverseSeen:false,crossed:false,firstRecovery:null,recoveryDuration:null,failedAt:null,close:open,status:'NO ZONE TOUCH',tone:''};
+}
+function tailLifeStep(s,b,at,duration){
+ const side=s.side,extreme=side>0?b.l:b.h,lo=Math.min(s.edge,s.tail),hi=Math.max(s.edge,s.tail),touch=b.l<=hi&&b.h>=lo;
+ s.close=b.c;
+ if(touch&&!s.touched){
+  s.touched=true;s.firstTouch=at;s.firstTouchDuration=duration;s.extreme=extreme;
+  // For a zone penetrated from outside, require the close to return past its outer boundary.
+  s.contact=side>0?Math.max(s.tail,b.l):Math.min(s.tail,b.h);
+ }
+ if(!s.touched)return s;
+ if(side*(extreme-s.extreme)<0)s.extreme=extreme;
+ if(touch){const contact=side>0?Math.max(s.tail,b.l):Math.min(s.tail,b.h);if(side*(contact-s.contact)<0)s.contact=contact}
+ if(side*(extreme-s.open)<0)s.adverseSeen=true;
+ const rebound=side*(s.close-s.extreme),fromContact=side*(s.close-s.contact),favorable=side*(s.close-s.open)>0;
+ const recovered=favorable&&rebound>0&&fromContact>0;
+ if(recovered){
+  if(!s.everRecovered){s.firstRecovery=at;s.recoveryDuration=duration}
+  s.everRecovered=true;s.crossed=s.crossed||s.adverseSeen;
+  s.status=side>0?'BULLISH BODY RECOVERY':'BEARISH BODY RECOVERY';s.tone=side>0?'green':'red';
+ }else if(s.everRecovered){
+  if(s.status!=='RECOVERY FAILED')s.failedAt=at;
+  s.status='RECOVERY FAILED';s.tone='amber';
+ }else if(rebound>0&&fromContact>0){s.status='RECOVERING';s.tone='amber'}
+ else{s.status='TAIL TOUCHED';s.tone='amber'}
+ return s;
+}
+function tailLifeCapture(v,source,end){
+ const p=copyCandle(v?.p),c=copyCandle(v?.cur);
+ if(!p||!c)return {reason:'Previous or current candle unavailable.'};
+ const priorEnd=bucketEnd(p.t,v.minute),expectedStart=bucketEnd(p.t,v.name==='W0.5'?10080:v.minute),finish=Math.min(end,bucketEnd(c.t,v.minute));
+ if(expectedStart!==c.t||finish<=c.t)return {reason:'Awaiting adjacent candle periods.'};
+ const vp=intelWindow(source,p.t,priorEnd),vc=intelWindow(source,c.t,finish);
+ if(!syncSame(p,vp)||!syncSame(c,vc))return {reason:'Continuous H1/M5 history or matching OHLC unavailable.'};
+ const lower=tailLifeStart(p,c.o,1),upper=tailLifeStart(p,c.o,-1);
+ for(let i=intelFirstIndex(source,c.t);i<source.length&&source[i].t<finish;i++){
+  const b=source[i];tailLifeStep(lower,b,b.t+b.d,b.d);tailLifeStep(upper,b,b.t+b.d,b.d);
+ }
+ return {lower,upper,finish,locked:!!v.observedClosed};
+}
+function tailLifeView(preview,now=Date.now(),closedOnly=false){
+ const v=preview?.view,base=v?.tailLife;
+ if(!frameMeta||frameLoading||frameMeta.live&&(!frameMeta.fresh||now<frameMeta.end||now-frameMeta.end>=5*MIN)||preview?.rollover)return {reason:'Scan updating, stale, or new candle period. Await fresh scan.'};
+ if(!base?.lower)return {reason:base?.reason||'Awaiting validated candle history.'};
+ if(!closedOnly&&!base.locked&&preview.extra&&v.preview){
+  const at=preview.observedAt;
+  return {...base,lower:tailLifeStep({...base.lower},preview.extra,at,0),upper:tailLifeStep({...base.upper},preview.extra,at,0),preview:true,finish:at};
+ }
+ return base;
+}
+function tailLifeStamp(t,d){
+ return Number.isFinite(t)?mytime(t)+(d?' · '+(d===60*MIN?'H1':'M5')+' interval close':' · observed preview'):'—';
+}
+function tailLifePopup(preview,now){
+ const life=tailLifeView(preview,now),c=preview?.view?.cur;
+ put('frameLifeSource',life.lower?(life.locked?'FIXED H84':life.preview?'LIVE PREVIEW · provisional':frameMeta.live?'COMPLETED SOURCE SCAN · developing TF':'HISTORICAL REPLAY')+' · '+mytime(life.finish):'WAIT · '+life.reason);
+ $('frameLifeCards').innerHTML=['lower','upper'].map(k=>{
+  const r=life[k],label=k==='lower'?'Lower tail → bullish':'Upper tail → bearish',dir=k==='lower'?1:-1;
+  if(!r)return '<div><span class="label">'+label+'</span><strong class="amber">WAIT</strong></div>';
+  const sign=x=>(x>0?'+':'')+fmt(x),body=r.close-r.open,move=r.extreme===null?null:r.close-r.extreme;
+  return '<div><span class="label">'+label+'</span><strong class="'+r.tone+'">'+r.status+'</strong><p>Prior wick zone: '+range(Math.min(r.tail,r.edge),Math.max(r.tail,r.edge))+'</p><p>Current open: <b>'+fmt(r.open)+'</b><br>Observed close: '+fmt(r.close)+'<br>Body: '+sign(body)+' · '+(body>0?'Bullish':body<0?'Bearish':'Neutral')+'</p><p>Tail contact: '+(r.touched?'YES':'NO')+(r.touched?'<br>Observed extreme: '+fmt(r.extreme)+'<br>'+ (dir>0?'Rise':'Fall')+' from extreme: '+fmt(dir*move):'')+'</p><p>Own open: '+(dir*body>0?'favorable side':dir*body===0?'at open':'opposing side')+(r.crossed?' · recovery cross observed':'')+'<br>Prior body edge: '+(r.touched&&dir*(r.close-r.edge)>0?'reclaimed':'not reclaimed')+'</p>'+(r.touched?'<p>First touch by '+tailLifeStamp(r.firstTouch,r.firstTouchDuration)+(r.firstRecovery?'<br>First recovery by '+tailLifeStamp(r.firstRecovery,r.recoveryDuration):'')+'</p>':'')+'</div>';
+ }).join('');
+}
+function tailLifecycleLog(){
+ return TAIL_LIFE_FRAMES.map(name=>{
+  const v=frameSnapshots[name],life=tailLifeView({view:v},frameMeta?.end??Date.now(),true);
+  if(!life.lower)return name+': WAIT ('+life.reason+')';
+  const r=frameMeta.bias<0?life.upper:life.lower;
+  return name+': '+(life.locked?'FIXED H84 · ':'')+(frameMeta.bias<0?'UPPER ':'LOWER ')+r.status+' · own open '+fmt(r.open)+' · close '+fmt(r.close);
+ });
+}
 function tailObservation(preview){
  const v=preview?.view,p=copyCandle(v?.p),c=copyCandle(v?.cur);
  const priorEnd=p?bucketEnd(p.t,v.name==='W0.5'?10080:v.minute):NaN;
@@ -1040,7 +1122,8 @@ function tailAssessment(rows,bias){
  if(opposing>=3)return {...common,title:label+' BIAS · '+(bias>0?'BEARISH':'BULLISH')+' PULLBACK',reason:'Most developing D1–H4 candle bodies oppose the daily bias. '+(dayPierced?'The previous daily tail has been pierced; no confirmed recovery yet.':'The prior daily tail has not been penetrated.')+' No confirmed reversal.',tone:'amber'};
  return {...common,title:label+' BIAS · '+(aligned>=3?'ALIGNED PRESSURE':'MIXED PRESSURE'),reason:'Developing candles are compared with their own prior body and tail. Wait for the selected route confirmation rules.',tone:'amber'};
 }
-function renderFrameTail(preview){
+function renderFrameTail(preview,now=Date.now()){
+ tailLifePopup(preview,now);
  const r=tailObservation(preview),p=r.p,c=r.c;
  put('frameActualLow',p&&c?fmt(p.l)+' → '+fmt(c.l):'—');
  put('frameActualHigh',p&&c?fmt(p.h)+' → '+fmt(c.h):'—');
@@ -1082,13 +1165,15 @@ function renderTailEngine(now=Date.now()){
  put('tailM5Info',meta&&!stale?'M5 close '+fmt(meta.scanClose)+' · '+(meta.m5Trigger||'No setup candle'):'Original entry rules');
  for(const [id,mode] of [['tailAuto','auto'],['tailLower','lower'],['tailUpper','upper']])$(id).setAttribute('aria-pressed',String(tailViewMode===mode));
  const extra=frameSnapshots['W0.5'];const halfObs=extra?tailObservation(makeLivePreview(extra,now)):{name:'W0.5',p:null,c:null,prevDir:null,curDir:null,lower:null,upper:null};
- const tailHtml=[rows[0],halfObs,...rows.slice(1),hourObs].map(r=>{
-   const z=r[key],prior=r.p?(key==='lower'?r.p.l:r.p.h):NaN,observed=r.c?(key==='lower'?r.c.l:r.c.h):NaN;
-   return '<tr '+(r.name==='W0.5'?'class="halfRow" ':'')+'data-tf="'+r.name+'" tabindex="0" aria-haspopup="dialog"><td><b>'+r.name+'</b><small><span class="'+tailDirColor(r.prevDir)+'">'+tailDirLabel(r.prevDir)+'</span> / <span class="'+tailDirColor(r.curDir)+'">'+tailDirLabel(r.curDir)+'</span></small></td><td>'+fmt(prior)+'</td><td>'+fmt(observed)+'</td><td class="'+(z?.tone||'')+'">'+(z?.status||'WAIT')+'<small>'+(z?.comparison||'No current candle')+(z?.pierced?' · pierced':'')+'</small></td></tr>';
+ const additional=name=>{const v=frameSnapshots[name];return v?tailObservation(makeLivePreview(v,now)):{name,p:null,c:null,prevDir:null,curDir:null,lower:null,upper:null}};
+ const byName=Object.fromEntries([...rows,halfObs,hourObs,additional('H6'),additional('H2')].map(x=>[x.name,x]));
+ const tailHtml=TAIL_LIFE_FRAMES.map(name=>byName[name]).map(r=>{
+   const v=frameSnapshots[r.name],life=tailLifeView(v?makeLivePreview(v,now):null,now),ls=life[key],z=r[key],prior=r.p?(key==='lower'?r.p.l:r.p.h):NaN,observed=r.c?(key==='lower'?r.c.l:r.c.h):NaN;
+   return '<tr '+(r.name==='W0.5'?'class="halfRow" ':'')+'data-tf="'+r.name+'" tabindex="0" aria-haspopup="dialog"><td><b>'+r.name+'</b><small><span class="'+tailDirColor(r.prevDir)+'">'+tailDirLabel(r.prevDir)+'</span> / <span class="'+tailDirColor(r.curDir)+'">'+tailDirLabel(r.curDir)+'</span></small></td><td>'+fmt(prior)+'</td><td>'+fmt(observed)+'</td><td><span class="tailLifeStatus '+(ls?.tone||'amber')+'">'+(ls?.status||'WAIT')+'</span><small>'+(ls?(life.locked?'FIXED H84 · ':life.preview?'Live* · ':'')+'Open '+fmt(ls.open):'History / scan unavailable')+'</small>'+(ls?.touched?'<small>'+(key==='lower'?'Rise ':'Fall ')+fmt(ls.side*(ls.close-ls.extreme))+' · body '+(ls.close-ls.open>0?'+':'')+fmt(ls.close-ls.open)+'</small>':'')+'<small class="'+(z?.tone||'')+'">'+(z?.status||'WAIT')+' · '+(z?.comparison||'No current candle')+(z?.pierced?' · pierced':'')+'</small></td></tr>';
  }).join('');
  if($('tailRows').innerHTML!==tailHtml){const focused=document.activeElement?.closest?.('#tailRows tr[data-tf]')?.dataset.tf;$('tailRows').innerHTML=tailHtml;if(focused)$('tailRows').querySelector('tr[data-tf="'+focused+'"]')?.focus({preventScroll:true})}
- const liveRows=[...rows,hourObs].filter(x=>x.preview),last=liveRows.length?Math.max(...liveRows.map(x=>x.at)):meta?.end;
- const rollover=[...rows,hourObs].some(x=>x.rollover);
+ const liveRows=Object.values(byName).filter(x=>x.preview),last=liveRows.length?Math.max(...liveRows.map(x=>x.at)):meta?.end;
+ const rollover=Object.values(byName).some(x=>x.rollover);
  put('tailDataNote',!meta?'Waiting for candle data. Tap a timeframe for its chart.':(key==='lower'?'Lower':'Upper')+' tail comparison · '+(stale?'Stale scan':meta.live?(liveRows.length?'Observed live preview (range may be incomplete)':'Completed M5 scan snapshot'):'Historical replay')+' · '+mytime(last||meta.end)+'. '+(rollover?'New period: wait for the next M5 scan. ':'')+(meta.live?'Source prices, not HFM quotes. ':'')+'Tap any timeframe to view its candlestick.');
  renderSyncSummary(now);renderHalfEngine(now);renderH84Intel(now);
 }
@@ -1213,6 +1298,7 @@ function frameRole(v){
  if(!v||!frameMeta)return 'Awaiting the next validated scan.';
  if(v.name==='W0.5')return 'Main chart: current W1 on the left, current H84 on the right. H84 uses the first 84 hours of Sunday W1 and becomes fixed at completion. Previous H84 is retained in the reference chart. Advisory only.';
  if(v.name==='W1')return 'Previous W1 reference only. The weekly touch is optional and excluded from the four-timeframe touch count (at least 2 of 4 required).';
+ if(['H6','H2'].includes(v.name))return v.name+' tail-to-body observation is advisory only; not counted in the four structure touches.';
  if(v.name==='H1')return 'H1 tail and zone recovery is advisory; not counted in the four structure touches. Original H1 entry refinement and M5 confirmation rules remain unchanged.';
  if(v.name==='H4')return 'Required H4 structure and BBMA overlap: '+(frameMeta.h4?'YES':'NO')+'. A wick touch alone is not a confirmed signal.';
  return 'This timeframe contributes one touch to the D1/H12/H8/H4 checklist when its current range intersects the previous zone.';
@@ -1247,7 +1333,7 @@ function renderFrameViewer(){
   put('framePriorClock',$('frameClock').textContent);put('framePriorOHLC',$('frameOHLC').textContent);
   put('frameLiveNote',pair.kind==='match'?preview.note:('W1: '+pair.w.note+' · W0.5: '+pair.h.note));
  }else put('frameLiveNote',preview.note);
- renderFrameTail(preview);
+ renderFrameTail(preview,now);
  $('frameBroker').classList.toggle('hidden',selectedFrame!=='W1');$('frameHalfNote').classList.toggle('hidden',selectedFrame!=='W0.5');
  if(selectedFrame==='W1'){const source=sourceName(frameMeta?.symbol||$('symbol').value),b=brokerStored(frameMeta?.symbol||$('symbol').value);const a=frameMeta?assessBroker(pv,b,frameMeta.end,frameMeta.symbol,brokerPolicy(frameMeta.symbol),brokerAudit,frameMeta.live):null;put('frameBrokerStatus',a?a.label+' · '+a.reason:'Awaiting W1 data.');$('frameBrokerChart').innerHTML=frameMeta?.live?brokerCompareSVG(pv,b,source):'';}
 
@@ -1467,7 +1553,7 @@ function analyze(){
  brokerAudit=liveMode?weeklyCoverage(sets[0].p,end,$('symbol').value,cache?.h||[],a,now):null;
  const audit=assessBroker(sets[0].p,brokerStored($('symbol').value),end,$('symbol').value,brokerPolicy($('symbol').value),brokerAudit,liveMode);
  paintPullback(a,bias,q.invalid,fresh,audit.block||!bias);
- captureFrames({sets,end,fresh,q,half,hourTail:hourTailFrame(a,end,bias)});h84IntelCapture(a,end);renderBrokerComparison();
+ captureFrames({sets,end,fresh,q,half,hourTail:hourTailFrame(a,end,bias),source:input.all});h84IntelCapture(a,end);renderBrokerComparison();
  $('indRows').innerHTML=sets.map(s=>'<tr><td>'+s.name+'</td><td>'+fmt(s.ind.mid)+'</td><td>'+fmt(s.e50)+'</td><td>'+fmt(s.e200)+'</td><td>'+s.closed.length+'/200</td></tr>').join('');
  setChecks(checks);
  color('bias',side+(liveMode?' · source':''),bias>0?'green':bias<0?'red':'');color('session',active?'OPEN':'CLOSED',active?'green':'amber');put('routeSession',sessionLabel(settings,$('symbol').value));put('routeType','Setup route: '+(q.route||'Waiting'));color('overlap',h4?'YES':'NO',h4?'green':'amber');put('touchCount',hits+' / 4 touched');
