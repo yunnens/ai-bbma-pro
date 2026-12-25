@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101722">
-<title>AI BBMA PRO V2.2.0</title>
+<title>AI BBMA PRO V2.3.0</title>
 <style>
 :root{color-scheme:dark;--bg:#0b111a;--panel:#131d2a;--line:#273548;--text:#eaf1fa;--muted:#99adc3;--mint:#55d6b7;--red:#ff8990;--amber:#f5c66f;--blue:#81acff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{color:var(--mint)}.shell{max-width:1080px;margin:auto;padding:20px 15px max(28px,env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;height:40px;width:40px;border-radius:11px;background:#123a38;color:var(--mint);font-weight:900;font-size:15px;border:1px solid #28625a}.title{font-size:19px;font-weight:750;letter-spacing:-.5px;line-height:1.15}.sub{font-size:11px;color:var(--muted);margin-top:4px}.version{font-size:11px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--muted);white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;overflow:hidden}.market{padding:14px}.marketrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.symbol{font-size:16px;font-weight:750}.symbol small{display:block;color:var(--muted);font-size:11px;font-weight:500}.price{font-size:29px;font-weight:750;letter-spacing:-.9px;line-height:1.15;text-align:right}.label{font-size:11px;color:var(--muted);font-weight:600}.market-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:14px 0 10px}button,select,input[type=number],input[type=file]{border:1px solid #3a4b60;background:#1b293b;color:var(--text);border-radius:8px;padding:10px;min-height:42px;max-width:100%}button.primary{background:var(--mint);color:#092b26;font-weight:750;border-color:var(--mint)}button.secondary{color:var(--muted);font-weight:650}.statusline{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.dot{width:8px;height:8px;background:var(--amber);border-radius:50%;flex:none;margin-top:5px}.dot.green{background:var(--mint)}.dot.red{background:var(--red)}.dot.gray{background:#728398}.grid{display:grid;gap:12px;grid-template-columns:1fr}.grid .panel{margin:0}.hero{position:relative;border-top:3px solid var(--amber)}.hero[data-tone=green]{border-top-color:var(--mint)}.hero[data-tone=red]{border-top-color:var(--red)}.herohead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#233043;color:var(--muted);white-space:nowrap}.pill.green{color:var(--mint);background:#133b36}.pill.red{color:var(--red);background:#3e252f}.pill.amber{color:var(--amber);background:#383020}.decision{font-size:24px;line-height:1.15;letter-spacing:-.6px;margin:10px 0 8px;font-weight:800;color:var(--amber);overflow-wrap:anywhere}.green{color:var(--mint)}.red{color:var(--red)}.amber{color:var(--amber)}.reason{font-size:13px;color:#c6d2e0;min-height:18px;margin:0 0 14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric{border:1px solid var(--line);border-radius:9px;background:#101927;padding:9px 8px;min-width:0}.metric .value{font-weight:750;font-size:15px;margin-top:4px;overflow-wrap:anywhere}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}.sectionhead h2{font-size:15px;letter-spacing:-.2px;margin:0}.sectionhead .muted{font-size:11px;color:var(--muted)}.planzone{border-radius:10px;background:#101927;border:1px solid var(--line);padding:12px;margin-bottom:10px}.zoneval{font-size:20px;letter-spacing:-.4px;font-weight:750;margin:3px 0 0;overflow-wrap:anywhere}.planwatch{font-size:12px;color:var(--muted);margin-top:6px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.level strong{display:block;font-size:17px;letter-spacing:-.25px;margin-top:3px;overflow-wrap:anywhere}.level.entry{border-color:#3b806f;background:#142d2b}.note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.5}.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.checks li{display:flex;align-items:center;gap:7px;font-size:12px;border-bottom:1px solid #233143;padding:7px 0;min-width:0;color:#d7e2ed}.ico{width:17px;height:17px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:800;background:#343027;color:var(--amber)}.ico.ok{background:#153b35;color:var(--mint)}.progress{height:5px;overflow:hidden;border-radius:5px;background:#29384a;margin-bottom:10px}.progress span{display:block;height:100%;background:var(--mint);width:0;transition:width .25s}.table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.table th{font-size:10px;color:var(--muted);font-weight:650;text-align:left;padding:8px 3px;line-height:1.3}.table td{padding:10px 3px;border-top:1px solid var(--line);white-space:nowrap;letter-spacing:-.2px}.table th:nth-child(1){width:13%}.table th:nth-child(2){width:18%}.table th:nth-child(3),.table th:nth-child(4){width:24%}.table th:nth-child(5){width:21%;text-align:right}.table td:last-child{text-align:right}.tag{font-size:10px;font-weight:750;display:inline-block;padding:3px 6px;border-radius:5px;color:var(--muted);background:#243143}.tag.yes{color:var(--mint);background:#173935}.tag.no{color:var(--amber);background:#383020}.chartwrap{height:120px;border-radius:9px;background:#101927;overflow:hidden;position:relative}.chartwrap canvas{width:100%;height:100%;display:block}.emptychart{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;pointer-events:none}.volstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.volstats>div{background:#101927;border-radius:8px;padding:9px}.volstats strong{display:block;font-size:17px;margin-top:3px}details.panel{padding:0}details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;cursor:pointer;font-size:14px;font-weight:700}details summary::-webkit-details-marker{display:none}details summary::after{content:'+';font-size:19px;color:var(--muted);line-height:1}details[open] summary::after{content:'−'}details[open] summary{border-bottom:1px solid var(--line)}.detailbody{padding:14px 16px}.detailbody p{margin:0 0 10px;font-size:12px;color:#bdcbd9}.detailbody table{border-collapse:collapse;width:100%;font-size:11px}.detailbody td,.detailbody th{text-align:left;border-bottom:1px solid var(--line);padding:8px 2px;overflow-wrap:anywhere}.detailbody th{color:var(--muted)}.replayrow{display:flex;gap:8px;align-items:center;margin-top:10px}.replayrow input{width:100px}.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}.stack{margin-top:12px}.hidden{display:none!important}
@@ -121,7 +121,7 @@
 </head>
 <body>
 <main class="shell">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility · multi-route</div></div></div><span class="version">V2.2.0 · D1 priority</span></header>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility · multi-route</div></div></div><span class="version">V2.3.0 · CISD research</span></header>
 <section class="panel market" aria-label="Market controls">
 <div class="marketrow"><div class="symbol" id="marketName">XAU/USD<small id="provider">Biquote · closed M5</small></div><div><div class="price" id="price">—</div><div class="label" style="text-align:right" id="priceTime">Last completed candle</div></div></div>
 <p id="liveQuote" class="note" style="margin:6px 0 8px">Live quote: awaiting provider.</p><div class="market-actions"><select id="symbol" aria-label="Market"><option>XAU/USD</option><option>BTC/USD</option></select><button class="primary" id="start">Start</button><button class="secondary" id="stop">Stop</button></div>
@@ -144,12 +144,13 @@
 </div><div class="routeStatusRow"><b>Pullback lifecycle · experimental M5</b><div id="pbState">UNAVAILABLE</div><p id="pbNote">Awaiting data.</p><p>Previous M5 body open: <strong id="pbRef">—</strong> · reference only, not entry confirmation.</p></div><div class="metrics"><div class="metric"><div class="label">D1 primary direction</div><div class="value" id="bias">—</div></div><div class="metric"><div class="label">Trading session</div><div class="value" id="session">—</div></div><div class="metric"><div class="label">H4 overlap</div><div class="value" id="overlap">—</div></div></div>
 <div class="routeLine"><span id="routeType">Setup route: —</span><span id="routeSession">NY 10:30–16:00</span></div><div class="confirmstep" id="confirmStep" data-stage="wait"><span>Trigger confirmation</span><strong class="amber" id="confirmStage">WAIT</strong></div>
 <div class="routePanel" aria-label="Independent entry routes">
-<div class="routePanelHead"><label for="routeMode">Strategy routes</label><select id="routeMode"><option value="multi">Multi-route · experimental</option><option value="original">Original BBMA only</option></select></div>
-<p id="routeContext" class="note">Waiting for verified candles.</p>
+<div class="routePanelHead"><label for="routeMode">Strategy routes</label><select id="routeMode"><option value="multi">A/B/C · V2.2 baseline</option><option value="cisd">A/B/C + E · CISD experimental</option><option value="original">Original BBMA only</option></select></div>
+<p id="routeContext" class="note">Waiting for verified candles.</p><p class="note">CISD is evaluated in all modes; only the explicit CISD mode enables Route E confirmations. Default A/B/C remains unchanged. Match Telegram monitor settings before enabling live E.</p>
 <div class="routeStatusRow"><div><b>A · BBMA pullback</b><span class="pill amber" id="routeAState">WAIT</span></div><p id="routeAWhy">Original formula.</p></div>
 <div class="routeStatusRow"><div><b>B · Breakout / retest</b><span class="pill amber" id="routeBState">WAIT</span></div><p id="routeBWhy">Waiting for M15/M30 structure.</p></div>
 <div class="routeStatusRow"><div><b>C · Hourly open</b><span class="pill amber" id="routeCState">WAIT</span></div><p id="routeCWhy">Waiting for the current H1 open.</p></div>
 <div class="routeStatusRow"><div><b>D · Reversal detector</b><span class="pill amber" id="routeDState">WAIT</span></div><p id="routeDWhy">Advisory only.</p></div>
+<div class="routeStatusRow"><div><b>E · CISD pullback recovery</b><span class="pill amber" id="routeEState">WAIT</span></div><p id="routeEWhy">Waiting for a countertrend delivery sequence.</p><p id="routeELevel" class="note">CISD body-open reference: —</p><p id="routeEQuality" class="note">Quality context: —</p><p id="routeEExecution" class="note">Next M5 open: reference pending; not a fill.</p></div>
 <p class="note">A, B or C may arm one trigger; D is advisory. A needs complete local indicator history; B/C use only their own validated history and do not require the original H4 zone. D1 open direction, session and later M5 close are compulsory. W1 adds context; an explicitly required HFM comparison can still block. H4 overlap above refers to A.</p>
 </div>
 <div class="brokerQuick"><div><div class="label">Previous W1 audit · secondary</div><strong id="brokerQuickStatus" class="amber">WAITING FOR DATA</strong></div><button type="button" id="brokerJump">W1 details</button></div>
@@ -285,8 +286,8 @@
 <div class="settingRow"><label for="sessionPolicy">Allowed trading session</label><select id="sessionPolicy"><option value="ny">Original NY 10:30–16:00</option><option value="extended">Extended weekdays 03:00–16:00 NY</option><option value="btc247">BTC only · 24/7</option></select></div><p class="note">Adaptive: momentum 1.6× on compressed directional breakout, 2.4× in expanded ranges, otherwise 2×. Reversal and base-retest logic unchanged. Directional false breakouts and excessive extension block setup/confirmation. Classic retains V1.7 logic without those new gates. Distance is measured beyond the favourable edge of the H1 zone, divided by the mean true range of the preceding 20 M5 candles. The ATR and zone are frozen when armed. Balanced adds M5 rejection / micro-breakout routes, allows a recent H1 touch up to six M5 bars, M15 directional continuation or rejection, and a six-candle confirmation deadline. Default session remains NY 10:30–16:00; the wider sessions are optional experiments. BTC 24/7 selection falls back to the original NY session for gold. Changing settings cancels any armed trigger.</p>
 </div></details>
 <details class="panel"><summary>Historical replay</summary><div class="detailbody"><p>Upload UTC M5 OHLC CSV with header time,open,high,low,close. Use at least 200 weeks for full indicator history. Only completed candles are evaluated; aggregation follows the selected candle clock. CSV timestamps must represent UTC instants.</p><input type="file" id="f" accept=".csv,text/csv" aria-label="Upload historical candles"><div class="replayrow"><label for="idx">Replay candle</label><input type="number" id="idx" min="1" value="1"><button id="run">Analyze</button></div><p id="msg" class="note">No historical data loaded.</p></div></details>
-<details class="panel routeResearch"><summary>Strategy route backtest · A vs A+B+C</summary><div class="detailbody">
-<p>Load continuous BTC/USD M5 CSV above. Compare original BBMA with the experimental independent routes using the same session, source history and M5 trigger rules. D never generates a signal.</p>
+<details class="panel routeResearch"><summary>Strategy route backtest · Baseline vs CISD</summary><div class="detailbody">
+<p>Load continuous BTC/USD M5 CSV above. Compare A only, V2.2 A/B/C, and A/B/C + E on the same history and session. E uses its own closed-body confirmation and next-M5-open simulation. D remains advisory.</p>
 <div class="settingRow"><label for="routeTestSize">Test candles</label><select id="routeTestSize"><option value="1500">1,500</option><option value="3000" selected>3,000</option><option value="6000">6,000</option><option value="12000">12,000</option></select></div>
 <div class="settingRow"><label for="routeTestCost">Round-trip cost (bps)</label><input id="routeTestCost" type="number" min="0" max="100" step=".1" value="5" inputmode="decimal"></div>
 <div class="settingRow"><button id="routeTestRun" type="button" class="primary">Compare routes</button><button id="routeTestCancel" type="button" disabled>Cancel</button></div>
@@ -314,11 +315,11 @@
 <p class="note" id="intelTestStatus" role="status">No H84 research run.</p><div id="intelTestResults" class="testResults"></div>
 <p class="note">A = original confirmations. B = A with matching H84 pressure before 84h, or two post-H84 closes beyond a fixed edge / retest. C = B plus aligned completed H1 or M5 sweep recovery, no conflicting sweep. Evaluate at confirmation time only. Next M5 open, original locked SL, illustrative 2R target, exit after 12 bars if neither hit, SL first when both hit. Modeled cost is a user-set approximation (default 5 bps, not HFM fees). Gaps or invalid fills unresolved. No automated parameter selection, orders or live rule changes. Test unseen data separately.</p></div></details>
 <details class="panel"><summary>Trading formula &amp; limitations</summary><div class="detailbody">
-<p><b>V2.2.0 current rules:</b> Latest closed M5 above current provider D1 open = BUY bias; below = SELL bias; equal or unverified open = WAIT. W1 current open adds alignment and fresh closed-M5 cross context only. Opening prices require the actual aligned first source candle or a user-verified closure before the first traded candle. Prior W1 coverage is advisory in automatic mode. Explicit strict HFM mode still requires its comparison. A uses 20 complete D1/H12/H8/H4 bars, local H1/M15 and continuous M5; B/C retain their own local rules. No automatic entry from an open cross. Historical signal studies use D1 direction as well; older research results are not comparable without re-running. Earlier version descriptions below describe historical behavior, superseded where noted.</p><p><b>V2.0.8 Gold history:</b> Biquote provides limited rolling history (H1 168, H4 180, D1 500). The scanner automatically loads native H4/D1 and accumulates closed source history locally. Native bars may be used only at exact matching clock boundaries, with overlapping finer prices checked for conflicts. Native OHLC is provider-reported, not independently verified tick coverage. An explicitly verified dated UTC closure can bridge a session break; it creates no synthetic candles. The provider has not published an exact historical Gold session calendar, so no automatic inferred closure is trusted. Original W1 calendar-only check remains explicitly labeled; verified higher-timeframe history is used for A and the H4/H1 requirement of B/C. All M5 execution, breakout/retest and confirmation checks remain continuous; no BTC changes.</p><p><b>V2.0.7 progressive monitoring:</b> 1 complete closed candle shows body direction, 2–3 show early close movement, 4–21 show provisional pressure using the latest 4 completed candles, and from 8 candles a simple small-body count is available. Full phase, range, ATR20 and momentum still require 22 consecutive complete candles. Existing history is fetched automatically; no waiting for new candles when validated history already exists. Gaps, partial data, or provider limits can still make a timeframe unavailable. The provisional metrics never replace the full early-watch or entry rules. No additional provider requests.</p>
+<p><b>V2.3.0 experimental E (CISD):</b> D1 bias primary; W1/H84, M15 alignment, local sweep/reclaim and room to the nearest prior opposing H1/H4 extreme are quality context only. Find the recent 2–12 consecutive countertrend M5 bodies, freeze first body open, require at least 0.5 prior ATR depth and 0.35 ATR body delivery; one verified H1/H4 previous open/body edge/extreme or current D1 open within 0.5 ATR of pullback extreme. Up to four completed recovery bars before the new body cross. Confirm first new M5 body close beyond the reference, body at least 0.5 prior ATR and 55% of candle range, minimum clearance 0.05 ATR. Reject earlier closes, same-bar invalidation, directional false-break, excessive extension, stale data, closed session or strict broker blocks. Existing locked A/B/C setup takes precedence; otherwise E may confirm immediately in explicit CISD mode. All routes share the original 15-minute cooldown in multi-mode. Actual next open is not verified in live closed-candle scan; replay uses next recorded M5 open with modeled costs. Default A/B/C unchanged. Thresholds are experimental, not validated win rates.</p><p><b>V2.2.0 baseline rules:</b> Latest closed M5 above current provider D1 open = BUY bias; below = SELL bias; equal or unverified open = WAIT. W1 current open adds alignment and fresh closed-M5 cross context only. Opening prices require the actual aligned first source candle or a user-verified closure before the first traded candle. Prior W1 coverage is advisory in automatic mode. Explicit strict HFM mode still requires its comparison. A uses 20 complete D1/H12/H8/H4 bars, local H1/M15 and continuous M5; B/C retain their own local rules. No automatic entry from an open cross. Historical signal studies use D1 direction as well; older research results are not comparable without re-running. Earlier version descriptions below describe historical behavior, superseded where noted.</p><p><b>V2.0.8 Gold history:</b> Biquote provides limited rolling history (H1 168, H4 180, D1 500). The scanner automatically loads native H4/D1 and accumulates closed source history locally. Native bars may be used only at exact matching clock boundaries, with overlapping finer prices checked for conflicts. Native OHLC is provider-reported, not independently verified tick coverage. An explicitly verified dated UTC closure can bridge a session break; it creates no synthetic candles. The provider has not published an exact historical Gold session calendar, so no automatic inferred closure is trusted. Original W1 calendar-only check remains explicitly labeled; verified higher-timeframe history is used for A and the H4/H1 requirement of B/C. All M5 execution, breakout/retest and confirmation checks remain continuous; no BTC changes.</p><p><b>V2.0.7 progressive monitoring:</b> 1 complete closed candle shows body direction, 2–3 show early close movement, 4–21 show provisional pressure using the latest 4 completed candles, and from 8 candles a simple small-body count is available. Full phase, range, ATR20 and momentum still require 22 consecutive complete candles. Existing history is fetched automatically; no waiting for new candles when validated history already exists. Gaps, partial data, or provider limits can still make a timeframe unavailable. The provisional metrics never replace the full early-watch or entry rules. No additional provider requests.</p>
 <p><b>V2.0.6 independent history:</b> A keeps its original 20-candle local structural minimum, 20 H1 and 2 M15. B needs the verified current D1 open, 4 consecutive complete H4 and H1 periods, 22 consecutive closed M5 with ATR20, and 21 or more completed M15 or M30 periods for the selected breakout. C needs the verified current D1 open, the same H4/H1/M5 minimum, 22 consecutive M5 before the current hourly open, continuous M5 from that open and a completed same-hour M15. Missing or interrupted required data blocks that route only. Current D1 open verification, session, freshness, directional alignment, false-breakout protection, ATR limits, locked later M5 confirmation and deduplication remain unchanged. No invented candles or live HFM connection.</p>
 <p><b>V2.0.5 experimental multi-route:</b> A retains the original BBMA setup logic with the new D1 direction. B requires a completed M15/M30 breakout of the prior 8-candle range (compact range or smaller bodies versus older candles), then a later M5 zone retest/rejection. C uses the current H1 open, a one-M5-ATR band on the preferred side, completed same-hour M15 direction and M5 rejection. Both require H4/H1 completed 4-candle directional structure, exact local coverage and the current D1 open bias. Both apply ATR distance/false-break guards even in Classic mode. D detects a closed H4 star proxy or M15 sweep/reclaim; FVG and last opposing candle body (OB proxy) are diagnostic references only. These measurable proxies are not validated predictive patterns. No volume feed or institutional-order claims. Multi-mode prioritizes A then B then C, preserves a locked route, deduplicates B/C episodes and waits 15 minutes after a confirmation before any new route. No automatic orders. Original-only mode restores original A rule behavior.</p><p>Current D1 opening price sets direction (V2.2.0); previous W1 is historical reference only. D1/H12/H8/H4 previous candle body or tail zones: at least two touches and H4 BBMA overlap. H1 narrows the area; M15 reversal and M5 momentum, reversal or base retest provide conditional timing. NY weekday window: 10:30–16:00 by default; broader optional modes are available in Intel settings.</p><p>BB20 (2 deviations), LWMA5/10, EMA50+5 and EMA200 (when available). M5 classic strong-body threshold ≥2× preceding 20-candle mean (Adaptive can change it); sudden volatility ≥3×. Pattern labels are simplified candidates. V1.8 adds M5 market-phase, compression, adaptive threshold and directional false-breakout analysis, plus a frozen ATR extension guard. Quality is a diagnostic count, not a probability.</p><p>Full H1/M15/M5 readiness locks the M5 high (buy) or low (sell). A later completed M5 must close beyond it within three consecutive candles in Classic/Strict, or six in Balanced, while direction, structure, M15 readiness, session and data remain valid. Invalidation or missed candles cancels the setup. Replay has no live alert.</p><p>V2.0.4 shows a local-clock countdown to the configured NY session open or close in MYT, including DST and weekends. The timer is display-only and never approves an entry or bypasses a data/session gate.</p><p>V2.0.3 adds separate multi-timeframe monitoring (MN1 through M1), advisory early-watch sensitivity, range and candle diagnostics. The original M5 setup, source gates, and session remain unchanged. New modes do not change original confirmations. Insufficient data stays unavailable.</p><p>V2.0.2 adds H1 to Dynamic tail detection, including previous and current candle comparison and live preview from the same provider. H1 tail monitoring does not change the entry checklist or strategy.</p><p>V2.0.1 automatically validates the previous provider W1 and renews the reference at the Sunday boundary. In automatic mode older matching-calendar MT5 references expire without blocking new signals. Optional current HFM comparison and strict mode remain available. Since V2.2.0, a previous W1 source or manual conflict blocks only in optional strict mode. No HFM feed is connected; no prices are substituted.</p><p>V1.9.9 compares W1 and current H84 OHLC at the same timestamp before they share a display snapshot and chart scale. After hour 84 H84 is fixed, and differences are expected. Any display conflict is reported, not overwritten, without changing signal rules.</p><p>V1.9.7 counts W1 from Sunday 00:00 through Saturday in the selected candle clock. W0.5 is only the first 84 elapsed hours of that W1; the candle does not restart midweek. Three consecutive weekly first-H84 candles are compared for structure. After the lock, newer candles are monitored against the fixed range. Live previews do not change confirmation rules.</p><p>V1.9.4 Dynamic tail detection compares each prior high/low and body edge with the observed developing candle. It uses the same candle boundaries and source as the existing popup. Tail/recovery states are advisory only and do not enter historical signal comparisons or alter the original rules.</p><p>Unvalidated rule-based signals, not profit probabilities. No automatic orders or guaranteed fills. Illustrative SL/TP omit spread and slippage.</p></div></details>
 </div>
-<footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.2.0</footer>
+<footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.3.0</footer>
 </main>
 <div id="frameOverlay" class="frameOverlay hidden">
 <section id="frameViewer" class="frameViewer" role="dialog" aria-modal="true" aria-labelledby="viewerHeading">
@@ -353,16 +354,16 @@
 <div id="alertOverlay" class="alertOverlay hidden" role="dialog" aria-modal="true" aria-labelledby="alertTitle">
   <div id="alertCard" class="alertCard"><div class="label" id="alertMarket">M5 confirmation</div><h2 id="alertTitle">CONFIRMED BUY</h2><div class="label">Completed M5 close</div><div class="alertPrice" id="alertPrice">—</div><p id="alertTime"></p>
     <div class="alertDetails"><div><span>Setup</span><b id="alertRoute">—</b></div><div><span>Frozen trigger</span><b id="alertTrigger">—</b></div><div><span>Original watch zone</span><b id="alertZone">—</b></div><div><span>Structure invalidation</span><b id="alertInvalid">—</b></div></div>
-    <p class="note">Rule-based confirmation only. Not an executed trade.</p><button id="dismissAlert" type="button" class="primary">Dismiss</button></div>
+    <p class="note" id="alertExecution">Rule-based confirmation only. Not an executed trade.</p><button id="dismissAlert" type="button" class="primary">Dismiss</button></div>
 </div>
 <script>
 'use strict';
-const SIGNAL_ENGINE_VERSION='2.2.0';
+const SIGNAL_ENGINE_VERSION='2.3.0';
 const $=x=>document.getElementById(x),fmt=x=>Number.isFinite(x)?x.toFixed(2):'—',range=(lo,hi)=>Number.isFinite(lo)&&Number.isFinite(hi)?fmt(lo)+' – '+fmt(hi):'—',MIN=60000,DAY=86400000;
 const tf=[['W1',10080],['D1',1440],['H12',720],['H8',480],['H4',240]];
 const displayFrames=[tf[0],['W0.5',5040],...tf.slice(1)];
 let selectedCheckNames=null;
-function checkRoute(id='A'){selectedCheckNames=id==='A'?null:ALT_CHECKS;put('checkTitle','Entry checklist · '+id)}
+function checkRoute(id='A'){selectedCheckNames=id==='A'?null:id==='E'?CISD_CHECKS:ALT_CHECKS;put('checkTitle','Entry checklist · '+id)}
 const checkNames=['D1 open direction','Two structure touches','H4 BBMA overlap','M5 setup candle','Trading session window','Core history','Fresh data'];
 let replayData=[],replaySymbol=null;
 let data=[],liveSets=null,liveMode=true,timer=null,running=false,generation=0,cache=null,chartData=[],activeController=null;
@@ -382,7 +383,7 @@ $('sound').onclick=async()=>{if(soundOn){soundOn=false;put('sound','Enable sound
 };
 function playSound(bias){if(!soundOn||!audioContext||audioContext.state!=='running')return;try{const start=audioContext.currentTime;[0,.19,.38].forEach((offset,i)=>{const o=audioContext.createOscillator(),g=audioContext.createGain();o.type='sine';o.frequency.value=bias>0?660+i*140:640-i*120;g.gain.setValueAtTime(0,start+offset);g.gain.linearRampToValueAtTime(.13,start+offset+.02);g.gain.exponentialRampToValueAtTime(.001,start+offset+.15);o.connect(g);g.connect(audioContext.destination);o.start(start+offset);o.stop(start+offset+.16)})}catch(_){}}
 function showConfirmation(v){if(!liveMode)return;const old=lastRecord(v.symbol);if(old&&old.confirmedAt>=v.confirmedAt)return;historySignals[v.symbol+'|'+clockMode]=v;try{localStorage.setItem('bbma-v197-sunday-confirmations',JSON.stringify(historySignals))}catch(_){}paintLastSignal();
- put('alertMarket',v.symbol+' · M5 closed-candle confirmation');put('alertTitle',v.bias>0?'CONFIRMED BUY':'CONFIRMED SELL');$('alertCard').className='alertCard'+(v.bias<0?' sell':'');put('alertPrice',fmt(v.confirmPrice));put('alertTime',mytime(v.confirmedAt));put('alertRoute',v.route||'Original');put('alertTrigger',fmt(v.entry));put('alertZone',range(v.zl,v.zh));put('alertInvalid',fmt(v.invalid));alertReturnFocus=document.activeElement;$('alertOverlay').classList.remove('hidden');$('dismissAlert').focus();playSound(v.bias)
+ put('alertMarket',v.symbol+' · M5 closed-candle confirmation');put('alertTitle',v.bias>0?'CONFIRMED BUY':'CONFIRMED SELL');$('alertCard').className='alertCard'+(v.bias<0?' sell':'');put('alertPrice',fmt(v.confirmPrice));put('alertTime',mytime(v.confirmedAt));put('alertRoute',v.route||'Original');put('alertTrigger',fmt(v.entry));put('alertZone',range(v.zl,v.zh));put('alertInvalid',fmt(v.invalid));put('alertExecution',v.routeId==='E'?'CISD: confirmation at M5 close. Next M5 open at '+mytime(v.confirmedAt)+' is the execution reference; actual price not verified.':'Rule-based confirmation only. Not an executed trade.');alertReturnFocus=document.activeElement;$('alertOverlay').classList.remove('hidden');$('dismissAlert').focus();playSound(v.bias)
 }
 // A later closed candle must CROSS the price frozen when the full V1.6
 // setup first qualified. Never compare a candle to its own moving high/low.
@@ -406,7 +407,7 @@ function advancePending(p,q){
  if(q.end>=p.armedAt+confirmationBars(p.policy)*5*MIN)return {kind:'cancel',why:'Trigger expired after '+confirmationBars(p.policy)+' completed M5 candles.'};
  return {kind:'pending',plan:{...p,lastSeenAt:q.end}};
 }
-function showLockedPlan(p,confirmed){resetPlan();$('triggerLevels').classList.remove('hidden');$('referenceNotice').classList.add('hidden');put('routeType','Setup route: '+(p.route||'Original')+' · '+(confirmed?'verified':'armed'));put('zoneLabel',p.routeId&&p.routeId!=='A'?'Locked '+p.routeId+' route zone':'Locked H1 entry zone');put('zone',range(p.zl,p.zh));put('watch','Watch price '+fmt(p.center)+' · locked '+mytime(p.armedAt));put('entry',fmt(p.entry));put('sl',fmt(p.sl));put('tp1',fmt(p.entry+p.bias*p.r));put('tp2',fmt(p.entry+p.bias*2*p.r));put('invalid',fmt(p.invalid));$('tp3Box').classList.add('hidden');put('planType',confirmed?'CONFIRMED':'LOCKED TRIGGER');$('planType').className='pill '+(confirmed?(p.bias>0?'green':'red'):'amber');put('planNote',confirmed?'M5 confirmed close: '+fmt(p.confirmPrice)+'. SL/TP are original trigger-based illustrations, not actual fill levels.':'Locked for up to '+confirmationBars(p.policy)+' next M5 closes. A wick-only crossing does not confirm. SL/TP illustrative.')}
+function showLockedPlan(p,confirmed){resetPlan();$('triggerLevels').classList.remove('hidden');$('referenceNotice').classList.add('hidden');put('routeType','Setup route: '+(p.route||'Original')+' · '+(confirmed?'verified':'armed'));put('zoneLabel',p.routeId&&p.routeId!=='A'?'Locked '+p.routeId+' route zone':'Locked H1 entry zone');put('zone',range(p.zl,p.zh));put('watch','Watch price '+fmt(p.center)+' · locked '+mytime(p.armedAt));put('entry',fmt(p.entry));put('sl',fmt(p.sl));put('tp1',fmt(p.entry+p.bias*p.r));put('tp2',fmt(p.entry+p.bias*2*p.r));put('invalid',fmt(p.invalid));$('tp3Box').classList.add('hidden');put('planType',confirmed?'CONFIRMED':'LOCKED TRIGGER');$('planType').className='pill '+(confirmed?(p.bias>0?'green':'red'):'amber');put('planNote',p.routeId==='E'?'CISD verified at '+fmt(p.confirmPrice)+'. Next M5 open at '+mytime(p.confirmedAt)+' is the execution reference; actual open/fill not verified. SL/TP illustrations only.':confirmed?'M5 confirmed close: '+fmt(p.confirmPrice)+'. SL/TP are original trigger-based illustrations, not actual fill levels.':'Locked for up to '+confirmationBars(p.policy)+' next M5 closes. A wick-only crossing does not confirm. SL/TP illustrative.')}
 function armPlan(q){return {symbol:q.symbol,mode:q.mode,routeId:q.routeId||'A',episode:q.episode||null,breakAt:q.breakAt||null,bias:q.bias,armedAt:q.end,lastSeenAt:q.end,entry:q.entry,sl:q.sl,r:q.r,zl:q.zl,zh:q.zh,center:q.center,invalid:q.invalid,atr:q.smart?.atr,route:q.route||'Original',policy:q.policy?{...q.policy}:{adaptive:false}}}
 function restoreReference(q,message){
  resetPlan();
@@ -420,13 +421,14 @@ function processConfirmation(q){
  if(currentConfirmation){const p=currentConfirmation;setDecision(p.bias>0?'CONFIRMED BUY':'CONFIRMED SELL','M5 closed '+fmt(p.confirmPrice)+' beyond the locked trigger '+fmt(p.entry)+'. Rule-based signal only.',p.bias>0?'green':'red');stage('confirmed','CLOSE VERIFIED',p.bias);put('smartGate','Confirmation guards passed');$('smartGate').className='pill';showLockedPlan(p,true);let confirmedChecks=q.checks.slice();confirmedChecks[3]=true;setChecks(confirmedChecks);return}
  if(!q.ready)rearmBlocked=false;
  let result=advancePending(pendingSetup,q);
+ if(result.kind==='none'&&q.routeId==='E'&&(!liveMode||!lastRecord(symbol)||lastRecord(symbol).confirmedAt<q.end)){const p=cisdPlan(q);if(p)result={kind:'confirmed',plan:p}}
  if(result.kind==='cancel'){pendingSetup=null;lastCancelledAt=q.end;stage('wait','RESET');put('smartGate',result.why);$('smartGate').className='pill amber';if(q.allowed){setDecision('SETUP RESET — WAIT',result.why);restoreReference(q,'Previous setup cancelled · '+result.why)}return}
  if(result.kind==='confirmed'){
    pendingSetup=null;currentConfirmation=result.plan;rearmBlocked=true;routeMark(result.plan,liveMode);
    setDecision(q.bias>0?'CONFIRMED BUY':'CONFIRMED SELL','M5 closed '+fmt(q.x.c)+' beyond the locked trigger '+fmt(result.plan.entry)+'. Rule-based signal only.',q.bias>0?'green':'red');stage('confirmed','CLOSE VERIFIED',q.bias);put('smartGate','Confirmation guards passed');$('smartGate').className='pill';showLockedPlan(result.plan,true);let confirmedChecks=q.checks.slice();confirmedChecks[3]=true;setChecks(confirmedChecks);showConfirmation(result.plan);return;
  }
  if(result.kind==='pending'){pendingSetup=result.plan}
- else if(q.ready&&q.allowed&&!rearmBlocked&&lastCancelledAt!==q.end&&(!liveMode||!lastRecord(symbol)||lastRecord(symbol).confirmedAt<q.end)){
+ else if(q.routeId!=='E'&&q.ready&&q.allowed&&!rearmBlocked&&lastCancelledAt!==q.end&&(!liveMode||!lastRecord(symbol)||lastRecord(symbol).confirmedAt<q.end)){
   pendingSetup=armPlan(q);
  }
  if(pendingSetup){
@@ -1518,11 +1520,11 @@ function analyze(){
    selected={...selected,ready:false,allowed:false};setDecision('ROUTE DATA CHECK — WAIT','Could not validate the independent route context. Retry after the next fresh scan.');put('referenceNotice','Data check · reference only.');
   }
   // A's insufficient history is not a global error in multi-route mode.
-  if(routes&&routeMode==='multi'&&fresh&&active&&bias&&!audit.block&&!routes.history.A.ok&&selected.routeId==='A'){
-   const available=['B','C'].filter(id=>routes.history[id].ok);
+  if(routes&&routeMode!=='original'&&fresh&&active&&bias&&!audit.block&&!routes.history.A.ok&&selected.routeId==='A'){
+   const available=(routeMode==='cisd'?['B','C','E']:['B','C']).filter(id=>routes.history[id].ok);
    if(available.length){
     setDecision('WAIT — '+side+' BIAS','Route A needs more history. Route '+available.join(' / ')+' '+(available.length===1?'has':'have')+' sufficient history; waiting for a valid setup.');
-    put('routeType','Monitoring: '+available.join(' / ')+' · independent history');put('referenceNotice','Route A history incomplete; B/C are monitored independently.');put('smartGate','Route A unavailable · check B/C');
+    put('routeType','Monitoring: '+available.join(' / ')+' · independent history');put('referenceNotice','Route A history incomplete; enabled routes are monitored independently.');put('smartGate','Route A unavailable · check enabled routes');
    }else{
     setDecision('ROUTE HISTORY — WAIT','No enabled route has all of its required history yet. See the specific missing candles below.');
     put('routeType','Waiting for required route candles');put('referenceNotice','Reference only · required candle history incomplete.');put('smartGate','Route history unavailable');
@@ -1533,9 +1535,9 @@ function analyze(){
    put('smartDistance',Number.isFinite(selected.smart?.distance)?fmt(selected.smart.distance)+' ATR · Route '+selected.routeId:'—');
    put('smartGate',selected.guard||'Route '+selected.routeId+' · locked / ready');
    if(!selected.allowed){setDecision('SETUP RESET — WAIT','Route '+selected.routeId+' no longer has all required history or setup conditions. Wait for a fresh setup.');put('smartGate','Route validation failed');}
-   else if(!selected.guard&&selected.ready){setDecision(side+' TRIGGER PENDING',selected.route+' · '+selected.rejection+'. Waiting for a later completed M5 close.',bias>0?'green':'red')}
+   else if(!selected.guard&&selected.ready&&selected.routeId!=='E'){setDecision(side+' TRIGGER PENDING',selected.route+' · '+selected.rejection+'. Waiting for a later completed M5 close.',bias>0?'green':'red')}
    if(Number.isFinite(selected.center)){restoreReference(selected,selected.route+' · reference only until trigger locks.')}
-  }else if(routes&&routeMode==='multi'&&!selected.ready&&fresh&&active&&bias&&!pendingSetup&&!(currentConfirmation?.confirmedAt===end)){
+  }else if(routes&&routeMode!=='original'&&!selected.ready&&fresh&&active&&bias&&!pendingSetup&&!(currentConfirmation?.confirmedAt===end)){
    const watch=routeReference(routes,mem);
    if(watch){checkRoute(watch.routeId);setChecks(watch.checks);setDecision('WAIT — '+side+' BIAS',watch.route+' · '+(watch.guard||watch.rejection|| (watch.retested?'Retest seen; waiting for M5 rejection':'Waiting for retest / M5 setup'))+'.');restoreReference(watch,'Route '+watch.routeId+' reference · '+(watch.guard||'Confirmation not ready'));put('routeType','Watching: '+watch.route);put('smartDistance',fmt(watch.smart.distance)+' ATR · Route '+watch.routeId);put('smartGate',watch.guard||'Route '+watch.routeId+' not armed')}
    if([routes.A,...routes.B,...routes.C].some(c=>c.ready&&!routeIsUsed(c,mem))&&Number.isFinite(mem.at)&&end>=mem.at&&end-mem.at<15*MIN){setDecision('WAIT — COOLDOWN','A recent route confirmed. Wait at least 15 minutes before a new setup.');put('referenceNotice','Cooldown · reference only.');}
@@ -1680,7 +1682,8 @@ function frameViews(groups,end){return testFrames.map(([name,minutes])=>{const a
 function variantReady(q,policy){let distanceBad=policy.adaptive&&q.rawReady&&(!Number.isFinite(q.smart.distance)||q.smart.distance>policy.maxDistance),falseBad=policy.adaptive&&q.smart.falseBreak===q.bias&&!!q.bias;return {ready:q.rawReady&&!distanceBad&&!falseBad,guard:distanceBad?'distance':falseBad?'false breakout':''}}
 function studyOutcome(candles,index,p,limitIndex=candles.length-1){
  const first=candles[index+1];if(!first||index+1>limitIndex||first.t!==p.confirmedAt)return 'unresolved';
- const fill=first.o,risk=p.bias*(fill-p.sl);if(!Number.isFinite(risk)||risk<=0)return 'unresolved';const target=fill+p.bias*2*risk;
+ const fill=first.o,risk=p.bias*(fill-p.sl);
+ if(p.routeId==='E'&&(p.bias*(fill-p.entry)<=0||p.bias*(fill-p.entry)>p.policy.maxDistance*p.atr))return {kind:'unresolved',exit:start};if(!Number.isFinite(risk)||risk<=0)return 'unresolved';const target=fill+p.bias*2*risk;
  for(let j=index+1;j<=index+12;j++){let c=candles[j];if(!c||j>limitIndex||c.t!==first.t+(j-index-1)*5*MIN)return 'unresolved';
  const stop=p.bias>0?c.l<=p.sl:c.h>=p.sl,profit=p.bias>0?c.h>=target:c.l<=target;if(stop)return 'sl';if(profit)return 'tp2'}
  return 'unresolved';
@@ -2340,10 +2343,11 @@ $('mtfTestRun').onclick=mtfStudy;$('mtfTestCancel').onclick=mtfCancelStudy;
 
 // V2.0.5 independent strategy engine. The existing BBMA calculation remains unchanged.
 // All new decisions use fully covered, completed provider candles only.
-const ROUTE_LABEL={A:'A · BBMA pullback',B:'B · Breakout / retest',C:'C · H1 opening price',D:'D · Reversal watch'};
+const ROUTE_LABEL={A:'A · BBMA pullback',B:'B · Breakout / retest',C:'C · H1 opening price',D:'D · Reversal watch',E:'E · CISD pullback recovery'};
+const CISD_CHECKS=['D1 open direction','Meaningful H1/H4/D1 level','Material countertrend delivery','M5 body close beyond CISD','Trading session window','Continuous M5 history','Fresh data'];
 const ALT_CHECKS=['D1 open direction','H4 / H1 structure aligned','Route zone retest','M5 setup candle','Trading session window','Selected route history','Fresh data'];
 let routeMode='multi',routeReplayMemory=new Map(),routeLiveMemory={};
-try{const v=localStorage.getItem('bbma-v205-route-mode');if(v==='original'||v==='multi')routeMode=v;const saved=JSON.parse(localStorage.getItem('bbma-v205-route-memory')||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))routeLiveMemory=saved}catch(_){}
+try{const v=localStorage.getItem('bbma-v205-route-mode');if(['original','multi','cisd'].includes(v))routeMode=v;const saved=JSON.parse(localStorage.getItem('bbma-v205-route-memory')||'{}');if(saved&&typeof saved==='object'&&!Array.isArray(saved))routeLiveMemory=saved}catch(_){}
 function routeClosed(src,name,end,n){
  const out=[];let t=mtfPrior(mtfPeriod(end,name),name);
  for(let i=0;i<n;i++){const b=intelWindow(src,t,mtfEnd(t,name));if(!b)break;out.unshift(b);t=mtfPrior(t,name)}
@@ -2402,6 +2406,66 @@ function routeContext(q,x,end,policy,active,fresh,common,align,info){
   policy:{...policy,adaptive:true}
  }
 }
+
+// Route E uses a frozen body OPEN of a prior opposing delivery leg.
+// The definition is an explicit, testable proxy for the user's CISD illustrations.
+function cisdStudy(a,src,end,q,active,fresh,auditBlock,policy,gold,m15){
+ const bias=q.bias,x=a.at(-1),M=5*MIN,dir=q.direction;
+ const historyOK=!!(a.length>=40&&a.slice(-40).every((b,i,z)=>validBrokerBar(b)&&!b.open&&(!i||b.t-z[i-1].t===M))&&x?.t+M===end);
+ const missing=[...(!historyOK?['40 consecutive closed M5']:[]),...(!dir?.d?['verified D1 open']:[])];
+ const base={routeId:'E',route:ROUTE_LABEL.E+' · M5',tf:'M5',end,x,bias,direction:dir,ready:false,allowed:false,historyOK:missing.length===0,missing,state:'NO PATTERN',why:'No recent countertrend delivery',quality:'—',policy:{...policy,adaptive:true}};
+ if(missing.length||!bias)return {...base,state:'HISTORY / D1 WAIT',why:missing.join(' · ')||'D1 neutral'};
+ const bars=a.slice(-40),last=bars.length-1;
+ const opposing=b=>bias*(b.c-b.o)<0;
+ // newest completed opposite run, optionally followed by up to 4 recovery bars.
+ let j=last-1;while(j>=last-5&&!opposing(bars[j]))j--;
+ if(j<last-5)return base;
+ let k=j;while(k>0&&opposing(bars[k-1]))k--;
+ const run=bars.slice(k,j+1),before=bars.slice(k-21,k);
+ if(run.length<2)return {...base,state:'FORMING',why:'Need at least two consecutive opposing candle bodies'};
+ if(run.length>12||before.length<21||k===0)return {...base,state:'HISTORY / LEG WAIT',why:'Need identifiable start of a 2–12 bar delivery and prior ATR20'};
+ const atr=avg(before.slice(1),(b,i)=>Math.max(span(b),Math.abs(b.h-before[i].c),Math.abs(b.l-before[i].c)));
+ const level=run[0].o,extreme=bias>0?Math.min(...run.map(b=>b.l)):Math.max(...run.map(b=>b.h));
+ const depth=bias*(level-extreme),prior=bars.slice(k-6,k),localSwing=bias>0?Math.min(...prior.map(b=>b.l)):Math.max(...prior.map(b=>b.h));
+ const sweep=bias*(extreme-localSwing)<0&&bars.slice(j+1,last+1).some(b=>bias*(b.c-localSwing)>0);
+ const recovery=bars.slice(j+1,last),prev=bars[last-1];
+ const out={...base,level,episode:'E|'+run[0].t+'|'+bias,breakAt:x.t+M,armedAt:x.t,atr,invalid:extreme-bias*.1*atr,depth,sweep,why:'Waiting for a clean body close'};
+ if(!(atr>0)||!Number.isFinite(depth)||depth<.5*atr||bias*(level-run.at(-1).c)<.35*atr)return {...out,state:'SHALLOW LEG',why:'Countertrend depth below minimum'};
+ // No future bars enter the key-level snapshot. D1 open must already have existed.
+ const keys=[],opposingLevels=[];
+ if(dir.d.at<=run[0].t)keys.push({name:'D1 open',price:dir.d.price});
+ for(const tf of ['H1','H4']){
+  const h=gold?goldSeries(gold,tf,run[0].t,1):routeClosed(src,tf,run[0].t,1),b=h.at(-1);
+  if(b)opposingLevels.push(bias>0?b.h:b.l);
+  if(b)for(const [name,price] of [['open',b.o],[bias>0?'low':'high',bias>0?b.l:b.h],[bias>0?'lower body':'upper body',bias>0?Math.min(b.o,b.c):Math.max(b.o,b.c)]])keys.push({name:tf+' '+name,price});
+ }
+ // A touch at the delivery low/high, not just an arbitrary level traversed earlier.
+ const key=keys.filter(z=>Number.isFinite(z.price)&&Math.abs(extreme-z.price)<=.5*atr).sort((a,b)=>Math.abs(a.price-extreme)-Math.abs(b.price-extreme))[0];
+ const riskToExtreme=bias*(x.c-out.invalid),room=opposingLevels.map(z=>bias*(z-x.c)).filter(z=>z>0).sort((a,b)=>a-b)[0];
+ const roomText=Number.isFinite(room)&&riskToExtreme>0?'Nearest opposing HTF extreme: '+fmt(room/riskToExtreme)+'R away':'No verified opposing HTF extreme ahead';
+ const m15bias=routeTrend(m15),quality=[key?key.name+' '+fmt(key.price):'No nearby verified HTF key',sweep?'Local sweep/reclaim':'No local sweep/reclaim',m15bias===bias?'M15 aligned':m15bias===-bias?'M15 opposite':'M15 mixed/unavailable',dir.aligned?'W1 aligned':dir.w?'W1 secondary / not aligned':'W1 unavailable',roomText].join(' · ');
+ Object.assign(out,{quality,key:key||null});
+ if(!key)return {...out,state:'NO KEY LEVEL',why:'Pullback extreme not within 0.5 prior M5 ATR of verified H1/H4 or D1 reference'};
+ if(recovery.some(b=>bias*(b.c-level)>0))return {...out,state:'ALREADY CROSSED',why:'Earlier body close crossed this level; no chasing'};
+ if(recovery.some(b=>bias>0?b.l<=extreme:b.h>=extreme))return {...out,state:'LEG RESET',why:'Recovery broke the delivery extreme'};
+ if(bias*(x.c-level)<=0)return {...out,state:'PULLBACK / WATCH',why:bias*(bias>0?x.h-level:x.l-level)>0?'Wick crossed; body did not close beyond':'Waiting for body close beyond frozen open'};
+ if(bias*(x.o-level)>0||bias*(prev.c-level)>0)return {...out,state:'ALREADY CROSSED',why:'No new body crossing from the countertrend side'};
+ if(bias>0?x.l<=extreme:x.h>=extreme)return {...out,state:'INVALIDATED',why:'Confirmation candle also touched delivery extreme; order unknown'};
+ if(bias*(x.c-x.o)<.5*atr||body(x)<.55*span(x)||bias*(x.c-level)<.05*atr)return {...out,state:'WEAK CLOSE',why:'Close lacks minimum body displacement / clearance'};
+ const distance=bias*(x.c-level)/atr,invalid=out.invalid,r=bias*(level-invalid);
+ if(distance>policy.maxDistance)return {...out,state:'TOO FAR',why:'Close exceeds '+policy.maxDistance+' prior ATR from CISD level'};
+ if(q.smart?.falseBreak===bias)return {...out,state:'FALSE BREAKOUT',why:'Existing directional false-break evidence'};
+ const allowed=!!(active&&fresh&&!auditBlock&&dir.d&&r>0&&invalid>0);
+ return {...out,state:allowed?'BODY CLOSE VERIFIED':'PATTERN ONLY — BLOCKED',why:allowed?'First qualifying M5 body close beyond frozen opening price':'Session, freshness or strict data verification blocks confirmation',
+  ready:allowed,allowed,valid:true,retested:true,rejection:'CISD clean body close',entry:level,sl:invalid,r,zl:level,zh:level,center:level,
+  smart:{atr,distance,guard:''},checks:[!!bias,!!key,true,true,active,historyOK,fresh],
+  cisd:{level,legStart:run[0].t,legEnd:run.at(-1).t+M,key:key.name,keyPrice:key.price,sweep,m15bias,depthATR:depth/atr,executionAt:end,quality}};
+}
+function cisdPlan(q){
+ if(q.routeId!=='E'||!q.ready||!q.allowed||!q.cisd||q.armedAt!==q.end-5*MIN)return null;
+ return {...armPlan(q),armedAt:q.armedAt,lastSeenAt:q.end,confirmedAt:q.end,confirmPrice:q.x.c,direction:q.direction,cisd:{...q.cisd}};
+}
+
 function routeCandidates(a,src,end,q,active,fresh,auditBlock,policy,dailyOpenVerified=false,lowSrc=src,gold=null){
  const x=a.at(-1),bias=q.bias;
  const A={routeId:'A',route:'A · '+(q.route||'BBMA pullback'),end,x,bias,direction:q.direction,ready:!!(q.h1Ready&&!auditBlock&&dailyOpenVerified),allowed:!!(q.validContext&&!auditBlock&&dailyOpenVerified),checks:q.checks,entry:q.entry,sl:q.sl,r:q.r,zl:q.zl,zh:q.zh,center:q.center,invalid:q.invalid,smart:q.smart,policy:{...policy}};
@@ -2433,12 +2497,13 @@ function routeCandidates(a,src,end,q,active,fresh,auditBlock,policy,dailyOpenVer
  B:{ok:bMissing.length===0,missing:bMissing},
  C:{ok:cMissing.length===0,missing:cMissing}};
  const historyCounts={h4:h4.length,h1:h1.length,m15:m15.length,m30:m30.length};
+ let E;try{E=cisdStudy(a,src,end,q,active,fresh,auditBlock,policy,gold,m15)}catch(_){E={routeId:'E',ready:false,allowed:false,historyOK:false,missing:['CISD input validation'],state:'DATA CHECK',why:'Route E input could not be validated',quality:'—'}}history.E={ok:E.historyOK,missing:E.missing};
 
  const revStar=routeStar(h4),sweep=routeSweep(m15),fvg=routeFvg(m15,sweep||bias);
  const D={star:revStar,sweep,fvg,watch:!!(revStar||sweep),available:h4.length===4&&m15.length>=8};
  const last=a.at(-2),reject=routeRejection(x,last,bias),tol=.5*atr;
  let bReason='Waiting for completed M15/M30 range breakout';let cReason='Waiting for current H1 open';
- if(!bias||!recentOK||!Number.isFinite(tol)||!dailyOpenVerified){bReason=cReason='Unverified D1 open or local candle coverage';return {A,B,C,D,align,hd,od,bReason,cReason,common,history,historyCounts}}
+ if(!bias||!recentOK||!Number.isFinite(tol)||!dailyOpenVerified){bReason=cReason='Unverified D1 open or local candle coverage';return {A,B,C,D,E,align,hd,od,bReason,cReason,common,history,historyCounts}}
  // B: recent breakout beyond 8 pre-break candles, compressed/compact base.
  for(const [name,candles,min] of [['M15',m15,15],['M30',m30,30]]){
   for(let i=candles.length-1;i>=20&&i>=candles.length-6;i--){
@@ -2476,7 +2541,7 @@ function routeCandidates(a,src,end,q,active,fresh,auditBlock,policy,dailyOpenVer
    cReason=m15OK?'Hourly open mapped; wait for lower-timeframe rejection':'Hourly open mapped; waiting for same-hour completed M15 direction';
   }else cReason='Hourly open observed; prior M5 ATR unavailable'
  }
- return {A,B,C,D,align,hd,od,bReason,cReason,common,history,historyCounts};
+ return {A,B,C,D,E,align,hd,od,bReason,cReason,common,history,historyCounts};
 }
 const routeScope=symbol=>symbol+'|'+clockMode;
 function routeMemory(symbol,live){
@@ -2499,22 +2564,23 @@ function routeIsUsed(c,mem){
 function routeEligible(c,mem,mode){
  if(!c.ready||!c.allowed)return false;
  if(mode==='original')return c.routeId==='A';
+ if(c.routeId==='E'&&mode!=='cisd')return false;
  return !routeIsUsed(c,mem)&&!(Number.isFinite(mem?.at)&&c.end>=mem.at&&c.end-mem.at<15*MIN)
 }
 function selectRoute(routes,pending,confirmed,mode,mem){
- const all=[routes.A,...routes.B,...routes.C];
+ const all=[routes.A,...routes.B,...routes.C,...(mode==='cisd'?[routes.E]:[])];
  const lock=pending||confirmed;
  if(lock){
   const id=lock.routeId||'A',c=all.find(v=>v.routeId===id&&(id==='A'||v.episode===lock.episode));
-  return c&&(mode==='multi'||id==='A')?c:{...routes.A,routeId:id,route:lock.route,ready:false,allowed:false,
+  return c&&(mode!=='original'||id==='A')?c:{...routes.A,routeId:id,route:lock.route,ready:false,allowed:false,
    checks:[!!routes.A.bias,!!routes.align,false,false,routes.A.checks[4],!!routes.history[id]?.ok,routes.A.checks[6]],
    center:NaN,zl:NaN,zh:NaN,smart:{...routes.A.smart,distance:NaN,guard:'ROUTE VALIDATION FAILED'}};
  }
- return all.find(c=>(mode==='multi'||c.routeId==='A')&&routeEligible(c,mem,mode))||{...routes.A,ready:false}
+ return (mode==='cisd'&&routeEligible(routes.E,mem,mode)?routes.E:null)||all.find(c=>(mode!=='original'||c.routeId==='A')&&routeEligible(c,mem,mode))||{...routes.A,ready:false}
 }
 function routeReset(status='WAIT'){
- for(const id of ['routeAState','routeBState','routeCState','routeDState']){put(id,status);$(id).className='pill amber'}
- put('routeAWhy','Original BBMA zone and confirmation.');put('routeBWhy','Waiting for completed local breakout.');put('routeCWhy','Waiting for the current hourly open.');put('routeDWhy','Advisory only.');put('routeContext','Waiting for verified candles.');
+ for(const id of ['routeAState','routeBState','routeCState','routeDState','routeEState']){put(id,status);$(id).className='pill amber'}
+ put('routeAWhy','Original BBMA zone and confirmation.');put('routeBWhy','Waiting for completed local breakout.');put('routeCWhy','Waiting for the current hourly open.');put('routeDWhy','Advisory only.');put('routeEWhy','Waiting for countertrend delivery.');put('routeELevel','CISD body-open reference: —');put('routeEQuality','Quality context: —');put('routeEExecution','Next M5 open: reference pending; not a fill.');put('routeContext','Waiting for verified candles.');
 }
 function routeRender(r,selected,mode,mem,blocked){
  function row(id,c,desc){
@@ -2532,6 +2598,12 @@ function routeRender(r,selected,mode,mem,blocked){
  row('B',b,label(b,r.bReason));row('C',c,label(c,r.cReason));
  const d=r.D,txt=[d.star?(d.star>0?'Completed H4 Morning Star proxy':'Completed H4 Evening Star proxy'):'',d.sweep?(d.sweep>0?'M15 low sweep + reclaim':'M15 high sweep + rejection'):'',d.fvg?'M15 FVG reference '+range(...d.fvg):''].filter(Boolean).join(' · ');
  put('routeDState',d.watch?'REVERSAL WATCH':d.available?'NO PATTERN':'NO DATA');$('routeDState').className='pill amber';put('routeDWhy',(txt||'No validated reversal pattern.')+' · Advisory only, never a standalone signal.');
+ const e=r.E,enabled=mode==='cisd';
+ const estate=e.ready?(enabled?(selected===e?'BODY CLOSE VERIFIED':routeIsUsed(e,mem)?'USED':'PATTERN · OTHER ROUTE / COOLDOWN'):'RESEARCH MATCH'):(blocked&&e.state==='PATTERN ONLY — BLOCKED'?'BLOCKED':e.state);
+ put('routeEState',estate);$('routeEState').className='pill '+(enabled&&selected===e&&e.ready?'green':'amber');
+ put('routeEWhy',e.why+(enabled?'':' · Research only; enable E explicitly after testing.'));
+ put('routeELevel','CISD body-open reference: '+fmt(e.level));put('routeEQuality',e.quality);
+ put('routeEExecution',e.ready?'Next M5 open at '+mytime(e.end)+' · price not yet verified, not a fill.':'Next M5 open: only after valid confirmation.');
  put('routeContext','H4 '+(r.hd>0?'BUY':r.hd<0?'SELL':'MIXED')+' · H1 '+(r.od>0?'BUY':r.od<0?'SELL':'MIXED')+' · '+(blocked?'New confirmations blocked':mode==='original'?'Original route only':'Independent history checks')+' · H4 '+r.historyCounts.h4+'/4 · H1 '+r.historyCounts.h1+'/4');
 }
 function routeReference(r,mem){
@@ -2550,6 +2622,7 @@ function routeOutcome(candles,i,p,last,cost){
  const start=i+1,first=candles[start];
  if(!first||start>last||first.t!==p.confirmedAt)return {kind:'unresolved',exit:Math.min(last,i+12)};
  const fill=first.o,risk=p.bias*(fill-p.sl);
+ if(p.routeId==='E'&&(p.bias*(fill-p.entry)<=0||p.bias*(fill-p.entry)>p.policy.maxDistance*p.atr))return {kind:'unresolved',exit:start};
  if(!(risk>0))return {kind:'unresolved',exit:start};
  const target=fill+p.bias*2*risk;
  const finish=(kind,price,exit)=>({kind,exit,net:(p.bias*(price-fill)-fill*cost/10000)/risk});
@@ -2562,11 +2635,12 @@ function routeOutcome(candles,i,p,last,cost){
  }
  return {kind:'unresolved',exit:last}
 }
-function routeStats(name,mode){return {name,mode,pending:null,rearm:false,mem:{at:0,episodes:[]},signals:0,A:0,B:0,C:0,armed:0,cancelled:0,overlap:0,busyUntil:-1,resolved:0,unknown:0,wins:0,net:0,peak:0,drawdown:0}}
+function routeStats(name,mode){return {name,mode,pending:null,rearm:false,mem:{at:0,episodes:[]},signals:0,A:0,B:0,C:0,E:0,armed:0,cancelled:0,overlap:0,busyUntil:-1,resolved:0,unknown:0,wins:0,net:0,peak:0,drawdown:0}}
 function routeStudyStep(s,r,x,end,candles,i,last,cost,symbol){
  const selected=selectRoute(r,s.pending,null,s.mode,s.mem),q={...selected,x,end,mode:'replay',symbol};
  if(!q.ready)s.rearm=false;
- const result=advancePending(s.pending,q);
+ let result=advancePending(s.pending,q);
+ if(result.kind==='none'){const p=cisdPlan(q);if(p)result={kind:'confirmed',plan:p}}
  if(result.kind==='cancel'){s.pending=null;s.cancelled++;return}
  if(result.kind==='pending'){s.pending=result.plan;return}
  if(result.kind==='confirmed'){
@@ -2577,7 +2651,7 @@ function routeStudyStep(s,r,x,end,candles,i,last,cost,symbol){
   if(o.kind==='unresolved'){s.unknown++;return}
   s.resolved++;if(o.net>0)s.wins++;s.net+=o.net;s.peak=Math.max(s.peak,s.net);s.drawdown=Math.max(s.drawdown,s.peak-s.net);return
  }
- if(q.ready&&q.allowed&&!s.rearm){s.pending=armPlan(q);s.armed++}
+ if(q.routeId!=='E'&&q.ready&&q.allowed&&!s.rearm){s.pending=armPlan(q);s.armed++}
 }
 async function runRouteStudy(){
  if(routeStudyRunning||comparisonRunning||intelStudyRunning||mtfStudyRunning)return;
@@ -2591,7 +2665,7 @@ async function runRouteStudy(){
   await pause(0);if(token!==routeStudyToken)return;
   if(routeClosed(records,'D1',a[start].t,20).length<20||a.slice(start-1).some((x,i,z)=>i&&x.t-z[i-1].t!==5*MIN)){put('routeTestStatus','Need 20 consecutive complete days before a continuous test span. No results generated.');return}
   const groups=Object.fromEntries(testFrames.map(([name,min])=>[name,agg(a.slice(0,start),min)]));
-  const stats=[routeStats('A only','original'),routeStats('A + B + C','multi')];let eligible=0;const memoDir={};
+  const stats=[routeStats('A only','original'),routeStats('V2.2 A/B/C','multi'),routeStats('A/B/C + E','cisd')];let eligible=0;const memoDir={};
   for(let i=start;i<=last;i++){
    if(token!==routeStudyToken)return;
    const x=a[i],end=x.t+5*MIN;for(const [name,min] of testFrames)addBar(groups[name],x,min);
@@ -2600,23 +2674,23 @@ async function runRouteStudy(){
    else{
     const f=frameViews(groups,end),q=checkedSetup(a.slice(Math.max(0,i-39),i+1),f.slice(0,5),records,records,end,true,true,policy,null,end,memoDir);
     const routes=routeCandidates(a.slice(Math.max(0,i-499),i+1),records,end,q,true,true,false,policy,!!q.direction.d,records);
-    if(q.coreOK||routes.history.B.ok||routes.history.C.ok)eligible++;
+    if(q.coreOK||routes.history.B.ok||routes.history.C.ok||routes.history.E.ok)eligible++;
     for(const s of stats)routeStudyStep(s,routes,x,end,a,i,last,cost,'BTC/USD');
    }
    if((i-start)%100===0){put('routeTestStatus','Testing '+(i-start+1)+' / '+(last-start+1)+' closed M5…');await pause(0)}
   }
   if(token!==routeStudyToken)return;
   if(!eligible){put('routeTestStatus','No eligible session candles.');return}
-  const rows=[['Confirmed signals',s=>s.signals],['A / B / C',s=>s.A+' / '+s.B+' / '+s.C],['Resolved simulations',s=>s.resolved],['Overlap skipped',s=>s.overlap],['Unresolved',s=>s.unknown],['Win % (net)',s=>s.resolved?fmt(100*s.wins/s.resolved)+'%':'—'],['Net R',s=>s.resolved?fmt(s.net):'—'],['Mean net R',s=>s.resolved?fmt(s.net/s.resolved):'—'],['Max closed-trade drawdown (R)',s=>s.resolved?fmt(s.drawdown):'—']];
-  $('routeTestResults').innerHTML='<div class="intelScroll"><table><thead><tr><th>Result</th>'+stats.map(s=>'<th>'+s.name+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([n,f])=>'<tr><td>'+n+'</td>'+stats.map(s=>'<td>'+f(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="note">'+eligible+' core-ready session bars · '+cost+' bps round-trip modeled cost · '+mytime(a[start].t)+' – '+mytime(a[last].t+5*MIN)+'. Sequential one-position simulation, fixed R units; not account-equity drawdown. All signals counted even when outcome overlap is skipped. Next M5 open, original frozen SL, 2R target, 12-bar time exit, stop first when both touched. Missing / invalid fills unresolved. Test unseen data independently.</p>';
-  put('routeTestStatus','Finished · '+stats[0].signals+' original vs '+stats[1].signals+' multi-route confirmations. Experimental only.');
+  const rows=[['Confirmed signals',s=>s.signals],['A / B / C / E',s=>s.A+' / '+s.B+' / '+s.C+' / '+s.E],['Resolved simulations',s=>s.resolved],['Overlap skipped',s=>s.overlap],['Unresolved',s=>s.unknown],['Win % (net)',s=>s.resolved?fmt(100*s.wins/s.resolved)+'%':'—'],['Net R',s=>s.resolved?fmt(s.net):'—'],['Mean net R',s=>s.resolved?fmt(s.net/s.resolved):'—'],['Max closed-trade drawdown (R)',s=>s.resolved?fmt(s.drawdown):'—']];
+  $('routeTestResults').innerHTML='<div class="intelScroll"><table><thead><tr><th>Result</th>'+stats.map(s=>'<th>'+s.name+'</th>').join('')+'</tr></thead><tbody>'+rows.map(([n,f])=>'<tr><td>'+n+'</td>'+stats.map(s=>'<td>'+f(s)+'</td>').join('')+'</tr>').join('')+'</tbody></table></div><p class="note">'+eligible+' core-ready session bars · '+cost+' bps round-trip modeled cost · '+mytime(a[start].t)+' – '+mytime(a[last].t+5*MIN)+'. Sequential one-position simulation, fixed R units; not account-equity drawdown. All signals counted even when outcome overlap is skipped. Next M5 open, original frozen SL, 2R target, 12-bar time exit, stop first when both touched. Missing / invalid fills unresolved; E also excludes next opens back across CISD or beyond its ATR distance limit. Test unseen data independently.</p>';
+  put('routeTestStatus','Finished · '+stats[0].signals+' original vs '+stats[1].signals+' baseline vs '+stats[2].signals+' CISD-enabled confirmations. Experimental only.');
  }catch(e){if(token===routeStudyToken)put('routeTestStatus','Comparison error: '+e.message)}
  finally{if(token===routeStudyToken){routeStudyRunning=false;$('routeTestRun').disabled=false;$('routeTestCancel').disabled=true}}
 }
 $('routeTestRun').onclick=runRouteStudy;$('routeTestCancel').onclick=routeStudyCancel;
 
 $('routeMode').value=routeMode;
-$('routeMode').onchange=()=>{routeMode=$('routeMode').value==='original'?'original':'multi';try{localStorage.setItem('bbma-v205-route-mode',routeMode)}catch(_){}resetConfirmation();cancelComparison();if(running){routeReset('SCANNING');if(!activeController){clearTimeout(timer);refresh(generation)}}else if(!liveMode&&data.length>=25)analyze();else routeReset()};
+$('routeMode').onchange=()=>{routeMode=['original','multi','cisd'].includes($('routeMode').value)?$('routeMode').value:'multi';try{localStorage.setItem('bbma-v205-route-mode',routeMode)}catch(_){}resetConfirmation();cancelComparison();if(running){routeReset('SCANNING');if(!activeController){clearTimeout(timer);refresh(generation)}}else if(!liveMode&&data.length>=25)analyze();else routeReset()};
 initBroker();updateMarket();resetAnalysis();startLive();
 </script>
 </body>
