@@ -1,7 +1,7 @@
 
 'use strict';
-// AI BBMA PRO Telegram monitor 3.0 — confirmed entries only.
-// Deploy beside the unmodified V2.0.9 index.html. Existing monitor.yml works.
+// AI BBMA PRO Telegram monitor 3.2 — confirmed entries only.
+// Deploy beside the unmodified V2.1.0 index.html. Existing monitor.yml works.
 // Default matches the dashboard's factory settings and the previous BTC monitor.
 // To deliberately change these settings, edit CONFIG to match your dashboard.
 // Browser localStorage is NOT shared with GitHub Actions.
@@ -15,8 +15,8 @@ const CONFIG = Object.freeze({
 });
 const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const crypto=require('node:crypto'), {spawnSync}=require('node:child_process');
-const VERSION='3.1', ENGINE='2.0.9', BAR=300000, STATE='signal-state.json';
-const ENGINE_SHA='6943ddc65674cc240cf8c5a20a993a3927c9be72e93f765da4afa396a08b198c';
+const VERSION='3.2', ENGINE='2.1.0', BAR=300000, STATE='signal-state.json';
+const ENGINE_SHA='9a095f550e7848d0410e7d5641dce1a7d35ae785778cb14301be4e862f98aaeb';
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 const clone=x=>JSON.parse(JSON.stringify(x));
 const key=c=>digest(JSON.stringify(c));
@@ -78,8 +78,8 @@ function saveState(file,s){
   fs.renameSync(file+'.tmp',file);
 }
 function loadEngine(file){
-  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.0.9 dashboard index.html beside this monitor.');}
-  if(digest(html)!==ENGINE_SHA)throw fail('ENGINE_MISMATCH','Dashboard does not match verified V2.0.9. Update the monitor together with the dashboard; no signal generated.');
+  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.1.0 dashboard index.html beside this monitor.');}
+  if(digest(html)!==ENGINE_SHA)throw fail('ENGINE_MISMATCH','Dashboard does not match verified V2.1.0. Update the monitor together with the dashboard; no signal generated.');
   const match=html.match(/<script>([\s\S]*?)<\/script>/);
   if(!match)throw fail('ENGINE_MISSING','Dashboard engine not found.');
   let src=match[1];
