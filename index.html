@@ -121,7 +121,7 @@
 </head>
 <body>
 <main class="shell">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility · multi-route</div></div></div><span class="version">V2.0.9 Research</span></header>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility · multi-route</div></div></div><span class="version">V2.1.0 Research</span></header>
 <section class="panel market" aria-label="Market controls">
 <div class="marketrow"><div class="symbol" id="marketName">XAU/USD<small id="provider">Biquote · closed M5</small></div><div><div class="price" id="price">—</div><div class="label" style="text-align:right" id="priceTime">Last completed candle</div></div></div>
 <p id="liveQuote" class="note" style="margin:6px 0 8px">Live quote: awaiting provider.</p><div class="market-actions"><select id="symbol" aria-label="Market"><option>XAU/USD</option><option>BTC/USD</option></select><button class="primary" id="start">Start</button><button class="secondary" id="stop">Stop</button></div>
@@ -1352,7 +1352,16 @@ function pullbackStudy(a,bias,invalid){
  const state=renewed?'PULLBACK ONGOING':weak&&wick>=.2&&recovery?'EARLY RECOVERY CANDIDATE':weak&&wick>=.2?'PULLBACK END CANDIDATE':weak?'PULLBACK WEAKENING':'PULLBACK ONGOING';
  return {state,note:'Depth '+depth.toFixed(2)+' ATR · pressure '+recent.toFixed(2)+' / '+prior.toFixed(2)+' · rejection '+wick.toFixed(2)+' ATR',reference:prev.o};
 }
-function paintPullback(a,bias,invalid,fresh,blocked){const p=!fresh||blocked?{state:'DATA BLOCKED',note:'Existing data protection active.'}:pullbackStudy(a,bias,invalid);put('pbState',p.state);put('pbNote',p.note);put('pbRef',Number.isFinite(p.reference)?fmt(p.reference):'—');}
+function pullbackObservation(a,bias,invalid,fresh,blocked){
+ if(!fresh)return {state:'DATA BLOCKED',note:'Stale local M5 data.'};
+ if(!blocked)return pullbackStudy(a,bias,invalid);
+ const w=a.slice(-25);
+ if(w.length<25||w.some((x,i)=>!validBrokerBar(x)||x.open||(i&&x.t-w[i-1].t!==5*MIN)))return {state:'DATA BLOCKED',note:'Local M5 history incomplete.'};
+ // Evaluate both hypothetical directions independently; never infer a verified weekly trend.
+ const buy=pullbackStudy(w,1,NaN),sell=pullbackStudy(w,-1,NaN);
+ return {state:'UNVERIFIED · BUY: '+buy.state+' / SELL: '+sell.state,note:'Weekly validation blocked. Hypothetical local M5 scenarios only. BUY: '+buy.note+' / SELL: '+sell.note,reference:w.at(-2).o};
+}
+function paintPullback(a,bias,invalid,fresh,blocked){const p=pullbackObservation(a,bias,invalid,fresh,blocked);put('pbState',p.state);put('pbNote',p.note);put('pbRef',Number.isFinite(p.reference)?fmt(p.reference):'—');}
 
 function analyze(){
  const a=data.slice(0,Math.max(0,Math.min(data.length,+$('idx').value||data.length)));if(a.length<25){resetConfirmation();resetAnalysis();setDecision('WAIT — INSUFFICIENT DATA','At least 25 completed M5 candles are required.');return}
@@ -1485,6 +1494,28 @@ async function fetchBars(symbol,interval,size,signal,onProgress=()=>{}){
  }
  a=clean(a).filter(x=>x.t<=Date.now());if(a.length<25)throw Error('Insufficient '+interval+' history ('+a.length+' bars)');return a;
 }
+// Targeted Coinbase repair: only missing closed bars, same source and interval.
+async function repairWeeklyBTC(c,m,end,signal){
+ const H=60*MIN,step=5*MIN,finish=bucket(end,10080),start=bucket(finish-1,10080),firstFull=bucket(m[0].t+59*MIN,60);
+ let repaired=0,attempts=0;
+ for(const [bars,delta,lo,hi] of [[c.h,H,start,Math.min(finish,firstFull)],[m,step,Math.max(start,firstFull),finish]]){
+  const present=new Set(bars.filter(x=>!x.open).map(x=>x.t));
+  for(let t=lo;t<hi&&attempts<4;t+=delta){
+   if(present.has(t))continue;
+   let stop=t+delta;while(stop<hi&&!present.has(stop)&&stop-t<299*delta)stop+=delta;
+   attempts++;
+   try{
+    const j=await request('https://api.exchange.coinbase.com/products/BTC-USD/candles?granularity='+delta/1000+'&start='+new Date(t).toISOString()+'&end='+new Date(stop).toISOString(),signal);
+    if(!Array.isArray(j))continue;
+    const found=clean(j.filter(x=>Array.isArray(x)&&x.length>=5).map(x=>({t:+x[0]*1000,l:+x[1],h:+x[2],o:+x[3],c:+x[4]}))).filter(x=>x.t>=t&&x.t<stop&&(x.t-t)%delta===0&&x.t+delta<=end&&!present.has(x.t));
+    for(const x of found){bars.push(x);present.add(x.t);repaired++;}
+   }catch(e){if(signal.aborted)throw e;}
+   t=stop-delta;
+  }
+  bars.sort((a,b)=>a.t-b.t);
+ }
+ return repaired;
+}
 function buildLiveSets(c,m,end){
  // Refresh recent hours with completed M5 bars to avoid relying on an hourly cache
  // that predates the latest M5. Older completed hours remain from the original feed.
@@ -1543,7 +1574,7 @@ async function refresh(g){
  }
  if(!valid())return;cache={symbol,at:now,h,d,w,nativeH4,nativeD1,nativeErrors,weeklySource,clockMode};
  }
- if(!valid())return;data=m;liveSets=buildLiveSets(cache,m,end);liveMode=true;$('idx').max=data.length;$('idx').value=data.length;analyze();
+ if(!valid())return;if(symbol==='BTC/USD'){await repairWeeklyBTC(cache,m,end,c.signal);if(!valid())return;}data=m;liveSets=buildLiveSets(cache,m,end);liveMode=true;$('idx').max=data.length;$('idx').value=data.length;analyze();
  mtfLoadM1(g,end);
  const stale=Date.now()-end>=10*MIN||Date.now()<end;let session=parts(Date.now());setConnection(stale?(session.weekend?'Weekend / stale M5 · signals blocked':'Stale M5 · signals blocked'):'Connected · refresh in ~60s',stale?'amber':'green');
  put('diagnostics','Source: '+(symbol==='XAU/USD'?'Biquote':'Coinbase')+' · '+cache.weeklySource+' · M5 '+m.length+' · hourly '+cache.h.length+' · daily '+(liveSets.D1?.length||0)+' · weekly '+(liveSets.W1?.length||0)+' · '+clockDescription(end)+'. Next scan in approximately 60 seconds.');
