@@ -121,7 +121,7 @@
 </head>
 <body>
 <main class="shell">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility · multi-route</div></div></div><span class="version">V2.0.8</span></header>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility · multi-route</div></div></div><span class="version">V2.0.9 Research</span></header>
 <section class="panel market" aria-label="Market controls">
 <div class="marketrow"><div class="symbol" id="marketName">XAU/USD<small id="provider">Biquote · closed M5</small></div><div><div class="price" id="price">—</div><div class="label" style="text-align:right" id="priceTime">Last completed candle</div></div></div>
 <p id="liveQuote" class="note" style="margin:6px 0 8px">Live quote: awaiting provider.</p><div class="market-actions"><select id="symbol" aria-label="Market"><option>XAU/USD</option><option>BTC/USD</option></select><button class="primary" id="start">Start</button><button class="secondary" id="stop">Stop</button></div>
@@ -137,7 +137,7 @@
  <div class="clockMeta" id="sessionCountTarget">—</div>
  <div class="clockMeta" id="sessionCountNote">Schedule only · no entry confirmation.</div>
 </div>
-<div class="metrics"><div class="metric"><div class="label">Weekly trend</div><div class="value" id="bias">—</div></div><div class="metric"><div class="label">Trading session</div><div class="value" id="session">—</div></div><div class="metric"><div class="label">H4 overlap</div><div class="value" id="overlap">—</div></div></div>
+<div class="routeStatusRow"><b>Pullback lifecycle · experimental M5</b><div id="pbState">UNAVAILABLE</div><p id="pbNote">Awaiting data.</p><p>Previous M5 body open: <strong id="pbRef">—</strong> · reference only, not entry confirmation.</p></div><div class="metrics"><div class="metric"><div class="label">Weekly trend</div><div class="value" id="bias">—</div></div><div class="metric"><div class="label">Trading session</div><div class="value" id="session">—</div></div><div class="metric"><div class="label">H4 overlap</div><div class="value" id="overlap">—</div></div></div>
 <div class="routeLine"><span id="routeType">Setup route: —</span><span id="routeSession">NY 10:30–16:00</span></div><div class="confirmstep" id="confirmStep" data-stage="wait"><span>Trigger confirmation</span><strong class="amber" id="confirmStage">WAIT</strong></div>
 <div class="routePanel" aria-label="Independent entry routes">
 <div class="routePanelHead"><label for="routeMode">Strategy routes</label><select id="routeMode"><option value="multi">Multi-route · experimental</option><option value="original">Original BBMA only</option></select></div>
@@ -473,7 +473,7 @@ function setConnection(message,tone='gray'){put('live',message);$('liveDot').cla
 function setDecision(state,reason,tone='amber'){put('decision',state);$('decision').className='decision '+tone;put('reason',reason);$('hero').dataset.tone=tone}
 function setChecks(values=null){let names=selectedCheckNames||checkNames,a=values||names.map(()=>null),n=a.filter(v=>v===true).length;$('checks').innerHTML=names.map((name,i)=>'<li><span class="ico '+(a[i]===true?'ok':'')+'">'+(a[i]===true?'✓':a[i]===false?'○':'–')+'</span><span>'+name+'</span></li>').join('');put('checkCount',values?n+' / 7':'— / 7');$('progress').style.width=values?(n/7*100)+'%':'0'}
 function resetPlan(){$('triggerLevels').classList.add('hidden');$('referenceNotice').classList.remove('hidden');put('referenceNotice','Reference only — wait for a validated setup.');['zone','entry','sl','tp1','tp2','tp3','invalid'].forEach(x=>put(x,'—'));put('zoneLabel','Potential entry zone');put('watch','No validated price plan yet.');put('planType','WAIT');$('planType').className='pill';put('planNote','Conditional levels only, not an order. You control the stop loss.');$('tp3Box').classList.remove('hidden')}
-function resetAnalysis(){checkRoute('A');routeReset();put('routeType','Setup route: —');put('routeSession',sessionLabel(settings,$('symbol').value));put('trendExplain','Previous completed candle. W1 sets the bias; W1 zone touch is not required.');resetSmart();resetPlan();setChecks();['bias','session','overlap'].forEach(x=>color(x,'—'));put('touchCount','— / 4 touched');put('ratio','—');put('trigger','—');put('volTag','NO DATA');$('volTag').className='pill';put('h1detail','Waiting for analysis.');put('patterns','H4 BBMA patterns: —');put('clock','Last closed M5: —');put('diagnostics','Awaiting data.');$('rows').innerHTML=displayFrames.map(([name])=>'<tr data-tf="'+name+'" tabindex="0" aria-haspopup="dialog"><td><b>'+name+'</b></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>').join('');clearFrameSnapshots();$('indRows').innerHTML='';chartData=[];drawChart()}
+function resetAnalysis(){put("pbState","UNAVAILABLE");put("pbNote","Awaiting data.");put("pbRef","—");checkRoute('A');routeReset();put('routeType','Setup route: —');put('routeSession',sessionLabel(settings,$('symbol').value));put('trendExplain','Previous completed candle. W1 sets the bias; W1 zone touch is not required.');resetSmart();resetPlan();setChecks();['bias','session','overlap'].forEach(x=>color(x,'—'));put('touchCount','— / 4 touched');put('ratio','—');put('trigger','—');put('volTag','NO DATA');$('volTag').className='pill';put('h1detail','Waiting for analysis.');put('patterns','H4 BBMA patterns: —');put('clock','Last closed M5: —');put('diagnostics','Awaiting data.');$('rows').innerHTML=displayFrames.map(([name])=>'<tr data-tf="'+name+'" tabindex="0" aria-haspopup="dialog"><td><b>'+name+'</b></td><td>—</td><td>—</td><td>—</td><td>—</td></tr>').join('');clearFrameSnapshots();$('indRows').innerHTML='';chartData=[];drawChart()}
 function drawChart(){const c=$('chart'),box=c.getBoundingClientRect(),w=box.width,h=box.height,dpr=Math.min(2,window.devicePixelRatio||1);if(!w||!h)return;c.width=w*dpr;c.height=h*dpr;let g=c.getContext('2d');g.scale(dpr,dpr);g.clearRect(0,0,w,h);$('emptychart').classList.toggle('hidden',chartData.length>0);if(!chartData.length)return;const a=chartData.slice(-30),lo=Math.min(...a.map(x=>x.l)),hi=Math.max(...a.map(x=>x.h)),spread=hi-lo||1,pad=10,scale=v=>h-pad-(v-lo)/spread*(h-2*pad),step=(w-2*pad)/a.length;g.strokeStyle='#26364a';g.lineWidth=1;for(let i=1;i<4;i++){let y=h*i/4;g.beginPath();g.moveTo(0,y);g.lineTo(w,y);g.stroke()}a.forEach((x,i)=>{let cx=pad+(i+.5)*step,col=x.c>=x.o?'#55d6b7':'#ff8990';g.strokeStyle=col;g.fillStyle=col;g.beginPath();g.moveTo(cx,scale(x.h));g.lineTo(cx,scale(x.l));g.stroke();let top=Math.min(scale(x.o),scale(x.c));g.fillRect(cx-step*.29,top,Math.max(2,step*.58),Math.max(1,Math.abs(scale(x.o)-scale(x.c))))})}
 window.addEventListener('resize',drawChart);
 function showPrice(a){if(!a.length)return;let x=a.at(-1);put('price',fmt(x.c));put('priceTime',mytime(x.t+5*MIN)+' · M5 close');chartData=a;drawChart()}
@@ -1335,6 +1335,25 @@ function initBroker(){
  loadBrokerForm()
 }
 
+
+// Pullback lifecycle research: closed M5 only, no change to confirmed entry rules.
+function pullbackStudy(a,bias,invalid){
+ const w=a.slice(-25); if(!bias||w.length<25||w.some((x,i)=>!copyCandle(x)||(i&&x.t-w[i-1].t!==5*MIN)))return {state:'UNAVAILABLE',note:'Need 25 continuous closed M5 bars and weekly bias.'};
+ const s=w.slice(0,-1),x=w.at(-1),atr=s.slice(-20).reduce((v,c,i,arr)=>v+Math.max(c.h-c.l,i?Math.abs(c.h-arr[i-1].c):0,i?Math.abs(c.l-arr[i-1].c):0),0)/20;
+ if(!(atr>0))return {state:'UNAVAILABLE',note:'Zero volatility'};
+ const peak=s.reduce((best,c,i)=>bias*(c.c-s[best].c)>=0?i:best,0),leg=w.slice(peak+1),depth=bias*(s[peak].c-x.c)/atr;
+ if(Number.isFinite(invalid)&&bias*(x.c-invalid)<=0)return {state:'STRUCTURE INVALIDATED',note:'Price crossed existing structural reference.'};
+ if(leg.length<3||depth<0.5)return {state:'NO ACTIVE PULLBACK',note:'No material countertrend leg in recent window.'};
+ const pressure=bars=>bars.reduce((v,c)=>v+Math.max(0,-bias*(c.c-c.o)),0)/bars.length/atr;
+ const recent=pressure(leg.slice(-2)),prior=pressure(leg.slice(0,-2)),weak=prior>0&&recent<=prior*.6;
+ const wick=(bias>0?Math.min(x.o,x.c)-x.l:x.h-Math.max(x.o,x.c))/atr;
+ const prev=w.at(-2),recovery=bias*(x.c-prev.o)>0&&bias*(x.c-x.o)>0;
+ const renewed=bias*(x.c-prev.c)<-.5*atr;
+ const state=renewed?'PULLBACK ONGOING':weak&&wick>=.2&&recovery?'EARLY RECOVERY CANDIDATE':weak&&wick>=.2?'PULLBACK END CANDIDATE':weak?'PULLBACK WEAKENING':'PULLBACK ONGOING';
+ return {state,note:'Depth '+depth.toFixed(2)+' ATR · pressure '+recent.toFixed(2)+' / '+prior.toFixed(2)+' · rejection '+wick.toFixed(2)+' ATR',reference:prev.o};
+}
+function paintPullback(a,bias,invalid,fresh,blocked){const p=!fresh||blocked?{state:'DATA BLOCKED',note:'Existing data protection active.'}:pullbackStudy(a,bias,invalid);put('pbState',p.state);put('pbNote',p.note);put('pbRef',Number.isFinite(p.reference)?fmt(p.reference):'—');}
+
 function analyze(){
  const a=data.slice(0,Math.max(0,Math.min(data.length,+$('idx').value||data.length)));if(a.length<25){resetConfirmation();resetAnalysis();setDecision('WAIT — INSUFFICIENT DATA','At least 25 completed M5 candles are required.');return}
  const x=a.at(-1),end=x.t+5*MIN,now=Date.now(),fresh=!liveMode||(now>=end&&now-end<10*MIN),session=parts(liveMode?now:end),barSession=parts(end),active=sessionAllowed(session,settings,$('symbol').value)&&sessionAllowed(barSession,settings,$('symbol').value);showPrice(a);put('mode',liveMode?'LIVE SCAN':'HISTORICAL REPLAY');
@@ -1353,6 +1372,7 @@ function analyze(){
  $('rows').innerHTML=sets.map(s=>'<tr data-tf="'+s.name+'" tabindex="0" aria-haspopup="dialog"><td><b>'+s.name+'</b></td><td class="'+(s.direction==='Bull'?'green':s.direction==='Bear'?'red':'')+'">'+s.direction+'</td><td>'+fmt(s.edge)+'</td><td>'+fmt(s.tail)+'</td><td><span class="tag '+(s.hit?'yes':'no')+'">'+(!s.p||!bias?'—':s.hit?'YES':'NO')+'</span></td></tr>'+ (s.name==='W1'?halfRow(half):'')).join('');
  brokerAudit=liveMode?weeklyCoverage(sets[0].p,end,$('symbol').value,cache?.h||[],a,now):null;
  const audit=assessBroker(sets[0].p,brokerStored($('symbol').value),end,$('symbol').value,brokerPolicy($('symbol').value),brokerAudit,liveMode);
+ paintPullback(a,bias,q.invalid,fresh,audit.block);
  captureFrames({sets,end,fresh,q,half,hourTail:hourTailFrame(a,end,bias)});h84IntelCapture(a,end);renderBrokerComparison();
  $('indRows').innerHTML=sets.map(s=>'<tr><td>'+s.name+'</td><td>'+fmt(s.ind.mid)+'</td><td>'+fmt(s.e50)+'</td><td>'+fmt(s.e200)+'</td><td>'+s.closed.length+'/200</td></tr>').join('');
  setChecks(checks);
