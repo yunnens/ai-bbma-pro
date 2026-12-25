@@ -1,7 +1,7 @@
 
 'use strict';
-// AI BBMA PRO Telegram monitor 3.2 — confirmed entries only.
-// Deploy beside the unmodified V2.1.0 index.html. Existing monitor.yml works.
+// AI BBMA PRO Telegram monitor 3.3 — confirmed entries only.
+// Deploy beside the unmodified V2.2.0 index.html. Existing monitor.yml works.
 // Default matches the dashboard's factory settings and the previous BTC monitor.
 // To deliberately change these settings, edit CONFIG to match your dashboard.
 // Browser localStorage is NOT shared with GitHub Actions.
@@ -15,11 +15,11 @@ const CONFIG = Object.freeze({
 });
 const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const crypto=require('node:crypto'), {spawnSync}=require('node:child_process');
-const VERSION='3.2', ENGINE='2.1.0', BAR=300000, STATE='signal-state.json';
-const ENGINE_SHA='9a095f550e7848d0410e7d5641dce1a7d35ae785778cb14301be4e862f98aaeb';
+const VERSION='3.3', ENGINE='2.2.0', BAR=300000, STATE='signal-state.json';
+const ENGINE_SHA='6408491e395a8a5bf0b807bf43ba5bc63637ba1b5e837f33b1d1cbc59ced03f3';
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 const clone=x=>JSON.parse(JSON.stringify(x));
-const key=c=>digest(JSON.stringify(c));
+const key=c=>digest(JSON.stringify({engine:ENGINE,config:c}));
 const isObj=x=>!!x&&typeof x==='object'&&!Array.isArray(x);
 function fail(code,detail,temporary=false){return Object.assign(new Error(detail),{code,temporary});}
 function safe(e){return e&&typeof e.code==='string'&&typeof e.temporary==='boolean'?e:fail('INTERNAL','Unexpected monitor error. Review Actions logs; no new verified alert.');}
@@ -44,7 +44,7 @@ function validPlan(p,c,confirmed=false){
   [p.entry,p.sl,p.r,p.zl,p.zh,p.center,p.invalid].every(Number.isFinite)&&p.entry>0&&p.r>0&&p.zl>0&&p.zh>=p.zl&&
   p.bias*(p.entry-p.invalid)>0&&typeof p.route==='string'&&p.route.length<200&&
   isObj(p.policy)&&typeof p.policy.adaptive==='boolean'&&(!p.policy.adaptive||(Number.isFinite(p.atr)&&p.atr>0&&[1.5,2,3].includes(p.policy.maxDistance)))&&
-  (p.routeId==='A'||typeof p.episode==='string')&&(!confirmed||(aligned(p.confirmedAt)&&p.confirmedAt===p.lastSeenAt&&p.confirmedAt>p.armedAt&&Number.isFinite(p.confirmPrice)&&p.bias*(p.confirmPrice-p.entry)>0));
+  (p.routeId==='A'||typeof p.episode==='string')&&(!confirmed||(aligned(p.confirmedAt)&&p.confirmedAt===p.lastSeenAt&&p.confirmedAt>p.armedAt&&Number.isFinite(p.confirmPrice)&&p.bias*(p.confirmPrice-p.entry)>0&&isObj(p.direction)&&p.direction.bias===p.bias&&isObj(p.direction.d)&&Number.isFinite(p.direction.d.price)&&p.bias*(p.confirmPrice-p.direction.d.price)>0));
 }
 function emptyEngine(){return {pendingSetup:null,currentConfirmation:null,rearmBlocked:false,lastCancelledAt:null,storage:{},cache:null};}
 function readState(file,c) {
@@ -78,11 +78,12 @@ function saveState(file,s){
   fs.renameSync(file+'.tmp',file);
 }
 function loadEngine(file){
-  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.1.0 dashboard index.html beside this monitor.');}
-  if(digest(html)!==ENGINE_SHA)throw fail('ENGINE_MISMATCH','Dashboard does not match verified V2.1.0. Update the monitor together with the dashboard; no signal generated.');
+  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.2.0 dashboard index.html beside this monitor.');}
   const match=html.match(/<script>([\s\S]*?)<\/script>/);
   if(!match)throw fail('ENGINE_MISSING','Dashboard engine not found.');
   let src=match[1];
+  // Pin the signal script rather than unrelated dashboard HTML/CSS.
+  if(digest(src)!==ENGINE_SHA||!src.includes("const SIGNAL_ENGINE_VERSION='"+ENGINE+"';"))throw fail('ENGINE_MISMATCH','Dashboard signal engine does not match verified V2.2.0. Update both files together; no signal generated.');
   // Only suppress browser bootstrap, advisory background M1 and repeat timer.
   // All market loading, checks, setup selection, state transitions and confirmation code remain intact.
   for(const [a,b] of [
@@ -147,7 +148,7 @@ async function scan(source,c,engine,fetchFn,now){
     record?.bias===p.bias&&record?.confirmPrice===p.confirmPrice&&rt.node('confirmStep').dataset.stage==='confirmed'&&
     state===(p.bias>0?'CONFIRMED BUY':'CONFIRMED SELL')?p:null;
   return {engine:next,decision:state,end,confirmed,verification:rt.node('brokerVerdict').textContent,
-    pullback:rt.node('pbState').textContent,session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
+    pullback:rt.node('pbState').textContent,direction:rt.node('dwMomentum').textContent,cross:rt.node('dwCross').textContent,session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
 }
 function eligible(result,state,c,now){
   const p=result.confirmed;
@@ -157,7 +158,7 @@ function eligible(result,state,c,now){
 function formatMessage(p,c){
   const price=x=>x.toFixed(2);
   const time=new Intl.DateTimeFormat('en-GB',{timeZone:'Asia/Kuala_Lumpur',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).format(new Date(p.confirmedAt));
-  return (p.bias>0?'🟢 CONFIRMED BUY':'🔴 CONFIRMED SELL')+'\nAI BBMA PRO · '+c.symbol+'\n\nStrategy: '+p.route+'\nConfirmation: M5 closed\nConfirmed price: '+price(p.confirmPrice)+'\nLocked trigger: '+price(p.entry)+'\nReference zone: '+price(p.zl)+' – '+price(p.zh)+'\nStructure invalidation: '+price(p.invalid)+'\nTime: '+time+' MYT\n\nSL: manual / your control\nSource: '+(c.symbol==='BTC/USD'?'Coinbase':'Biquote')+' (not HFM quotes)\nRule-based confirmation; not an executed order.';
+  return (p.bias>0?'🟢 CONFIRMED BUY':'🔴 CONFIRMED SELL')+'\nAI BBMA PRO · '+c.symbol+'\n\nStrategy: '+p.route+'\nConfirmation: M5 closed\nConfirmed price: '+price(p.confirmPrice)+'\nD1 open: '+price(p.direction.d.price)+' · '+p.direction.labelD+'\nW1 open: '+(p.direction.w?price(p.direction.w.price):'unavailable')+' · '+p.direction.labelW+'\nMomentum context: '+p.direction.momentum+(p.direction.cross?' · fresh '+(p.direction.cross>0?'UP':'DOWN')+' cross':'')+'\nLocked trigger: '+price(p.entry)+'\nReference zone: '+price(p.zl)+' – '+price(p.zh)+'\nStructure invalidation: '+price(p.invalid)+'\nTime: '+time+' MYT\n\nSL: manual / your control\nSource: '+(c.symbol==='BTC/USD'?'Coinbase':'Biquote')+' (not HFM quotes)\nRule-based confirmation; not an executed order.';
 }
 async function telegram(token,chat,method,fetchFn,body){
   let response,j;
@@ -187,6 +188,7 @@ async function run({config=CONFIG,statePath=STATE,enginePath='index.html',fetchF
     const result=await scanner(source,config,state.engine,fetchFn,now);
     summary('SCAN',config.symbol+' · '+result.decision+' · '+(result.session||'session check')+' · dashboard engine '+ENGINE);
     summary('PULLBACK',result.pullback||'Unavailable');
+    summary('D1/W1',(result.direction||'Unavailable')+' · '+(result.cross||'no weekly-open cross'));
     if(diagnostic){
       if(result.error)throw result.error;
       await telegram(token,chat,'getMe',fetchFn,{});
