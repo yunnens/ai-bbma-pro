@@ -1,6 +1,6 @@
 'use strict';
-// AI BBMA PRO Telegram monitor 3.7 — confirmed entries only.
-// Deploy beside the unmodified V2.4.2 index.html. Existing monitor.yml works.
+// AI BBMA PRO Telegram monitor 3.8 — confirmed entries only.
+// Deploy beside the unmodified V2.4.3 index.html. Existing monitor.yml works.
 // Default matches the dashboard's factory settings and the previous BTC monitor.
 // To deliberately change these settings, edit CONFIG to match your dashboard.
 // Browser localStorage is NOT shared with GitHub Actions.
@@ -14,8 +14,8 @@ const CONFIG = Object.freeze({
 });
 const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const crypto=require('node:crypto'), {spawnSync}=require('node:child_process');
-const VERSION='3.7', ENGINE='2.4.2', BAR=300000, STATE='signal-state.json';
-const ENGINE_SHA='001f478e23da9f83217647884c71d1034264855eab4c3ba54e72168d2a859059';
+const VERSION='3.8', ENGINE='2.4.3', BAR=300000, STATE='signal-state.json';
+const ENGINE_SHA='792b13b30c5a857296ba35e020461a90840aa911d45062371ac81b2fca55938e';
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 const clone=x=>JSON.parse(JSON.stringify(x));
 const key=c=>digest(JSON.stringify({engine:ENGINE,config:c}));
@@ -78,12 +78,12 @@ function saveState(file,s){
   fs.renameSync(file+'.tmp',file);
 }
 function loadEngine(file){
-  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.4.2 dashboard index.html beside this monitor.');}
+  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.4.3 dashboard index.html beside this monitor.');}
   const match=html.match(/<script>([\s\S]*?)<\/script>/);
   if(!match)throw fail('ENGINE_MISSING','Dashboard engine not found.');
   let src=match[1];
   // Pin the signal script rather than unrelated dashboard HTML/CSS.
-  if(digest(src)!==ENGINE_SHA||!src.includes("const SIGNAL_ENGINE_VERSION='"+ENGINE+"';"))throw fail('ENGINE_MISMATCH','Dashboard signal engine does not match verified V2.4.2. Update both files together; no signal generated.');
+  if(digest(src)!==ENGINE_SHA||!src.includes("const SIGNAL_ENGINE_VERSION='"+ENGINE+"';"))throw fail('ENGINE_MISMATCH','Dashboard signal engine does not match verified V2.4.3. Update both files together; no signal generated.');
   // Only suppress browser bootstrap, advisory background M1 and repeat timer.
   // All market loading, checks, setup selection, state transitions and confirmation code remain intact.
   for(const [a,b] of [
@@ -148,7 +148,7 @@ async function scan(source,c,engine,fetchFn,now){
     record?.bias===p.bias&&record?.confirmPrice===p.confirmPrice&&rt.node('confirmStep').dataset.stage==='confirmed'&&
     state===(p.bias>0?'CONFIRMED BUY':'CONFIRMED SELL')?p:null;
   return {engine:next,decision:state,end,confirmed,verification:rt.node('brokerVerdict').textContent,
-    routeMode:c.routeMode,routeGate:rt.node('routeGlobal').textContent,historyRepair:rt.node('routeHistoryRepair').textContent,historyGaps:rt.node('routeHistoryGaps').textContent,historyAlternate:rt.node('routeHistoryAlternate').textContent,historyCoverage:rt.node('routeHistoryCoverage').textContent,routeStates:['A','B','C','E'].map(id=>id+': '+rt.node('route'+id+'State').textContent+' ('+rt.node('route'+id+'Why').textContent+')').join(' | '),pullback:rt.node('pbState').textContent,cisd:rt.node('routeEState').textContent+' · '+rt.node('routeELevel').textContent+' · '+rt.node('routeEWhy').textContent,direction:rt.node('dwMomentum').textContent,cross:rt.node('dwCross').textContent,session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
+    tailLifecycle:vm.runInContext('tailLifecycleLog()',rt.ctx),routeMode:c.routeMode,routeGate:rt.node('routeGlobal').textContent,historyRepair:rt.node('routeHistoryRepair').textContent,historyGaps:rt.node('routeHistoryGaps').textContent,historyAlternate:rt.node('routeHistoryAlternate').textContent,historyCoverage:rt.node('routeHistoryCoverage').textContent,routeStates:['A','B','C','E'].map(id=>id+': '+rt.node('route'+id+'State').textContent+' ('+rt.node('route'+id+'Why').textContent+')').join(' | '),pullback:rt.node('pbState').textContent,cisd:rt.node('routeEState').textContent+' · '+rt.node('routeELevel').textContent+' · '+rt.node('routeEWhy').textContent,direction:rt.node('dwMomentum').textContent,cross:rt.node('dwCross').textContent,session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
 }
 function eligible(result,state,c,now){
   const p=result.confirmed;
@@ -193,6 +193,7 @@ async function run({config=CONFIG,statePath=STATE,enginePath='index.html',fetchF
     for(const line of String(result.historyGaps||'Unavailable').split('\n'))summary('HISTORY GAP',line);
     for(const line of String(result.historyAlternate||'Unavailable').split('\n'))summary('ALTERNATE H1',line);
     summary('HISTORY COVERAGE',result.historyCoverage||'Unavailable');
+    for(const line of result.tailLifecycle||[])summary('TAIL BODY',line);
     summary('PULLBACK',result.pullback||'Unavailable');
     summary('CISD',result.cisd||'Unavailable');
     summary('D1/W1',(result.direction||'Unavailable')+' · '+(result.cross||'no weekly-open cross'));
