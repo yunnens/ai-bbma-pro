@@ -1,20 +1,22 @@
 
 'use strict';
 // AI BBMA PRO Telegram monitor 3.0 — confirmed entries only.
-// Deploy beside the unmodified V2.0.8 index.html. Existing monitor.yml works.
+// Deploy beside the unmodified V2.0.9 index.html. Existing monitor.yml works.
+// Default matches the dashboard's factory settings and the previous BTC monitor.
+// To deliberately change these settings, edit CONFIG to match your dashboard.
 // Browser localStorage is NOT shared with GitHub Actions.
 const CONFIG = Object.freeze({
-  symbol: 'BTC/USD',
+  symbol: 'BTC/USD', // optional: 'XAU/USD' (Biquote)
   clock: 'hfm',
   routeMode: 'multi',
   policy: {adaptive:true, balanced:true, maxDistance:2, session:'ny'},
   broker: {references:{}, policies:{}, policyVersion:201},
-  goldClosures: ''
+  goldClosures: '' // only independently verified dated UTC closure intervals
 });
 const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const crypto=require('node:crypto'), {spawnSync}=require('node:child_process');
-const VERSION='3.0', ENGINE='2.0.8', BAR=300000, STATE='signal-state.json';
-const ENGINE_SHA='d4742a4cad8d4911b061423fdcb46158ddf89238928dfd566554f1e062262cfe';
+const VERSION='3.1', ENGINE='2.0.9', BAR=300000, STATE='signal-state.json';
+const ENGINE_SHA='6943ddc65674cc240cf8c5a20a993a3927c9be72e93f765da4afa396a08b198c';
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 const clone=x=>JSON.parse(JSON.stringify(x));
 const key=c=>digest(JSON.stringify(c));
@@ -52,10 +54,11 @@ function readState(file,c) {
   if(!isObj(x))throw fail('STATE_INVALID','Invalid signal memory.');
   if(x.schema!==3){
     if(x.schema!==undefined||!['WAIT','BUY WATCH','SELL WATCH','EARLY BUY READINESS','EARLY SELL READINESS'].includes(x.signal))throw fail('STATE_INVALID','Unknown previous signal memory format.');
-    return {schema:3,config:key(c),engine:emptyEngine(),lastReserved:null};
+    return {schema:3,config:key(c),engine:emptyEngine(),lastReserved:null}; // Never promote an old WATCH.
   }
   if(typeof x.config!=='string'||!isObj(x.engine)||!(x.lastReserved===null||isObj(x.lastReserved)&&aligned(x.lastReserved.at)&&typeof x.lastReserved.symbol==='string'&&['reserved','delivered','uncertain','rejected','expired'].includes(x.lastReserved.status)))throw fail('STATE_INVALID','Invalid confirmed monitor memory.');
   if(x.config!==key(c)){
+    // Settings changed: discard pending setups and cached series, retain alert reservation watermark.
     return {schema:3,config:key(c),engine:emptyEngine(),lastReserved:x.lastReserved};
   }
   const e=x.engine;
@@ -75,11 +78,13 @@ function saveState(file,s){
   fs.renameSync(file+'.tmp',file);
 }
 function loadEngine(file){
-  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.0.8 dashboard index.html beside this monitor.');}
-  if(digest(html)!==ENGINE_SHA)throw fail('ENGINE_MISMATCH','Dashboard does not match verified V2.0.8. Update the monitor together with the dashboard; no signal generated.');
+  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.0.9 dashboard index.html beside this monitor.');}
+  if(digest(html)!==ENGINE_SHA)throw fail('ENGINE_MISMATCH','Dashboard does not match verified V2.0.9. Update the monitor together with the dashboard; no signal generated.');
   const match=html.match(/<script>([\s\S]*?)<\/script>/);
   if(!match)throw fail('ENGINE_MISSING','Dashboard engine not found.');
   let src=match[1];
+  // Only suppress browser bootstrap, advisory background M1 and repeat timer.
+  // All market loading, checks, setup selection, state transitions and confirmation code remain intact.
   for(const [a,b] of [
     ['initBroker();updateMarket();resetAnalysis();startLive();',''],
     [' mtfLoadM1(g,end);',' /* headless: optional M1 advisory omitted */'],
@@ -113,6 +118,7 @@ function runtime(source,c,engine,fetchFn,now){
   const ctx=vm.createContext({console:{log(){},warn(){},error(){}},document:{getElementById:node,addEventListener(){},activeElement:null},window:{addEventListener(){}},
     localStorage:{getItem(k){return storage[k]??null;},setItem(k,v){storage[k]=String(v);}},
     Date:Clock,AbortController,setTimeout,clearTimeout,fetch:fetchMarket});
+  // The script is local, trusted and SHA-256 pinned; VM is for compatibility, not an untrusted-code sandbox.
   vm.runInContext(source,ctx,{timeout:10000});
   ctx.__memory=clone(engine);
   vm.runInContext(`
@@ -136,11 +142,12 @@ async function scan(source,c,engine,fetchFn,now){
   if(state==='DATA UNAVAILABLE — WAIT')return {engine:next,decision:state,error:fail('MARKET_DATA','Dashboard engine could not refresh provider candles.',true)};
   const end=vm.runInContext('data.at(-1)?.t+5*MIN',rt.ctx),p=next.currentConfirmation;
   const record=vm.runInContext('lastRecord($("symbol").value)',rt.ctx);
+  // Never use a previous stored record, WATCH, pending trigger, or advisory route as a new signal.
   const confirmed=validPlan(p,c,true)&&p.confirmedAt===end&&p.confirmedAt>before&&record?.confirmedAt===end&&
     record?.bias===p.bias&&record?.confirmPrice===p.confirmPrice&&rt.node('confirmStep').dataset.stage==='confirmed'&&
     state===(p.bias>0?'CONFIRMED BUY':'CONFIRMED SELL')?p:null;
   return {engine:next,decision:state,end,confirmed,verification:rt.node('brokerVerdict').textContent,
-    session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
+    pullback:rt.node('pbState').textContent,session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
 }
 function eligible(result,state,c,now){
   const p=result.confirmed;
@@ -168,6 +175,7 @@ function reserveRemote(file){
   git(['config','user.email','41898282+github-actions[bot]@users.noreply.github.com']);
   git(['add','--',STATE]);
   git(['commit','-m','Reserve confirmed BBMA alert','--',STATE]);
+  // Push before sending; rejected non-fast-forward is fail-closed. No force push.
   git(['push','origin','HEAD:main']);
 }
 async function run({config=CONFIG,statePath=STATE,enginePath='index.html',fetchFn=fetch,now=()=>Date.now(),reserve=reserveRemote,diagnostic=process.env.DIAGNOSTIC_ONLY==='true',token=process.env.TELEGRAM_BOT_TOKEN,chat=process.env.TELEGRAM_CHAT_ID,scanner=scan}={}){
@@ -178,6 +186,7 @@ async function run({config=CONFIG,statePath=STATE,enginePath='index.html',fetchF
     const source=loadEngine(enginePath);state=readState(statePath,config);
     const result=await scanner(source,config,state.engine,fetchFn,now);
     summary('SCAN',config.symbol+' · '+result.decision+' · '+(result.session||'session check')+' · dashboard engine '+ENGINE);
+    summary('PULLBACK',result.pullback||'Unavailable');
     if(diagnostic){
       if(result.error)throw result.error;
       await telegram(token,chat,'getMe',fetchFn,{});
@@ -196,7 +205,7 @@ async function run({config=CONFIG,statePath=STATE,enginePath='index.html',fetchF
     const p=result.confirmed;
     state.lastReserved={symbol:config.symbol,at:p.confirmedAt,status:'reserved'};
     saveState(statePath,state);
-    reserve(statePath);
+    reserve(statePath); // durable dedup before the network POST
     if(Math.floor(now()/BAR)*BAR!==p.confirmedAt){
       state.lastReserved.status='expired';saveState(statePath,state);summary('SILENT','M5 advanced while saving; expired confirmation not sent.');return 0;
     }
@@ -208,6 +217,7 @@ async function run({config=CONFIG,statePath=STATE,enginePath='index.html',fetchF
   }catch(err){
     const e=safe(err);
     if(!diagnostic&&state){
+      // Operational failures appear in Actions, never as trading alerts.
       state.health={code:e.code,count:Math.min(3,(state.health?.count||0)+1)};
       try{saveState(statePath,state);}catch{summary('ERROR','Signal memory write failed. No repeat attempted.');return 1;}
       const halt=!e.temporary||state.health.count>=3;
