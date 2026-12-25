@@ -7,7 +7,7 @@
 const CONFIG = Object.freeze({
   symbol: 'BTC/USD', // optional: 'XAU/USD' (Biquote)
   clock: 'hfm',
-  routeMode: 'multi', // baseline; after backtest, set 'minimum' in both monitor and dashboard to enable V2.4 minimum (or 'cisd' for prior research)
+  routeMode: 'minimum', // baseline; after backtest, set 'minimum' in both monitor and dashboard to enable V2.4 minimum (or 'cisd' for prior research)
   policy: {adaptive:true, balanced:true, maxDistance:2, session:'ny'},
   broker: {references:{}, policies:{}, policyVersion:201},
   goldClosures: '' // only independently verified dated UTC closure intervals
