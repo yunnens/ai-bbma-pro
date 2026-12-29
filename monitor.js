@@ -1,6 +1,6 @@
 'use strict';
-// AI BBMA PRO Telegram monitor 3.11 — confirmed entries only.
-// Deploy beside the unmodified V2.4.6 index.html. Existing monitor.yml works.
+// AI BBMA PRO Telegram monitor 3.12 — confirmed entries only.
+// Deploy beside the unmodified V2.5.0 index.html. Existing monitor.yml works.
 // Default matches the dashboard's factory settings and the previous BTC monitor.
 // To deliberately change these settings, edit CONFIG to match your dashboard.
 // Browser localStorage is NOT shared with GitHub Actions.
@@ -14,8 +14,8 @@ const CONFIG = Object.freeze({
 });
 const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const crypto=require('node:crypto'), {spawnSync}=require('node:child_process');
-const VERSION='3.11', ENGINE='2.4.6', BAR=300000, STATE='signal-state.json';
-const ENGINE_SHA='90f2b8d3c96b73a0df63099d61047ce523ae68bf16d7552fe3d481da2d53f1b5';
+const VERSION='3.12', ENGINE='2.5.0', BAR=300000, STATE='signal-state.json';
+const ENGINE_SHA='5359facd029be1909c145071e381fbeae2d5c23bba96da8aa7cfcede04176aa4';
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 const clone=x=>JSON.parse(JSON.stringify(x));
 const key=c=>digest(JSON.stringify({engine:ENGINE,config:c}));
@@ -78,12 +78,12 @@ function saveState(file,s){
   fs.renameSync(file+'.tmp',file);
 }
 function loadEngine(file){
-  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.4.6 dashboard index.html beside this monitor.');}
+  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.5.0 dashboard index.html beside this monitor.');}
   const match=html.match(/<script>([\s\S]*?)<\/script>/);
   if(!match)throw fail('ENGINE_MISSING','Dashboard engine not found.');
   let src=match[1];
   // Pin the signal script rather than unrelated dashboard HTML/CSS.
-  if(digest(src)!==ENGINE_SHA||!src.includes("const SIGNAL_ENGINE_VERSION='"+ENGINE+"';"))throw fail('ENGINE_MISMATCH','Dashboard signal engine does not match verified V2.4.6. Update both files together; no signal generated.');
+  if(digest(src)!==ENGINE_SHA||!src.includes("const SIGNAL_ENGINE_VERSION='"+ENGINE+"';"))throw fail('ENGINE_MISMATCH','Dashboard signal engine does not match verified V2.5.0. Update both files together; no signal generated.');
   // Only suppress browser bootstrap, advisory background M1 and repeat timer.
   // All market loading, checks, setup selection, state transitions and confirmation code remain intact.
   for(const [a,b] of [
@@ -130,7 +130,7 @@ function runtime(source,c,engine,fetchFn,now){
   `,ctx,{timeout:10000});
   function snapshot(){
     const e=vm.runInContext(`({pendingSetup,currentConfirmation,lastCancelledAt,rearmBlocked,cache})`,ctx,{timeout:10000});
-    e.storage=Object.fromEntries(['bbma-v197-sunday-confirmations','bbma-v205-route-memory','bbma-v208-gold-native-archive'].filter(k=>storage[k]!==undefined).map(k=>[k,storage[k]]));
+    e.storage=Object.fromEntries(['bbma-v197-sunday-confirmations','bbma-v205-route-memory','bbma-v208-gold-native-archive','bbma-v250-observations'].filter(k=>storage[k]!==undefined).map(k=>[k,storage[k]]));
     return clone(e);
   }
   return {ctx,node,snapshot};
@@ -148,7 +148,7 @@ async function scan(source,c,engine,fetchFn,now){
     record?.bias===p.bias&&record?.confirmPrice===p.confirmPrice&&rt.node('confirmStep').dataset.stage==='confirmed'&&
     state===(p.bias>0?'CONFIRMED BUY':'CONFIRMED SELL')?p:null;
   return {engine:next,decision:state,end,confirmed,verification:rt.node('brokerVerdict').textContent,
-    tailLifecycle:vm.runInContext('tailLifecycleLog()',rt.ctx),routeMode:c.routeMode,routeGate:rt.node('routeGlobal').textContent,historyRepair:rt.node('routeHistoryRepair').textContent,historyGaps:rt.node('routeHistoryGaps').textContent,historyAlternate:rt.node('routeHistoryAlternate').textContent,historyCoverage:rt.node('routeHistoryCoverage').textContent,routeStates:['A','B','C','E'].map(id=>id+': '+rt.node('route'+id+'State').textContent+' ('+rt.node('route'+id+'Why').textContent+')').join(' | '),pullback:rt.node('pbState').textContent,cisd:rt.node('routeEState').textContent+' · '+rt.node('routeELevel').textContent+' · '+rt.node('routeEWhy').textContent,direction:rt.node('dwMomentum').textContent,openD:rt.node('dwOpenD').textContent,openW:rt.node('dwOpenW').textContent,openRecovery:rt.node('dwRecovery').textContent,cross:rt.node('dwCross').textContent,session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
+    research:rt.node('researchStatus').textContent+' · F '+rt.node('researchF').textContent+' · G '+rt.node('researchG').textContent+' · '+rt.node('researchConflict').textContent, tailLifecycle:vm.runInContext('tailLifecycleLog()',rt.ctx),routeMode:c.routeMode,routeGate:rt.node('routeGlobal').textContent,historyRepair:rt.node('routeHistoryRepair').textContent,historyGaps:rt.node('routeHistoryGaps').textContent,historyAlternate:rt.node('routeHistoryAlternate').textContent,historyCoverage:rt.node('routeHistoryCoverage').textContent,routeStates:['A','B','C','E'].map(id=>id+': '+rt.node('route'+id+'State').textContent+' ('+rt.node('route'+id+'Why').textContent+')').join(' | '),pullback:rt.node('pbState').textContent,cisd:rt.node('routeEState').textContent+' · '+rt.node('routeELevel').textContent+' · '+rt.node('routeEWhy').textContent,direction:rt.node('dwMomentum').textContent,openD:rt.node('dwOpenD').textContent,openW:rt.node('dwOpenW').textContent,openRecovery:rt.node('dwRecovery').textContent,cross:rt.node('dwCross').textContent,session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
 }
 function eligible(result,state,c,now){
   const p=result.confirmed;
@@ -187,6 +187,8 @@ async function run({config=CONFIG,statePath=STATE,enginePath='index.html',fetchF
     const source=loadEngine(enginePath);state=readState(statePath,config);
     const result=await scanner(source,config,state.engine,fetchFn,now);
     summary('SCAN',config.symbol+' · '+result.decision+' · '+(result.session||'session check')+' · dashboard engine '+ENGINE);
+    summary('HEARTBEAT',new Date(now()).toISOString()+' · monitor '+VERSION+' · pinned engine '+ENGINE);
+    summary('PAPER RESEARCH',result.research||'Unavailable');
     summary('ROUTE MODE',result.routeMode+' · '+(result.routeGate||'Unavailable'));
     summary('ROUTES',result.routeStates||'Unavailable');
     summary('HISTORY REPAIR',result.historyRepair||'Unavailable');
