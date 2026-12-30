@@ -304,6 +304,9 @@
 #jCost{width:100px}
 #jToast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(14px + env(safe-area-inset-bottom));width:min(92%,420px);background:#172539;border:1px solid #fac974;box-shadow:0 10px 32px #0009;z-index:10001;border-radius:14px;padding:14px;color:#fff;line-height:1.5;font-size:14px}
 #jToast button{float:right;margin-left:8px}
+</style><style>
+.runChart{width:100%;display:flex;align-items:center;justify-content:space-between;min-height:46px;background:#173347;border:1px solid #396475;color:#8ae8d7;margin:8px 0;gap:8px;font-size:14px}
+.runChart svg{width:44px;height:28px;flex:none}
 </style></head>
 <body>
 <main class="shell" id="fastTop">
@@ -358,7 +361,7 @@
 </div></details>
 <details class="panel fastFold" id="fastThree"><summary><span>Three-candle warning<small id="fastThreeInfo">Waiting for scan</small></span><span class="quick" data-copy="threeSwitch"></span></summary><section class="panel" id="threeWatch" style="padding:16px;margin:12px 0">
 <div class="herohead"><b>Three-candle warning</b><button type="button" id="threeSwitch">Popups on</button></div>
-<div id="threeResults" aria-live="polite" style="white-space:pre-line;line-height:1.55;margin:10px 0">Awaiting scan</div>
+<div id="threeResults" aria-live="polite" style="white-space:pre-line;line-height:1.55;margin:10px 0">Awaiting scan</div><div id="runLinks"></div>
 <details><summary>Warning rules &amp; test</summary>
 <p class="note">H1 · H2 · H4 · H6 · H8 · H12 · D1. Three closed candles of the same colour trigger one warning for the next candle. A flat close at the open resets the count. A fourth candle of the same colour does not repeat the warning. The trend can continue.</p>
 <p class="note">Independent of Strategy I scores and trading hours. Keep this page active. Only the selected market is scanned.</p>
@@ -383,7 +386,7 @@
 <div aria-live="polite"><p class="note" id="lensTime"></p>
 <div id="lensPrices"><span><em style="font-style:normal" id="lensOpenName">Open</em><b id="lenso"></b></span><span>High<b id="lensh"></b></span><span>Low<b id="lensl"></b></span><span><em style="font-style:normal" id="lensCloseName">Close</em><b id="lensc"></b></span></div></div>
 <p class="note" id="lensScore"></p></dialog>
-<dialog id="starDialog" aria-labelledby="starTitle"><div class="label">CANDLE ALERT · ADVISORY</div><h2 id="starTitle"></h2><div id="starMessage"></div><p class="note">Check the separate M5 entry decision. This pattern cannot confirm an entry.</p><button type="button" id="starClose">Dismiss</button></dialog>
+<dialog id="starDialog" aria-labelledby="starTitle"><div class="label">CANDLE ALERT · ADVISORY</div><h2 id="starTitle"></h2><div id="starMessage"></div><div id="runPopup"></div><p class="note">Check the separate M5 entry decision. This pattern cannot confirm an entry.</p><button type="button" id="starClose">Dismiss</button></dialog>
 <div class="fastLabel">Market &amp; entry</div>
 <details class="panel fastFold" id="fastChart"><summary><span>Volatility &amp; chart</span><span class="quick" data-copy="volHeading ratio"></span></summary><section class="panel">
 <div class="sectionhead"><h2 id="volHeading">M5 volatility</h2><span id="volTag" class="pill">NO DATA</span></div>
@@ -4203,7 +4206,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
   const until=mtfEnd(t,k);
   const direction=side>0?'bullish':'bearish';
   const risk=side>0?'downward reversal':'upward reversal';
-  return {id:['three',s.symbol,clockMode,k,t].join('/'),line:k+' · 3 '+direction+' candles closed'+
+  return {k,t,side,id:['three',s.symbol,clockMode,k,t].join('/'),line:k+' · 3 '+direction+' candles closed'+
    '\nWatch for a possible '+risk+' on candle 4.'+
    '\nThird close '+fmt(bars[2].c)+' · '+mytime(t)+'\nWatch until '+mytime(until)};
  }
@@ -4215,6 +4218,21 @@ showPrice=function(a){volPrice(a);volDisplay()};
  $('threeDemo').onclick=()=>show('Test warning',['H4 · 3 bearish candles closed\nWatch for a possible upward reversal on candle 4.\nSimulated example'],true);
  threeUpdate();
  const lens=$('candleLens');
+ let runs={},runId=null;
+ function links(list){
+  return list.map(({k,side})=>{
+   const bars=views[k].items.slice(-3),low=Math.min(...bars.map(b=>b.l)),high=Math.max(...bars.map(b=>b.h));
+   const y=p=>25-22*(p-low)/(high-low||1);
+   const icon=bars.map((b,i)=>'<g transform="translate('+(8+14*i)+' 0)"><path stroke="currentColor" stroke-width="1.5" d="M0 '+y(b.h)+'V'+y(b.l)+'"/><rect x="-4" y="'+Math.min(y(b.o),y(b.c))+'" width="8" height="'+Math.max(1,Math.abs(y(b.o)-y(b.c)))+'" fill="currentColor"/></g>').join('');
+   return '<button class="runChart" type="button" data-run="'+k+'"><svg aria-hidden="true" viewBox="0 0 44 28" style="color:'+(side>0?'#55dbb6':'#ff858d')+'">'+icon+'</svg><span>View '+k+' candles</span><span aria-hidden="true">›</span></button>'
+  }).join('')
+ }
+ for(const id of ['runLinks','runPopup'])$(id).onclick=e=>{
+  const btn=e.target.closest('[data-run]');if(!btn)return;
+  const k=btn.dataset.run,w=runs[k];if(!w||!views[k])return;
+  if(dlg.open)dlg.close();
+  inspect(k,w)
+ };
  let views={},snap=null,pos=0,depth=30,follow=true,lastPaint='';
  function captureBars(a,k,s,r){
   const items=a.slice(-30).map(b=>({...b,end:mtfEnd(b.t,k)}));
@@ -4326,7 +4344,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
   follow=pos===n-1;
   const lo=Math.min(...a.map(b=>b.l)),hi=Math.max(...a.map(b=>b.h));
   const pad=Math.max(.01,(hi-lo)*.09),top=hi+pad,step=(hi-lo+2*pad)/4;
-  const y=p=>14+42*(top-p)/step,w=248/Math.max(n,5),start=254-w*n,bw=Math.min(16,w*.68);
+  const y=p=>14+42*(top-p)/step,w=runId?248/n:248/Math.max(n,5),start=254-w*n,bw=runId?26:Math.min(16,w*.68);
   let svg='<svg viewBox="0 0 340 216" width="100%" role="img" aria-label="Candles from oldest to newest">';
   if(r.n)svg+='<rect x="'+(start+w*(closed-r.n))+'" y="4" width="'+w*r.n+'" height="181" rx="3" fill="#f9c469" fill-opacity=".09" stroke="#926d32"/>';
   for(let j=0;j<5;j++){
@@ -4341,13 +4359,16 @@ showPrice=function(a){volPrice(a);volDisplay()};
    svg+='<path stroke="'+col+'" stroke-width="1.35" d="M0 '+y(b.h)+' V'+y(b.l)+'"/><rect x="'+(-bw/2)+'" width="'+bw+'" y="'+((y(b.c)+y(b.o)-size)/2)+'" height="'+size+'" rx="1" fill="'+col+'"/>';
    svg+='<rect data-bar="'+j+'" x="'+(-w/2)+'" width="'+w+'" height="190" fill="transparent" style="cursor:pointer"/></g>';
   });
-  for(const j of n<5?[0]:[0,Math.floor(n/2),n-1]){
+  if(runId)a.forEach((b,j)=>{
+   svg+='<text x="'+(start+(j+.5)*w)+'" y="205" fill="'+(b.dev?'#76daef':'#ffcf76')+'" text-anchor="middle" font-size="12">'+(b.dev?'4 · Now':j+1)+'</text>'
+  });
+  else for(const j of n<5?[0]:[0,Math.floor(n/2),n-1]){
    const ts=new Date(a[j].t+480*MIN).toISOString(),date=ts.slice(8,10)+'/'+ts.slice(5,7);
    svg+='<text y="206" x="'+(j===0?start:j===n-1?254:start+(j+.5)*w)+'" text-anchor="'+(j===0?'start':j===n-1?'end':'middle')+'" font-size="10" fill="#bbcce2">'+date+(snap.k==='D1'?'':' '+ts.slice(11,16))+'</text>';
   }
   $('lensChart').innerHTML=svg+'</svg>';
   const b=a[pos];
-  put('lensIndex',(b.dev?'Forming':(pos+1)+' / '+closed)+' · '+(b.c>b.o?'Bullish':b.c<b.o?'Bearish':'Doji'));
+  put('lensIndex',(b.dev?(runId?'4 · Forming':'Forming'):(pos+1)+' / '+closed)+' · '+(b.c>b.o?'Bullish':b.c<b.o?'Bearish':'Doji'));
   put('lensTime','Start '+mytime(b.t)+'\n'+(b.dev?'Scheduled close ':'Closed ')+mytime(b.end));
   put('lensOpenName',b.partial?'First observed':'Open');put('lensCloseName',b.dev?'Last observed':'Close');
   for(const f of ['o','h','l','c'])put('lens'+f,fmt(b[f]));
@@ -4359,14 +4380,26 @@ showPrice=function(a){volPrice(a);volDisplay()};
   if(!v||v.symbol!==snap.symbol||v.mode!==clockMode||v.live!==snap.live||v.live&&(!running||now<v.at||now-v.at>=HBAR)){
    lens.close();return;
   }
-  const dev=developing(v,now),history=snap.at===v.at?snap.items:v.items,a=history.slice(-depth),old=snap.visible?.[pos]?.t;
-  const key=JSON.stringify([v.k,v.at,depth,dev,v.r.label,a.at(-1)]);
+  const warning=runId?runs[v.k]:null;
+  if(runId&&(!warning||runId!==warning.id||v.live&&now>=mtfEnd(warning.t,v.k))){lens.close();return}
+  const dev=developing(v,now),history=!runId&&snap.at===v.at?snap.items:v.items,a=history.slice(-depth),old=snap.visible?.[pos]?.t;
+  const key=JSON.stringify([v.k,v.at,depth,dev,v.r.label,runId,runId?a:a.at(-1)]);
   if(!force&&key===lastPaint)return;
   lastPaint=key;
   const count=a.length;
   if(dev)a.push(dev);
   snap={...v,items:history,visible:a};
   const {r,k,live,symbol,at}=v;
+  $('lensZoom').hidden=!!warning;
+  if(warning){
+   snap.r={n:3};
+   put('lensTitle',symbol+' · '+k);
+   put('lensPattern','3 '+(warning.side>0?'bullish':'bearish')+' candles · Watch candle 4');
+   put('lensStamp',(live?sourceName(symbol):'Replay')+' · '+clockDescription(at)+' · '+mytime(at));
+   put('lensStatus',dev?'4 · Forming'+(dev.partial?' · Partial coverage':'')+' · '+mytime(dev.stamp):live?'Waiting for candle 4 data':'Replay · Closed candles only');
+   put('lensHint','Gold frame = 3 closed candles. Tap a candle for prices.');
+   put('lensScore','Watch for a possible '+(warning.side>0?'drop':'rise')+' until '+mytime(mtfEnd(warning.t,k))+'. The trend can continue.');
+  }else{
   put('lensTitle',symbol+' · '+k);
   put('lensPattern',(r.name?r.name+' · ':'')+r.label+' · Closed bars');
   put('lensStamp',(live?sourceName(symbol):'Replay')+' · '+clockDescription(at)+' · '+count+' closed · '+mytime(at));
@@ -4374,13 +4407,14 @@ showPrice=function(a){volPrice(a);volDisplay()};
   put('lensScore',r.why||r.detail);
   put('lensStatus',dev?'Dashed · Developing '+k+' · '+fmt(dev.c)+' · '+mytime(dev.stamp)+(dev.partial?' · Partial coverage':'')+' · Preview only':live?'Developing candle unavailable · closed data only':'Replay · closed candles only');
   put('lensZoom',depth===30?'Zoom to 8':'Show 30');
+  }
   if(!a.length){lens.close();return}
   const index=a.findIndex(b=>b.t===old);
   paintBar(follow||index<0?a.length-1:index);
  }
- function inspect(k){
+ function inspect(k,warning=null){
   if(!views[k])return;
-  snap=views[k];follow=true;depth=30;
+  runId=warning?.id||null;snap=views[k];follow=true;depth=warning?3:30;
   lens.showModal();lens.scrollTop=0;updateView(true);
  }
  $('lensZoom').onclick=()=>{depth=depth===30?8:30;updateView(true)};
@@ -4391,6 +4425,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
  $('lensClose').onclick=()=>lens.close();
  function show(title,lines,test=false){
   if(dlg.open)dlg.close();
+  $('runPopup').innerHTML=test?'':links(Object.values(runs).filter(w=>lines.includes(w.line)));
   demo=test;put('starTitle',title);put('starMessage',lines.join('\n\n'));dlg.showModal();
  }
  function scan(){
@@ -4400,7 +4435,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
    for(const key of ['fastThree','fastStars']){$(key).classList.remove('ready');put(key+'Info','Waiting for fresh candles')}
    put('threeResults','Waiting for fresh candles');$('threeResults').className='note';
    if(dlg.open&&!demo)dlg.close();
-   views={};previous=null;shown='';put('starStatus','Waiting for a fresh scan');$('starRows').innerHTML='';return;
+   runs={};$('runLinks').innerHTML='';views={};previous=null;shown='';put('starStatus','Waiting for a fresh scan');$('starRows').innerHTML='';return;
   }
   if(s===previous&&(!s.live||!keys.some(k=>mtfPeriod(now,k)!==mtfPeriod(s.end,k))))return;
   previous=s;
@@ -4416,6 +4451,9 @@ showPrice=function(a){volPrice(a);volDisplay()};
    rows.push('<div><button type="button" class="inspectBar" data-lens="'+k+'" '+(views[k]?'':'disabled')+'><b>'+k+'</b><span class="'+(strong?mtfColor(r.side):'')+'">'+r.label+'</span><small>'+r.detail+'</small><em>'+(views[k]?'View candles ›':'No closed bars')+'</em></button>'+(r.why?'<details><summary>Score</summary><small>'+r.why+'</small></details>':'')+'</div>');
    if(strong)hits.push({id:[s.symbol,clockMode,k,r.t].join('/'),line:r.line});
   }
+  const available=s.auditBlock?[]:warnings.filter(w=>views[w.k]?.items.length>=3&&views[w.k].items.at(-1).end===w.t);
+  runs=Object.fromEntries(available.map(w=>[w.k,w]));
+  $('runLinks').innerHTML=links(available);
   $('starRows').innerHTML=rows.join('');
   put('starStatus',(s.live?'':'Replay · ')+s.symbol+' · '+mytime(s.end)+' · '+hits.length+' strong · 80+ only'+(s.auditBlock?' · source check blocked':''));
   const notice=s.auditBlock?'Source check blocked. Warnings paused.':warnings.length?warnings.map(x=>x.line).join('\n\n'):'No new three-candle run';
