@@ -292,6 +292,9 @@
 #triBig{margin:8px 0;background:#101d2d}
 #triLine #vRoute{text-wrap:balance}
 @media(max-width:345px){#triLine #vMain{font-size:22px}#triLine #vRoute{font-size:11px}}
+</style><style>
+#triWarn{display:inline-block;background:#3b2e19;border:1px solid #89632b;color:#ffce75;font-weight:700;border-radius:6px;font-size:11px;padding:2px 6px;margin-top:3px}
+#triWarn[hidden]{display:none}
 </style></head>
 <body>
 <main class="shell" id="fastTop">
@@ -304,7 +307,7 @@
 <section id="verdict" data-tone="amber">
 <div class="vhead"><span>ENTRY DECISION</span><span id="vTime">Waiting</span></div>
 <div id="triLine" class="vhead"><strong id="vMain" role="status">WAIT</strong>
-<div id="triGroup"><button type="button" aria-controls="triPanel" aria-expanded="false" id="triMini">D1 / W1</button><small id="triState">Waiting</small></div>
+<div id="triGroup"><button type="button" aria-controls="triPanel" aria-expanded="false" id="triMini">D1 / W1</button><small id="triState">Waiting</small><span id="triWarn" hidden>⚠ Partial data</span></div>
 <b id="vRoute">No active route</b></div>
 <div id="triPanel" hidden>
 <div id="triHead" class="triCols"></div><div id="triBig"></div><div id="triNumbers" class="triCols"></div>
@@ -4244,7 +4247,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
    if(!b){svg+='<path stroke="#8698af" d="M'+(cx-6)+' '+height/2+'h12"/>';return}
    const color=b.o===b.c?'#f4c569':b.c>b.o?'#59deba':'#ff858e';
    const h=Math.max(2,Math.abs(y(b.o)-y(b.c)));
-   svg+='<g stroke="'+color+'" stroke-width="1.6"><path d="M'+cx+' '+y(b.h)+'V'+y(b.l)+'"/><rect x="'+(cx-bw/2)+'" y="'+((y(b.o)+y(b.c)-h)/2)+'" width="'+bw+'" height="'+h+'" rx="1" fill="'+color+'" fill-opacity="'+(b.partial?'.35':'1')+'" '+(b.partial?'stroke-dasharray="3 2"':'')+'/></g>';
+   svg+='<g stroke="'+color+'" stroke-width="1.6"><path d="M'+cx+' '+y(b.h)+'V'+y(b.l)+'"/><rect x="'+(cx-bw/2)+'" y="'+((y(b.o)+y(b.c)-h)/2)+'" width="'+bw+'" height="'+h+'" rx="1" fill="'+color+'" fill-opacity="1"/></g>';
   });
   if(bars[1]&&bars[2]&&bars[1].c===bars[2].c){
    const py=y(bars[1].c);
@@ -4271,8 +4274,8 @@ showPrice=function(a){volPrice(a);volDisplay()};
   const stamp=Math.max(s?.end||0,...data.slice(1).map(b=>b?.stamp||0));
   const state=!bars?'Waiting for a fresh scan':!s.live?'Replay':stamp>s.end?'Live preview':'M5 snapshot';
   const limited=bars&&data.some(b=>b?.partial);
-  put('triState',state+(limited?' · partial*':''));
-  $('triState').style.color=limited?'#f5c66f':'#a6cde9';
+  put('triState',state);
+  $('triWarn').hidden=!limited;
   put('triNote',!bars?'Candle comparison will resume on the next valid scan.':
     s.symbol+' · '+(s.live?sourceName(s.symbol):'Replay')+' · '+mytime(stamp)+' · '+clockDescription(s.end)+
     (s.auditBlock?' · Source check blocked.':'')+
