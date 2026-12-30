@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101722">
-<title>AI BBMA PRO V2.6.2 · Strategy I + Three-candle warning</title>
+<title>AI BBMA PRO V2.6.2 · Quick view</title>
 <style>
 :root{color-scheme:dark;--bg:#0b111a;--panel:#131d2a;--line:#273548;--text:#eaf1fa;--muted:#99adc3;--mint:#55d6b7;--red:#ff8990;--amber:#f5c66f;--blue:#81acff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{color:var(--mint)}.shell{max-width:1080px;margin:auto;padding:20px 15px max(28px,env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;height:40px;width:40px;border-radius:11px;background:#123a38;color:var(--mint);font-weight:900;font-size:15px;border:1px solid #28625a}.title{font-size:19px;font-weight:750;letter-spacing:-.5px;line-height:1.15}.sub{font-size:11px;color:var(--muted);margin-top:4px}.version{font-size:11px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--muted);white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;overflow:hidden}.market{padding:14px}.marketrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.symbol{font-size:16px;font-weight:750}.symbol small{display:block;color:var(--muted);font-size:11px;font-weight:500}.price{font-size:29px;font-weight:750;letter-spacing:-.9px;line-height:1.15;text-align:right}.label{font-size:11px;color:var(--muted);font-weight:600}.market-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:14px 0 10px}button,select,input[type=number],input[type=file]{border:1px solid #3a4b60;background:#1b293b;color:var(--text);border-radius:8px;padding:10px;min-height:42px;max-width:100%}button.primary{background:var(--mint);color:#092b26;font-weight:750;border-color:var(--mint)}button.secondary{color:var(--muted);font-weight:650}.statusline{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.dot{width:8px;height:8px;background:var(--amber);border-radius:50%;flex:none;margin-top:5px}.dot.green{background:var(--mint)}.dot.red{background:var(--red)}.dot.gray{background:#728398}.grid{display:grid;gap:12px;grid-template-columns:1fr}.grid .panel{margin:0}.hero{position:relative;border-top:3px solid var(--amber)}.hero[data-tone=green]{border-top-color:var(--mint)}.hero[data-tone=red]{border-top-color:var(--red)}.herohead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#233043;color:var(--muted);white-space:nowrap}.pill.green{color:var(--mint);background:#133b36}.pill.red{color:var(--red);background:#3e252f}.pill.amber{color:var(--amber);background:#383020}.decision{font-size:24px;line-height:1.15;letter-spacing:-.6px;margin:10px 0 8px;font-weight:800;color:var(--amber);overflow-wrap:anywhere}.green{color:var(--mint)}.red{color:var(--red)}.amber{color:var(--amber)}.reason{font-size:13px;color:#c6d2e0;min-height:18px;margin:0 0 14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric{border:1px solid var(--line);border-radius:9px;background:#101927;padding:9px 8px;min-width:0}.metric .value{font-weight:750;font-size:15px;margin-top:4px;overflow-wrap:anywhere}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}.sectionhead h2{font-size:15px;letter-spacing:-.2px;margin:0}.sectionhead .muted{font-size:11px;color:var(--muted)}.planzone{border-radius:10px;background:#101927;border:1px solid var(--line);padding:12px;margin-bottom:10px}.zoneval{font-size:20px;letter-spacing:-.4px;font-weight:750;margin:3px 0 0;overflow-wrap:anywhere}.planwatch{font-size:12px;color:var(--muted);margin-top:6px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.level strong{display:block;font-size:17px;letter-spacing:-.25px;margin-top:3px;overflow-wrap:anywhere}.level.entry{border-color:#3b806f;background:#142d2b}.note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.5}.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.checks li{display:flex;align-items:center;gap:7px;font-size:12px;border-bottom:1px solid #233143;padding:7px 0;min-width:0;color:#d7e2ed}.ico{width:17px;height:17px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:800;background:#343027;color:var(--amber)}.ico.ok{background:#153b35;color:var(--mint)}.progress{height:5px;overflow:hidden;border-radius:5px;background:#29384a;margin-bottom:10px}.progress span{display:block;height:100%;background:var(--mint);width:0;transition:width .25s}.table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.table th{font-size:10px;color:var(--muted);font-weight:650;text-align:left;padding:8px 3px;line-height:1.3}.table td{padding:10px 3px;border-top:1px solid var(--line);white-space:nowrap;letter-spacing:-.2px}.table th:nth-child(1){width:13%}.table th:nth-child(2){width:18%}.table th:nth-child(3),.table th:nth-child(4){width:24%}.table th:nth-child(5){width:21%;text-align:right}.table td:last-child{text-align:right}.tag{font-size:10px;font-weight:750;display:inline-block;padding:3px 6px;border-radius:5px;color:var(--muted);background:#243143}.tag.yes{color:var(--mint);background:#173935}.tag.no{color:var(--amber);background:#383020}.chartwrap{height:120px;border-radius:9px;background:#101927;overflow:hidden;position:relative}.chartwrap canvas{width:100%;height:100%;display:block}.emptychart{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;pointer-events:none}.volstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.volstats>div{background:#101927;border-radius:8px;padding:9px}.volstats strong{display:block;font-size:17px;margin-top:3px}details.panel{padding:0}details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;cursor:pointer;font-size:14px;font-weight:700}details summary::-webkit-details-marker{display:none}details summary::after{content:'+';font-size:19px;color:var(--muted);line-height:1}details[open] summary::after{content:'−'}details[open] summary{border-bottom:1px solid var(--line)}.detailbody{padding:14px 16px}.detailbody p{margin:0 0 10px;font-size:12px;color:#bdcbd9}.detailbody table{border-collapse:collapse;width:100%;font-size:11px}.detailbody td,.detailbody th{text-align:left;border-bottom:1px solid var(--line);padding:8px 2px;overflow-wrap:anywhere}.detailbody th{color:var(--muted)}.replayrow{display:flex;gap:8px;align-items:center;margin-top:10px}.replayrow input{width:100px}.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}.stack{margin-top:12px}.hidden{display:none!important}
@@ -191,39 +191,93 @@
 #starRows span,#starRows small{display:block;margin-top:4px}#starRows small{white-space:pre-line;overflow-wrap:anywhere;color:#b2c3d5}
 #starDialog{background:#141f2f;color:#eff6ff;border:1px solid #456580;border-top:4px solid #67d8be;border-radius:18px;padding:20px;width:min(88vw,390px);max-height:78vh;overflow:auto;margin:auto}
 #starDialog::backdrop{background:#040b16bc}#starMessage{white-space:pre-line;line-height:1.55}#starClose{width:100%;background:#64dbc0;color:#0d2630}#starOn[aria-pressed=true]{color:#65dabd}
+</style><style>.shell{max-width:820px;padding:12px 12px max(32px,env(safe-area-inset-bottom))}
+.top{margin:0 2px 10px}.top .sub{display:none}.title{font-size:17px}.mark{width:30px;height:30px;border-radius:9px;font-size:12px}
+.market,#verdict,.shell details.panel{margin-bottom:8px;border-radius:13px}
+.market{display:block;padding:11px 13px}.price{font-size:27px}.marketrow>div:last-child{max-width:54%}.marketrow .label{font-size:11px}
+.market-actions{margin:8px 0 6px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto}
+.market-actions>*{min-width:0;padding:7px 9px;min-height:42px;font-size:15px}
+#symbol{font-size:16px}#liveQuote{margin:5px 0!important;font-size:12px;line-height:1.35}
+#verdict{padding:11px 13px;font-size:14px}#vMain{font-size:36px;line-height:1.12;margin:4px 0}
+#vRoute{max-width:60%;text-align:right}#vBias{font-size:13px}#verdict #vReason{font-size:13px;color:#b9c9dc;margin:5px 0 8px}
+#verdict .vZone{padding:9px 10px}#verdict .waitingOnly{padding:7px 0 0;background:transparent;border:0;border-top:1px solid var(--line);border-radius:0}
+#verdict .waitingOnly #vGuard{display:none}#vConflict:empty{display:none}
+#sessionCountdown{padding:7px 0 0;margin:8px 0 0;background:transparent;border:0;border-radius:0;border-top:1px solid var(--line);gap:2px 8px}
+#sessionCountdown .label{display:none}#sessionCountLabel{font-size:13px}#sessionCountValue{font-size:19px}
+#sessionCountTarget{font-size:12px}
+.fastLabel{color:#96acc6;text-transform:uppercase;letter-spacing:1.4px;font-weight:700;font-size:11px;margin:16px 3px 7px}
+.fastFold>summary{padding:12px 13px;min-height:48px;line-height:1.35;gap:9px}
+.fastFold>summary::after{margin-left:0;flex:none}
+.fastFold>summary>span:first-child{flex:1;min-width:0}
+.fastFold>summary small{display:block;font-weight:500;color:#aabed5;font-size:12px;margin-top:3px;white-space:pre-line}
+.fastFold>summary .quick{font-size:12px;text-align:right;color:#bbd0e9;max-width:48%;overflow-wrap:anywhere}
+.fastFold>summary .quick:empty{display:none}
+.fastFold .panel{border:0;background:none;margin:0!important;border-radius:0;padding:12px!important}
+.fastFold:not([open])>summary{border-bottom:0}details:not([open])>summary::after{content:'+'}
+.fastFold[open]>summary{background:#1b2a3d;color:#cef8ef}
+.fastFold[open]>summary::after{content:'−'}
+.fastFold.ready{border-color:#876a38;background:#211f1e}
+.fastFold.ready>summary small{color:#ffdb92;font-weight:600;font-size:14px}
+.fastFold>.inner{padding:12px;overflow-x:auto}
+#stars .herohead,#threeWatch .herohead{font-size:13px}
+#starRows{grid-template-columns:repeat(auto-fit,minmax(min(132px,100%),1fr))}
+.fastFold .hero{overflow-wrap:anywhere}
+.fastFold .metrics{grid-template-columns:repeat(auto-fit,minmax(min(124px,100%),1fr))}
+.fastFold .metric{min-width:0;overflow-wrap:anywhere}
+#fastChart .chart{min-height:126px}
+#quickControls{display:flex;gap:8px;align-items:center}
+#quickControls button{color:var(--mint);font-weight:650;min-height:38px;padding:6px 10px;font-size:13px}
+.fastFold,.shell details.panel{scroll-margin-top:10px}
+#fastTools .panel{border-bottom:1px solid var(--line);overflow-x:auto}
+#fastTools .stack{margin:0}
+#fastTools .detailbody{overflow-x:auto}
+#fastTools details.panel{padding:0!important}
+@media(max-width:360px){.shell{padding:9px}.market,#verdict{padding:10px}.market-actions>*{padding:6px}.price{font-size:24px}.title{font-size:15px}.fastFold>summary{font-size:13px}}
+.fastAlerts{display:flex;flex-direction:column}.fastAlerts>.ready{order:-1}
+.fastAlerts>details{width:100%}
+#fastSummary .vLine{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;width:100%}
+#fastSummary summary{padding:12px 0}
+#fastSummary .vLine b{color:#b7cfee}
+#fastSummary #vList details{border-top:1px solid var(--line)}
+#fastSummary p,#sessionCountNote{font-size:13px;color:#afc2d9}
+#fastTools .stack{margin:0}
+#fastReturn{display:block;text-align:center;padding:12px;color:var(--mint);font-weight:600}
+.fastFold[open]>summary{position:relative}
 </style></head>
 <body>
-<main class="shell">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility · multi-route</div></div></div><span class="version">V2.6.2 · Strategy summary</span></header>
+<main class="shell" id="fastTop">
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility · multi-route</div></div></div><div id="quickControls"><button id="fastSettings" type="button">Settings</button></div></header>
 <section class="panel market" aria-label="Market controls">
 <div class="marketrow"><div class="symbol" id="marketName">XAU/USD<small id="provider">Biquote · closed M5</small></div><div><div class="price" id="price">—</div><div class="label" style="text-align:right" id="priceTime">Last completed candle</div></div></div>
 <p id="liveQuote" class="note" style="margin:6px 0 8px">Live quote: awaiting provider.</p><div class="market-actions"><select id="symbol" aria-label="Market"><option>XAU/USD</option><option>BTC/USD</option></select><button class="primary" id="start">Start</button><button class="secondary" id="stop">Stop</button></div>
 <div class="statusline"><span class="dot gray" id="liveDot"></span><span id="live">Not connected</span></div>
 </section>
 <section id="verdict" data-tone="amber">
-<div class="vhead"><span>STRATEGY SUMMARY · A–H</span><span id="vTime">Waiting</span></div>
+<div class="vhead"><span>ENTRY DECISION</span><span id="vTime">Waiting</span></div>
 <div class="vhead"><strong id="vMain" role="status">WAIT</strong><b id="vRoute">No active route</b></div>
 <div id="vBias">Waiting for a verified daily open</div>
 <p id="vReason">Checking the latest closed M5 candle.</p>
-<div class="vZone"><div class="vhead"><span id="vLabel">Conditional entry zone</span><b id="vCheck">WITHHELD</b></div>
+<div class="vZone"><div class="vhead"><span id="vLabel">Entry zone</span><b id="vCheck">WITHHELD</b></div>
 <strong id="vRange">—</strong><div id="vBar" hidden><i id="vPoint"></i></div>
 <div id="vPrice">No validated setup</div>
 <div class="vLevels"><div>Locked trigger<b id="vTrigger">—</b></div><div>Invalidation<b id="vInvalid">—</b></div></div>
 <p id="vGuard">Wait for an eligible route.</p></div>
-<div id="closedReference" hidden><strong>Closed M5 · reference only</strong><small id="refTime"></small>
-Open <b id="refOpen"></b> &nbsp; Close <b id="refClose"></b>
-<small id="refReason"></small></div><div id="vConflict"></div>
-<details><summary id="vSummary">View all eight strategies</summary><div id="vList"></div>
-<p>Only enabled A, B, C and E can confirm. D is advisory. F, G and H are paper studies. The summary uses the existing rules. It does not count votes or estimate a win rate.</p></details>
-<p class="vFoot">Provider prices only. A zone is a reference for a possible retracement. No fill or protection from losses is guaranteed.</p>
-</section><section class="panel" id="threeWatch" style="padding:16px;margin:12px 0">
+<div id="vConflict"></div>
+<div class="sessionCountdown" id="sessionCountdown" data-window="wait" aria-label="Configured session countdown">
+ <div><div class="label">Trading window countdown</div><div class="clockTitle" id="sessionCountLabel">Checking time…</div></div>
+ <strong class="clockValue" id="sessionCountValue">—</strong>
+ <div class="clockMeta" id="sessionCountTarget">—</div>
+</div></section>
+<div class="fastLabel">Candle alerts</div>
+<div class="fastAlerts"><details class="panel fastFold" id="fastThree"><summary><span>Three-candle warning<small id="fastThreeInfo">Waiting for scan</small></span><span class="quick" data-copy="threeSwitch"></span></summary><section class="panel" id="threeWatch" style="padding:16px;margin:12px 0">
 <div class="herohead"><b>Three-candle warning</b><button type="button" id="threeSwitch">Popups on</button></div>
 <div id="threeResults" aria-live="polite" style="white-space:pre-line;line-height:1.55;margin:10px 0">Awaiting scan</div>
 <details><summary>Warning rules &amp; test</summary>
 <p class="note">H1 · H2 · H4 · H6 · H8 · H12 · D1. Three closed candles of the same colour trigger one warning for the next candle. A flat close at the open resets the count. A fourth candle of the same colour does not repeat the warning. The trend can continue.</p>
 <p class="note">Independent of Strategy I scores and trading hours. Keep this page active. Only the selected market is scanned.</p>
 <button type="button" id="threeDemo">Test warning</button></details></section>
-<section class="panel" id="stars">
+</details>
+<details class="panel fastFold" id="fastStars"><summary><span>Strong reversals · I<small id="fastStarsInfo">Waiting for scan</small></span><span class="quick" data-copy="starOn"></span></summary><section class="panel" id="stars">
 <div class="herohead"><b>I · Strong reversals</b><button id="starOn" type="button">Popups on</button></div>
 <p class="note" id="starStatus">Waiting for closed candles</p>
 <div id="starRows"></div>
@@ -233,94 +287,16 @@ Open <b id="refOpen"></b> &nbsp; Close <b id="refClose"></b>
 <p class="note">Outer Bollinger Band touch and close back inside +20 (20 closes, 2 standard deviations). Sweep beyond the prior five bars and reclaim +20. D1 direction at pattern close +15. Two matching closed H4/H8/H12 candles excluding this frame +10. Final body ≥60% of range and close in the outer 20% +10.</p>
 <p class="note">Needs 22 verified bars, daily open and two comparison frames. The latest completed pattern may appear on opening the page. Check its close time. Active page and selected market only, including outside session. Replay is silent. Previous body open is for reference only.</p>
 <button id="starDemo" type="button">Test popup</button></details></section>
-<dialog id="starDialog" aria-labelledby="starTitle"><div class="label">CANDLE ALERT · ADVISORY</div><h2 id="starTitle"></h2><div id="starMessage"></div><p class="note">Check the separate M5 entry decision. This pattern cannot confirm an entry.</p><button type="button" id="starClose">Dismiss</button></dialog>
-
-<div class="grid">
-<section class="panel hero" id="hero" data-tone="amber">
-<div class="herohead"><span class="label">ORIGINAL M5 SIGNAL</span><span class="pill" id="mode">LIVE SCAN</span></div>
-<div class="decision" id="decision" role="status">WAIT</div><p class="reason" id="reason">Waiting for validated market data.</p>
-<section id="hPanel" aria-label="Daily recovery research">
-<div class="sectionhead"><h2>H · Daily recovery</h2><span class="pill">PAPER ONLY</span></div>
-<strong id="hStatus" role="status">Awaiting scan</strong>
-<p id="hWhy"></p>
-<div class="hGrid"><div>Current D1 open<b id="hOpen">—</b></div><div>Previous D1 open<b id="hPrior">—</b></div><div>Swept level<b id="hLevel">—</b></div><div>M5 distance<b id="hDistance">—</b></div></div>
-<div id="dailyMissing" hidden>Current D1 open<strong id="missingToday"></strong>Previous D1 open<strong id="missingPrev"></strong>
-Sweep and M5 distance need verified daily data.</div><p id="hTime"></p><div id="hFast">M1 · Awaiting scan</div>
-<details><summary>Recovery and momentum · 14 timeframes</summary>
-<p>* Developing through the M5 cutoff. Other rows use closed candles. Tap for details. H84 uses the first 84 hours of each week.</p>
-<div id="hFrames"></div><p id="hDetail"></p></details>
-<details><summary>Recovery journal and follow-up</summary>
-<p>Observed M5 crosses and blockers. Signed price change from the cross, in USD per unit, before costs. A dash means the exact follow-up candle is unavailable or pending.</p>
-<pre id="hLog"></pre><button type="button" id="hStudy" class="secondary">Review loaded M5 replay</button><p id="hReport"></p>
 </details>
-<p class="note">H watches BTC 24/7. Gold follows your session. A–G keep their settings. H cannot place orders or issue live entry confirmations.</p>
-</section>
-<div class="sessionCountdown" id="sessionCountdown" data-window="wait" aria-label="Configured session countdown">
- <div><div class="label">Trading window countdown</div><div class="clockTitle" id="sessionCountLabel">Checking time…</div></div>
- <strong class="clockValue" id="sessionCountValue">—</strong>
- <div class="clockMeta" id="sessionCountTarget">—</div>
- <div class="clockMeta" id="sessionCountNote">Schedule only · no entry confirmation.</div>
-</div>
-<div class="routeStatusRow" aria-label="Daily and weekly open momentum">
-<div><b>D1 / W1 momentum</b><span id="dwMomentum" class="pill amber">WAIT</span></div>
-<div class="metrics"><div class="metric"><div class="label">Current D1 open</div><div class="value" id="dwDailyOpen">—</div><small id="dwDailyDir">—</small></div><div class="metric"><div class="label">Current W1 open</div><div class="value" id="dwWeeklyOpen">—</div><small id="dwWeeklyDir">—</small></div><div class="metric"><div class="label">Weekly open cross</div><div class="value" id="dwCross">—</div></div></div>
-<div id="goldReviewPanel" class="metric hidden" style="margin-top:10px;overflow-wrap:anywhere">
-<b id="goldReviewTitle"></b><p id="goldReviewInfo" class="note" style="white-space:pre-line"></p>
-<div class="label">Verified closed history · last 20</div><p id="goldHistoryCounts"></p><p class="note" id="goldArchiveInfo"></p>
-<details><summary>Biquote volatility · separate feed clock</summary><p class="note">Latest reported close and body divided by the previous 20 reported bodies. Gaps may exist. Display only, excluded from triggers.</p><p class="note" id="goldNativeInfo" style="white-space:pre-line"></p></details>
-<details><summary>Compare a second Gold feed</summary>
-<p class="note">Paste XAU/USD H1 CSV from your broker in ascending UTC order. Use time,open,high,low,close with times like 2026-12-29T23:00Z. Local comparison only. No entry or closure changes.</p>
-<textarea id="goldCSV" aria-label="External Gold hourly CSV" rows="3" style="width:100%;background:#101927;color:inherit"></textarea>
-<button type="button" id="goldCompare">Compare first H1</button><p class="note" id="goldComparison"></p></details>
-</div><p id="dwNote"  class="note">Waiting for verified opening prices and completed M5.</p>
-<div class="metric" style="margin-top:8px;white-space:pre-line"><div class="label">Opening reference check · MYT / UTC</div><p id="dwOpenD" class="note" style="margin:5px 0">D1: awaiting scan.</p><p id="dwOpenW" class="note" style="margin:5px 0">W1: awaiting scan.</p><p id="dwRecovery" class="note" style="margin:5px 0">Gold recovery: awaiting scan.</p></div>
-</div><div class="routeStatusRow"><b>Pullback lifecycle · experimental M5</b><div id="pbState">UNAVAILABLE</div><p id="pbNote">Awaiting data.</p><p>Previous M5 body open: <strong id="pbRef">—</strong> · reference only, not entry confirmation.</p></div><div class="metrics"><div class="metric"><div class="label">D1 primary direction</div><div class="value" id="bias">—</div></div><div class="metric"><div class="label">Trading session</div><div class="value" id="session">—</div></div><div class="metric"><div class="label">H4 overlap</div><div class="value" id="overlap">—</div></div></div>
-<div class="routeLine"><span id="routeType">Setup route: —</span><span id="routeSession">NY 10:30–16:00</span></div><div class="confirmstep" id="confirmStep" data-stage="wait"><span>Trigger confirmation</span><strong class="amber" id="confirmStage">WAIT</strong></div>
-<div class="routePanel" aria-label="Independent entry routes">
-<div class="routePanelHead"><label for="routeMode">Strategy routes</label><select id="routeMode"><option value="multi">A/B/C · V2.2 baseline</option><option value="minimum">A/B/C/E · V2.4 minimum (experimental)</option><option value="cisd">A/B/C + E · CISD experimental</option><option value="original">Original BBMA only</option></select></div>
-<p id="routeContext" class="note">Waiting for verified candles.</p><p id="routeGlobal" class="note">Global checks: waiting for data.</p><p id="routeQuality" class="note">Quality context: —</p><p id="routeHistoryRepair" class="note">History repair: awaiting scan.</p><p id="routeHistoryGaps" class="note">Source gaps: awaiting scan.</p><p id="routeHistoryAlternate" class="note">Alternate Coinbase: awaiting scan.</p><p id="routeHistoryCoverage" class="note">Validated history: awaiting scan.</p><p class="note">Minimum mode: any one validated route (A, B, C or E). D1, fresh data, session and route-specific confirmation remain compulsory. H4/H1 alignment is advisory for B/C; A keeps its original BBMA formula. Match monitor mode before enabling experimental signals.</p>
-<div class="routeStatusRow"><div><b>A · BBMA pullback</b><span class="pill amber" id="routeAState">WAIT</span></div><p id="routeAWhy">Original formula.</p></div>
-<div class="routeStatusRow"><div><b>B · Breakout / retest</b><span class="pill amber" id="routeBState">WAIT</span></div><p id="routeBWhy">Waiting for M15/M30 structure.</p></div>
-<div class="routeStatusRow"><div><b>C · Hourly open</b><span class="pill amber" id="routeCState">WAIT</span></div><p id="routeCWhy">Waiting for the current H1 open.</p></div>
-<div class="routeStatusRow"><div><b>D · Reversal detector</b><span class="pill amber" id="routeDState">WAIT</span></div><p id="routeDWhy">Advisory only.</p></div>
-<div class="routeStatusRow"><div><b>E · CISD pullback recovery</b><span class="pill amber" id="routeEState">WAIT</span></div><p id="routeEWhy">Waiting for a countertrend delivery sequence.</p><p id="routeELevel" class="note">CISD body-open reference: —</p><p id="routeEQuality" class="note">Quality context: —</p><p id="routeEExecution" class="note">Next M5 open: reference pending; not a fill.</p></div>
-<p class="note">A, B or C may arm one trigger; D is advisory. A needs complete local indicator history; B/C use only their own validated history and do not require the original H4 zone. D1 open direction, session and later M5 close are compulsory. W1 adds context; an explicitly required HFM comparison can still block. H4 overlap above refers to A.</p>
-</div>
-<div class="routeStatusRow" id="researchPanel">
- <div><b>Adaptive momentum · F / G</b><span class="pill amber">PAPER ONLY</span></div>
- <strong id="researchStatus" class="amber" style="display:block;font-size:1.15rem;margin:7px 0">WAIT</strong>
- <p class="note" id="researchTime">Awaiting fresh scan.</p>
- <div class="routeStatusRow"><div><b>F · Tail → body recovery</b><strong id="researchF">WAIT</strong></div><p id="researchFWhy" class="note">Waiting for closed M5.</p></div>
- <div class="routeStatusRow"><div><b>G · Volatility expansion</b><strong id="researchG">WAIT</strong></div><p id="researchGWhy" class="note">Waiting for closed M5.</p></div>
- <p class="note" id="researchD1">Awaiting verified D1 opening price.</p><p class="note" id="researchConflict">No research match.</p>
- <div class="metric"><span class="label">Fresh higher-TF recovery</span><p id="researchHtf" class="note">—</p><span class="label">Closed M1 sensor</span><p id="researchM1" class="note">—</p><span class="label">Developing quote · unconfirmed</span><p id="researchPreview" class="note">—</p></div>
- <p class="note">F/G are independent research observations, never confirm a trade, trigger an alert, or veto A/B/C/E. Original D1 direction and entry rules unchanged.</p>
- <details><summary>Execution cost and source checks</summary>
- <p class="note">Original clock settings are retained. HFM offset is a configured assumption unless checked against MT5; Coinbase/Biquote opens are provider values.</p>
- <div class="metrics"><label class="metric">Manual spread (bps)<input id="researchSpread" type="number" min="0" max="100" step=".1" inputmode="decimal" placeholder="Unverified"></label><label class="metric">Slippage per side (bps)<input id="researchSlip" type="number" min="0" max="50" step=".1" inputmode="decimal" placeholder="Unverified"></label></div><p id="researchCostStatus" class="note">No broker costs verified.</p>
- </details>
- <details><summary>Local scan journal</summary><p class="note">Latest 10 changes for this symbol / clock / route / session. Browser storage only, not a continuously running server history.</p><p id="researchLog" class="note" style="white-space:pre-line">No observations recorded.</p></details>
- <details><summary>F / G independent paper backtest</summary><p class="note">Use existing Historical replay M5 CSV. Last 3,000 bars; exact D1 opening evidence and 22 continuous local closes required. Next M5 open, 2R, 12 bars maximum, stop-first if ambiguous; no fill on gaps or invalid entry distance. M1 and higher-TF context excluded from this local test.</p>
- <label for="researchTestCost" class="label">Round-trip modeled cost (bps)</label><input id="researchTestCost" type="number" min="0" max="100" step=".1" inputmode="decimal" value="5"><button id="researchRun" class="secondary" type="button">Run paper backtest</button><p id="researchResult" class="note" style="white-space:pre-line">No test run.</p></details>
-</div>
-<div class="brokerQuick"><div><div class="label">Previous W1 audit · secondary</div><strong id="brokerQuickStatus" class="amber">WAITING FOR DATA</strong></div><button type="button" id="brokerJump">W1 details</button></div>
-<div class="signalstrip"><div><div class="label">Last confirmed signal</div><strong id="lastSignal">No confirmation recorded</strong></div><button id="sound" type="button" aria-pressed="false">Enable sound</button></div>
-</section>
-<section class="panel" id="plan">
-<div class="sectionhead"><h2>Entry price plan</h2><span class="pill" id="planType">WAIT</span></div>
-<div class="planzone"><div class="label" id="zoneLabel">Potential entry zone</div><div class="zoneval" id="zone">—</div><div class="planwatch" id="watch">Available after valid analysis.</div></div>
-<div id="referenceNotice" class="referenceNotice">Reference only — wait for a validated setup.</div><div class="levels" id="triggerLevels"><div class="level entry"><span class="label">M5 trigger price</span><strong id="entry">—</strong></div><div class="level"><span class="label">Illustrative SL</span><strong id="sl">—</strong></div><div class="level"><span class="label">TP1 · 1R</span><strong id="tp1">—</strong></div><div class="level"><span class="label">TP2 · 2R</span><strong id="tp2">—</strong></div><div class="level" id="tp3Box"><span class="label">TP3 · 3R (H4 plan)</span><strong id="tp3">—</strong></div><div class="level"><span class="label">Invalidation level</span><strong id="invalid">—</strong></div></div>
-<p class="note" id="planNote">Conditional levels only, not an order. You control the stop loss.</p>
-</section>
-<section class="panel">
-<div class="sectionhead"><h2 id="checkTitle">Entry checklist · A</h2><span class="pill" id="checkCount">— / 7</span></div><div class="progress"><span id="progress"></span></div><ul class="checks" id="checks"></ul>
-</section>
-<section class="panel">
+</div><dialog id="starDialog" aria-labelledby="starTitle"><div class="label">CANDLE ALERT · ADVISORY</div><h2 id="starTitle"></h2><div id="starMessage"></div><p class="note">Check the separate M5 entry decision. This pattern cannot confirm an entry.</p><button type="button" id="starClose">Dismiss</button></dialog>
+<div class="fastLabel">Market &amp; entry</div>
+<details class="panel fastFold" id="fastChart"><summary><span>Volatility &amp; chart</span><span class="quick" data-copy="volHeading ratio"></span></summary><section class="panel">
 <div class="sectionhead"><h2 id="volHeading">M5 volatility</h2><span id="volTag" class="pill">NO DATA</span></div>
 <div id="volTabs" aria-label="Volatility by timeframe"></div><p class="note" id="volStamp"></p><div class="chartwrap"><canvas id="chart" aria-label="Last 30 completed five-minute candles"></canvas><div class="emptychart" id="emptychart">Waiting for closed M5 candles</div></div>
 <div class="volstats"><div><span class="label">Body / 20-candle average</span><strong id="ratio">—</strong></div><div><span class="label">Closed trigger</span><strong id="trigger">—</strong></div></div><div class="shockMemory"><div><span id="volPeakLabel" class="label">Peak ratio · last 20 M5</span><strong id="spikePeak">—</strong></div><div><span class="label">Latest sudden move ≥3×</span><strong id="spikeLatest">—</strong><small id="spikeTime">—</small></div></div><p class="note" id="spikePullback">Waiting for volatility history.</p><p class="note">Tap a timeframe to inspect its closed candles. Triggers use the current D1 bias. Entry confirmation stays on M5.</p>
 </section>
-<section class="panel full">
+</details>
+<details class="panel fastFold" id="fastPhase"><summary><span>Market phase &amp; timeframes</span><span class="quick" data-copy="smartPhase"></span></summary><section class="panel full">
 <div class="sectionhead"><h2>Market intelligence</h2><span id="smartMode" class="pill">BALANCED</span></div>
 <div class="smartOverview"><div><span class="label">Market phase · M5</span><strong id="smartPhase">—</strong></div><div><span class="label">Setup quality · Route A</span><strong id="smartQuality">—</strong></div></div>
 <div class="smartGrid"><div><span class="label">Accumulation / small bodies</span><b id="smartCompression">—</b><small id="smartSmall">—</small></div><div><span class="label">Momentum threshold</span><b id="smartThreshold">—</b><small id="smartATR">—</small></div><div><span class="label">Breakout check</span><b id="smartBreakout">—</b></div><div><span class="label">Trend exhaustion</span><b id="smartExhaustion">—</b></div><div><span class="label">HTF alignment</span><b id="smartConflict">—</b></div><div><span class="label">Entry distance · selected route</span><b id="smartDistance">—</b></div></div>
@@ -351,7 +327,94 @@ Sweep and M5 distance need verified daily data.</div><p id="hTime"></p><div id="
  <p class="note">Separate ATR and momentum for each timeframe. Short-history pressure and small-body counts are experimental display-only diagnostics. Full early-watch and entry rules are unchanged. Small bodies do not prove accumulation. Current candles use the same closed-scan cutoff, not live tick estimates. W1 and first H84 share one observation until hour 84; H84 is then fixed. No votes, signals or risk changes from this panel. BTC M1 uses separate provider candles, aligned to the M5 scan; replay and unsupported feeds show unavailable.</p>
 </div>
 </section>
-<section class="panel full">
+</details>
+<details class="panel fastFold" id="fastDaily"><summary><span>Daily &amp; weekly opens</span><span class="quick" data-copy="dwMomentum"></span></summary><div class="inner"><div class="routeStatusRow" aria-label="Daily and weekly open momentum">
+<div><b>D1 / W1 momentum</b><span id="dwMomentum" class="pill amber">WAIT</span></div>
+<div class="metrics"><div class="metric"><div class="label">Current D1 open</div><div class="value" id="dwDailyOpen">—</div><small id="dwDailyDir">—</small></div><div class="metric"><div class="label">Current W1 open</div><div class="value" id="dwWeeklyOpen">—</div><small id="dwWeeklyDir">—</small></div><div class="metric"><div class="label">Weekly open cross</div><div class="value" id="dwCross">—</div></div></div>
+<div id="goldReviewPanel" class="metric hidden" style="margin-top:10px;overflow-wrap:anywhere">
+<b id="goldReviewTitle"></b><p id="goldReviewInfo" class="note" style="white-space:pre-line"></p>
+<div class="label">Verified closed history · last 20</div><p id="goldHistoryCounts"></p><p class="note" id="goldArchiveInfo"></p>
+<details><summary>Biquote volatility · separate feed clock</summary><p class="note">Latest reported close and body divided by the previous 20 reported bodies. Gaps may exist. Display only, excluded from triggers.</p><p class="note" id="goldNativeInfo" style="white-space:pre-line"></p></details>
+<details><summary>Compare a second Gold feed</summary>
+<p class="note">Paste XAU/USD H1 CSV from your broker in ascending UTC order. Use time,open,high,low,close with times like 2026-12-29T23:00Z. Local comparison only. No entry or closure changes.</p>
+<textarea id="goldCSV" aria-label="External Gold hourly CSV" rows="3" style="width:100%;background:#101927;color:inherit"></textarea>
+<button type="button" id="goldCompare">Compare first H1</button><p class="note" id="goldComparison"></p></details>
+</div><p id="dwNote"  class="note">Waiting for verified opening prices and completed M5.</p>
+<div class="metric" style="margin-top:8px;white-space:pre-line"><div class="label">Opening reference check · MYT / UTC</div><p id="dwOpenD" class="note" style="margin:5px 0">D1: awaiting scan.</p><p id="dwOpenW" class="note" style="margin:5px 0">W1: awaiting scan.</p><p id="dwRecovery" class="note" style="margin:5px 0">Gold recovery: awaiting scan.</p></div>
+</div></div></details>
+<details class="panel fastFold" id="fastChecks"><summary><span>Entry checklist</span><span class="quick" data-copy="checkCount"></span></summary><section class="panel">
+<div class="sectionhead"><h2 id="checkTitle">Entry checklist · A</h2><span class="pill" id="checkCount">— / 7</span></div><div class="progress"><span id="progress"></span></div><ul class="checks" id="checks"></ul>
+</section>
+</details>
+<details class="panel fastFold" id="fastPlan"><summary><span>Entry plan &amp; confirmation</span><span class="quick" data-copy="confirmStage"></span></summary><section class="panel hero" id="hero" data-tone="amber">
+<div class="herohead"><span class="label">ORIGINAL M5 SIGNAL</span><span class="pill" id="mode">LIVE SCAN</span></div>
+<div class="decision" id="decision" role="status">WAIT</div><p class="reason" id="reason">Waiting for validated market data.</p>
+<div class="routeLine"><span id="routeType">Setup route: —</span><span id="routeSession">NY 10:30–16:00</span></div><div class="confirmstep" id="confirmStep" data-stage="wait"><span>Trigger confirmation</span><strong class="amber" id="confirmStage">WAIT</strong></div>
+<div class="signalstrip"><div><div class="label">Last confirmed signal</div><strong id="lastSignal">No confirmation recorded</strong></div><button id="sound" type="button" aria-pressed="false">Enable sound</button></div>
+</section>
+<section class="panel" id="plan">
+<div class="sectionhead"><h2>Entry price plan</h2><span class="pill" id="planType">WAIT</span></div>
+<div class="planzone"><div class="label" id="zoneLabel">Potential entry zone</div><div class="zoneval" id="zone">—</div><div class="planwatch" id="watch">Available after valid analysis.</div></div>
+<div id="referenceNotice" class="referenceNotice">Reference only — wait for a validated setup.</div><div class="levels" id="triggerLevels"><div class="level entry"><span class="label">M5 trigger price</span><strong id="entry">—</strong></div><div class="level"><span class="label">Illustrative SL</span><strong id="sl">—</strong></div><div class="level"><span class="label">TP1 · 1R</span><strong id="tp1">—</strong></div><div class="level"><span class="label">TP2 · 2R</span><strong id="tp2">—</strong></div><div class="level" id="tp3Box"><span class="label">TP3 · 3R (H4 plan)</span><strong id="tp3">—</strong></div><div class="level"><span class="label">Invalidation level</span><strong id="invalid">—</strong></div></div>
+<p class="note" id="planNote">Conditional levels only, not an order. You control the stop loss.</p>
+</section>
+</details>
+<details class="panel fastFold" id="fastSummary"><summary><span>Strategy breakdown · A–H</span></summary><div class="inner"><div id="closedReference" hidden><strong>Closed M5 · reference only</strong><small id="refTime"></small>
+Open <b id="refOpen"></b> &nbsp; Close <b id="refClose"></b>
+<small id="refReason"></small></div><details open><summary id="vSummary">View all eight strategies</summary><div id="vList"></div>
+<p>Only enabled A, B, C and E can confirm. D is advisory. F, G and H are paper studies. The summary uses the existing rules. It does not count votes or estimate a win rate.</p></details>
+<p class="vFoot">Provider prices only. A zone is a reference for a possible retracement. No fill or protection from losses is guaranteed.</p>
+ <div class="clockMeta" id="sessionCountNote">Schedule only · no entry confirmation.</div>
+</div></details>
+<div class="fastLabel">Analysis &amp; research</div>
+<details class="panel fastFold" id="fastRoutes"><summary><span>Routes A–E &amp; pullback</span><span class="quick" data-copy="routeType"></span></summary><div class="inner"><div class="routeStatusRow"><b>Pullback lifecycle · experimental M5</b><div id="pbState">UNAVAILABLE</div><p id="pbNote">Awaiting data.</p><p>Previous M5 body open: <strong id="pbRef">—</strong> · reference only, not entry confirmation.</p></div><div class="metrics"><div class="metric"><div class="label">D1 primary direction</div><div class="value" id="bias">—</div></div><div class="metric"><div class="label">Trading session</div><div class="value" id="session">—</div></div><div class="metric"><div class="label">H4 overlap</div><div class="value" id="overlap">—</div></div></div>
+<div class="routePanel" aria-label="Independent entry routes">
+<div class="routePanelHead"><label for="routeMode">Strategy routes</label><select id="routeMode"><option value="multi">A/B/C · V2.2 baseline</option><option value="minimum">A/B/C/E · V2.4 minimum (experimental)</option><option value="cisd">A/B/C + E · CISD experimental</option><option value="original">Original BBMA only</option></select></div>
+<p id="routeContext" class="note">Waiting for verified candles.</p><p id="routeGlobal" class="note">Global checks: waiting for data.</p><p id="routeQuality" class="note">Quality context: —</p><p id="routeHistoryRepair" class="note">History repair: awaiting scan.</p><p id="routeHistoryGaps" class="note">Source gaps: awaiting scan.</p><p id="routeHistoryAlternate" class="note">Alternate Coinbase: awaiting scan.</p><p id="routeHistoryCoverage" class="note">Validated history: awaiting scan.</p><p class="note">Minimum mode: any one validated route (A, B, C or E). D1, fresh data, session and route-specific confirmation remain compulsory. H4/H1 alignment is advisory for B/C; A keeps its original BBMA formula. Match monitor mode before enabling experimental signals.</p>
+<div class="routeStatusRow"><div><b>A · BBMA pullback</b><span class="pill amber" id="routeAState">WAIT</span></div><p id="routeAWhy">Original formula.</p></div>
+<div class="routeStatusRow"><div><b>B · Breakout / retest</b><span class="pill amber" id="routeBState">WAIT</span></div><p id="routeBWhy">Waiting for M15/M30 structure.</p></div>
+<div class="routeStatusRow"><div><b>C · Hourly open</b><span class="pill amber" id="routeCState">WAIT</span></div><p id="routeCWhy">Waiting for the current H1 open.</p></div>
+<div class="routeStatusRow"><div><b>D · Reversal detector</b><span class="pill amber" id="routeDState">WAIT</span></div><p id="routeDWhy">Advisory only.</p></div>
+<div class="routeStatusRow"><div><b>E · CISD pullback recovery</b><span class="pill amber" id="routeEState">WAIT</span></div><p id="routeEWhy">Waiting for a countertrend delivery sequence.</p><p id="routeELevel" class="note">CISD body-open reference: —</p><p id="routeEQuality" class="note">Quality context: —</p><p id="routeEExecution" class="note">Next M5 open: reference pending; not a fill.</p></div>
+<p class="note">A, B or C may arm one trigger; D is advisory. A needs complete local indicator history; B/C use only their own validated history and do not require the original H4 zone. D1 open direction, session and later M5 close are compulsory. W1 adds context; an explicitly required HFM comparison can still block. H4 overlap above refers to A.</p>
+</div>
+</div></details>
+<details class="panel fastFold" id="fastFG"><summary><span>Momentum · F / G</span><span class="quick" data-copy="researchStatus"></span></summary><div class="inner"><div class="routeStatusRow" id="researchPanel">
+ <div><b>Adaptive momentum · F / G</b><span class="pill amber">PAPER ONLY</span></div>
+ <strong id="researchStatus" class="amber" style="display:block;font-size:1.15rem;margin:7px 0">WAIT</strong>
+ <p class="note" id="researchTime">Awaiting fresh scan.</p>
+ <div class="routeStatusRow"><div><b>F · Tail → body recovery</b><strong id="researchF">WAIT</strong></div><p id="researchFWhy" class="note">Waiting for closed M5.</p></div>
+ <div class="routeStatusRow"><div><b>G · Volatility expansion</b><strong id="researchG">WAIT</strong></div><p id="researchGWhy" class="note">Waiting for closed M5.</p></div>
+ <p class="note" id="researchD1">Awaiting verified D1 opening price.</p><p class="note" id="researchConflict">No research match.</p>
+ <div class="metric"><span class="label">Fresh higher-TF recovery</span><p id="researchHtf" class="note">—</p><span class="label">Closed M1 sensor</span><p id="researchM1" class="note">—</p><span class="label">Developing quote · unconfirmed</span><p id="researchPreview" class="note">—</p></div>
+ <p class="note">F/G are independent research observations, never confirm a trade, trigger an alert, or veto A/B/C/E. Original D1 direction and entry rules unchanged.</p>
+ <details><summary>Execution cost and source checks</summary>
+ <p class="note">Original clock settings are retained. HFM offset is a configured assumption unless checked against MT5; Coinbase/Biquote opens are provider values.</p>
+ <div class="metrics"><label class="metric">Manual spread (bps)<input id="researchSpread" type="number" min="0" max="100" step=".1" inputmode="decimal" placeholder="Unverified"></label><label class="metric">Slippage per side (bps)<input id="researchSlip" type="number" min="0" max="50" step=".1" inputmode="decimal" placeholder="Unverified"></label></div><p id="researchCostStatus" class="note">No broker costs verified.</p>
+ </details>
+ <details><summary>Local scan journal</summary><p class="note">Latest 10 changes for this symbol / clock / route / session. Browser storage only, not a continuously running server history.</p><p id="researchLog" class="note" style="white-space:pre-line">No observations recorded.</p></details>
+ <details><summary>F / G independent paper backtest</summary><p class="note">Use existing Historical replay M5 CSV. Last 3,000 bars; exact D1 opening evidence and 22 continuous local closes required. Next M5 open, 2R, 12 bars maximum, stop-first if ambiguous; no fill on gaps or invalid entry distance. M1 and higher-TF context excluded from this local test.</p>
+ <label for="researchTestCost" class="label">Round-trip modeled cost (bps)</label><input id="researchTestCost" type="number" min="0" max="100" step=".1" inputmode="decimal" value="5"><button id="researchRun" class="secondary" type="button">Run paper backtest</button><p id="researchResult" class="note" style="white-space:pre-line">No test run.</p></details>
+</div>
+</div></details>
+<details class="panel fastFold" id="fastH"><summary><span>Daily recovery · H</span><span class="quick" data-copy="hStatus"></span></summary><div class="inner"><section id="hPanel" aria-label="Daily recovery research">
+<div class="sectionhead"><h2>H · Daily recovery</h2><span class="pill">PAPER ONLY</span></div>
+<strong id="hStatus" role="status">Awaiting scan</strong>
+<p id="hWhy"></p>
+<div class="hGrid"><div>Current D1 open<b id="hOpen">—</b></div><div>Previous D1 open<b id="hPrior">—</b></div><div>Swept level<b id="hLevel">—</b></div><div>M5 distance<b id="hDistance">—</b></div></div>
+<div id="dailyMissing" hidden>Current D1 open<strong id="missingToday"></strong>Previous D1 open<strong id="missingPrev"></strong>
+Sweep and M5 distance need verified daily data.</div><p id="hTime"></p><div id="hFast">M1 · Awaiting scan</div>
+<details><summary>Recovery and momentum · 14 timeframes</summary>
+<p>* Developing through the M5 cutoff. Other rows use closed candles. Tap for details. H84 uses the first 84 hours of each week.</p>
+<div id="hFrames"></div><p id="hDetail"></p></details>
+<details><summary>Recovery journal and follow-up</summary>
+<p>Observed M5 crosses and blockers. Signed price change from the cross, in USD per unit, before costs. A dash means the exact follow-up candle is unavailable or pending.</p>
+<pre id="hLog"></pre><button type="button" id="hStudy" class="secondary">Review loaded M5 replay</button><p id="hReport"></p>
+</details>
+<p class="note">H watches BTC 24/7. Gold follows your session. A–G keep their settings. H cannot place orders or issue live entry confirmations.</p>
+</section>
+</div></details>
+<details class="panel fastFold" id="fastStructure"><summary><span>Structure &amp; dynamic tails</span><span class="quick" data-copy="touchCount"></span></summary><section class="panel full">
 <div class="sectionhead"><h2>Multi-timeframe structure</h2><span class="pill" id="touchCount">— / 4 touched</span></div>
 <table class="table structureTable"><thead><tr><th>TF</th><th>Previous</th><th>Body edge</th><th>Tail edge</th><th>Body / tail</th><th>Touch</th></tr></thead><tbody id="rows"></tbody></table>
 <p class="note" style="margin-top:7px">Body / tail identifies which part of the current candle overlaps the previous reference zone at the completed M5 scan. A body only meeting the zone boundary with a wick inside is classified as a tail touch. Body direction and recovery are advisory. Each row includes the current open, observed extreme, close, penetration, range-to-close recovery and signed body movement. Tap for both directional views. W1, W0.5, H6, H2 and H1 are reference rows, not additional checklist votes.</p>
@@ -360,30 +423,19 @@ Sweep and M5 distance need verified daily data.</div><p id="hTime"></p><div id="
 <div class="syncCompact"><div class="label">W1 / W0.5 synchronization</div><strong id="structureSync">WAITING</strong><p class="note" id="structureSyncNote">Both candles share the current W1 open for the first 84 hours.</p></div>
 <p class="note" id="structureSource">Candles are from the selected provider, not MT5.</p>
 </section>
-<section class="panel full" id="brokerEngine">
-<div class="sectionhead"><h2>W1 · Automatic source verification</h2><span class="pill amber" id="brokerBadge">UNVERIFIED</span></div>
-<div class="tailSummary" id="brokerVerdictBox"><div class="label">Previous completed Sunday–Saturday candle</div><strong id="brokerVerdict" class="amber">WAITING FOR DATA</strong><p id="brokerReason">Automatically check the provider’s completed week; optional HFM comparison.</p><p id="brokerCoverage">Source weekly coverage: —</p></div>
-<div class="volstats"><div><span class="label" id="brokerSourceLabel">Provider W1</span><strong id="brokerSourceDir">—</strong></div><div><span class="label">HFM / MT5 W1 (manual)</span><strong id="brokerManualDir">—</strong></div></div>
-<p class="note" id="brokerSourcePeriod">Provider week: —</p><p class="note" id="brokerManualPeriod">MT5 week: not entered</p>
-<div class="brokerChart" id="brokerChart" role="img" aria-label="Previous weekly source and manually entered MT5 candle comparison"></div>
-<table class="brokerCompare" aria-label="Weekly OHLC comparison"><thead><tr><th>Price</th><th>Provider</th><th>MT5</th><th>Difference %</th></tr></thead><tbody id="brokerRows"></tbody></table>
-<div class="brokerForm">
-<label class="wide">Verification mode<select id="brokerPolicy"><option value="auto">Automatic provider audit · advisory (default)</option><option value="require">Require matching HFM W1 · optional strict mode</option></select></label>
-</div>
-<details id="brokerManualDetails" class="manualBrokerDetails"><summary>Optional MT5 / HFM comparison</summary>
-<div class="brokerForm">
-<label class="wide">Previous completed MT5 W1 opening time (selected broker clock)<input id="brokerDate" type="datetime-local" step="60" aria-label="MT5 previous weekly candle opening time"></label>
-<button class="wide" id="brokerCopyDate" type="button">Use provider week start (check MT5 first)</button>
-<label>MT5 Open<input id="brokerO" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="Open"></label>
-<label>MT5 High<input id="brokerH" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="High"></label>
-<label>MT5 Low<input id="brokerL" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="Low"></label>
-<label>MT5 Close<input id="brokerC" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="Close"></label>
-<div class="brokerActions wide"><button class="primary" type="button" id="brokerSave">Compare &amp; save</button><button type="button" id="brokerClear">Clear MT5 reference</button></div>
-</div>
-<p id="brokerFormMessage" class="note" role="status">Optional: enter the previous completed MT5 W1 for comparison.</p></details>
-<p class="note">Automatic mode checks the completed provider week on each scan. BTC requires complete hourly/M5 coverage and reconstructed OHLC agreement; Gold checks the calendar and candle validity (session gaps are not independently verified). Old correctly dated MT5 references expire at weekly rollover without blocking automatic mode. In automatic mode any prior-week coverage or comparison conflict is advisory. Only optional strict mode blocks entry if its required current MT5 reference is missing or mismatched. Comparison tolerance: 0.10% per OHLC field. No direct HFM connection; provider checks are not HFM verification. Historical replay does not apply manual broker verification.</p>
+<section class="panel full" id="tailEngine">
+<div class="sectionhead"><h2>Dynamic tail detection</h2><span id="tailMode" class="pill">ADVISORY</span></div>
+<div class="tailSummary"><div class="label">Market conclusion</div><strong id="tailConclusion" class="amber" aria-live="polite">WAITING FOR DATA</strong><p id="tailReason">Comparing previous and developing candle structure.</p></div>
+<div class="tailStats"><div><span class="label">Previous direction · W1–H4</span><strong id="tailPrevDirection">—</strong><small id="tailPrevInfo">Completed candles</small></div><div><span class="label">Developing direction · D1–H4</span><strong id="tailCurDirection">—</strong><small id="tailCurInfo">Observed candles</small></div></div>
+<div class="tailExtremes"><div><span class="label">D1 observed lower tail</span><strong id="tailDayLow">—</strong><small id="tailLowShared">Awaiting data</small></div><div><span class="label">D1 observed upper tail</span><strong id="tailDayHigh">—</strong><small id="tailHighShared">Awaiting data</small></div></div>
+<div class="tailRecovery"><div><span class="label" id="tailBodyLabel">Body recovery level</span><b id="tailBodyLevel">—</b><small id="tailBodyInfo">H12 / H8 / H4</small></div><div><span class="label">Completed M5 confirmation</span><b id="tailM5Status">WAIT</b><small id="tailM5Info">Original entry rules</small></div></div>
+<div class="tailToggle" role="group" aria-label="Tail comparison side"><button id="tailAuto" type="button" aria-pressed="true">Auto · bias</button><button id="tailLower" type="button" aria-pressed="false">Lower tails</button><button id="tailUpper" type="button" aria-pressed="false">Upper tails</button></div>
+<table class="tailTable"><thead><tr><th>TF<br>Prev / now</th><th>Previous tail</th><th>Observed tail</th><th>Tail → body recovery</th></tr></thead><tbody id="tailRows"></tbody></table>
+<p class="note" id="tailDataNote">Waiting for candle data. Tap a timeframe for its chart.</p>
+<p class="note">A tail is the observed low/high, not a confirmed turning point. Shared extremes across overlapping periods are one observation, not independent votes. H6, H2 and H1 are additional advisory references; the direction counts and H12/H8/H4 recovery checks are unchanged. Tail → body tracks contact with the previous wick zone, then recovery relative to the current candle’s own opening price. Prior body-edge reclaim remains separate. Live preview is provisional; source gaps show WAIT. Advisory only; does not change the entry decision, alerts or risk settings.</p>
 </section>
-<section class="panel full" id="halfEngine">
+</details>
+<details class="panel fastFold" id="fastHalf"><summary><span>Half-week trend &amp; H84</span><span class="quick" data-copy="halfMode"></span></summary><section class="panel full" id="halfEngine">
 <div class="sectionhead"><h2>W0.5 · Half-week trend &amp; range</h2><span class="pill" id="halfMode">ADVISORY</span></div>
 <div class="tailSummary"><div class="label" id="halfConditionLabel">First H84 range condition</div><strong id="halfConclusion" class="amber" aria-live="polite">WAIT — HALF-WEEK DATA</strong><p id="halfReason">Waiting for comparable candles.</p></div>
 <div class="tailStats"><div><span class="label">Previous W0.5</span><strong id="halfPrevDir">—</strong><small>Previous week's first H84</small><small id="halfPrevMove">—</small></div><div><span class="label" id="halfCurLabel">This week · W0.5</span><strong id="halfCurDir">—</strong><small id="halfCurState">Awaiting data</small><small id="halfCurMove">—</small></div></div>
@@ -410,20 +462,33 @@ Sweep and M5 distance need verified daily data.</div><p id="hTime"></p><div id="
 <details id="intelFrameDetails"><summary>Timeframe transition · D1 to M5</summary><table class="intelTable"><thead><tr><th>TF</th><th>Closed</th><th>Forming*</th><th>Closed tail</th></tr></thead><tbody id="intelFrameRows"></tbody></table><p class="note">*Forming from completed M5 source intervals only; a newly opened timeframe may be blank. Closed tail test: prior high/low exceeded and reclaimed with close position ≥65% toward the recovery side and wick ≥25% of range. Contiguous full windows required.</p></details>
 <p class="note" id="intelBroker">—</p><p class="note">Research thresholds: body ≥45% of range and close toward the outer 35%; tail pressure uses wick ≥35% and the same close-position threshold. No win probability. Strict full-calendar coverage; incomplete or gapped data is unavailable. Original entry, alert and SL rules unchanged.</p>
 </section>
-<section class="panel full" id="tailEngine">
-<div class="sectionhead"><h2>Dynamic tail detection</h2><span id="tailMode" class="pill">ADVISORY</span></div>
-<div class="tailSummary"><div class="label">Market conclusion</div><strong id="tailConclusion" class="amber" aria-live="polite">WAITING FOR DATA</strong><p id="tailReason">Comparing previous and developing candle structure.</p></div>
-<div class="tailStats"><div><span class="label">Previous direction · W1–H4</span><strong id="tailPrevDirection">—</strong><small id="tailPrevInfo">Completed candles</small></div><div><span class="label">Developing direction · D1–H4</span><strong id="tailCurDirection">—</strong><small id="tailCurInfo">Observed candles</small></div></div>
-<div class="tailExtremes"><div><span class="label">D1 observed lower tail</span><strong id="tailDayLow">—</strong><small id="tailLowShared">Awaiting data</small></div><div><span class="label">D1 observed upper tail</span><strong id="tailDayHigh">—</strong><small id="tailHighShared">Awaiting data</small></div></div>
-<div class="tailRecovery"><div><span class="label" id="tailBodyLabel">Body recovery level</span><b id="tailBodyLevel">—</b><small id="tailBodyInfo">H12 / H8 / H4</small></div><div><span class="label">Completed M5 confirmation</span><b id="tailM5Status">WAIT</b><small id="tailM5Info">Original entry rules</small></div></div>
-<div class="tailToggle" role="group" aria-label="Tail comparison side"><button id="tailAuto" type="button" aria-pressed="true">Auto · bias</button><button id="tailLower" type="button" aria-pressed="false">Lower tails</button><button id="tailUpper" type="button" aria-pressed="false">Upper tails</button></div>
-<table class="tailTable"><thead><tr><th>TF<br>Prev / now</th><th>Previous tail</th><th>Observed tail</th><th>Tail → body recovery</th></tr></thead><tbody id="tailRows"></tbody></table>
-<p class="note" id="tailDataNote">Waiting for candle data. Tap a timeframe for its chart.</p>
-<p class="note">A tail is the observed low/high, not a confirmed turning point. Shared extremes across overlapping periods are one observation, not independent votes. H6, H2 and H1 are additional advisory references; the direction counts and H12/H8/H4 recovery checks are unchanged. Tail → body tracks contact with the previous wick zone, then recovery relative to the current candle’s own opening price. Prior body-edge reclaim remains separate. Live preview is provisional; source gaps show WAIT. Advisory only; does not change the entry decision, alerts or risk settings.</p>
-</section>
-
+</details>
+<details class="panel fastFold" id="fastBroker"><summary><span>Broker &amp; W1 checks</span><span class="quick" data-copy="brokerBadge"></span></summary><div class="brokerQuick"><div><div class="label">Previous W1 audit · secondary</div><strong id="brokerQuickStatus" class="amber">WAITING FOR DATA</strong></div><button type="button" id="brokerJump">W1 details</button></div>
+<section class="panel full" id="brokerEngine">
+<div class="sectionhead"><h2>W1 · Automatic source verification</h2><span class="pill amber" id="brokerBadge">UNVERIFIED</span></div>
+<div class="tailSummary" id="brokerVerdictBox"><div class="label">Previous completed Sunday–Saturday candle</div><strong id="brokerVerdict" class="amber">WAITING FOR DATA</strong><p id="brokerReason">Automatically check the provider’s completed week; optional HFM comparison.</p><p id="brokerCoverage">Source weekly coverage: —</p></div>
+<div class="volstats"><div><span class="label" id="brokerSourceLabel">Provider W1</span><strong id="brokerSourceDir">—</strong></div><div><span class="label">HFM / MT5 W1 (manual)</span><strong id="brokerManualDir">—</strong></div></div>
+<p class="note" id="brokerSourcePeriod">Provider week: —</p><p class="note" id="brokerManualPeriod">MT5 week: not entered</p>
+<div class="brokerChart" id="brokerChart" role="img" aria-label="Previous weekly source and manually entered MT5 candle comparison"></div>
+<table class="brokerCompare" aria-label="Weekly OHLC comparison"><thead><tr><th>Price</th><th>Provider</th><th>MT5</th><th>Difference %</th></tr></thead><tbody id="brokerRows"></tbody></table>
+<div class="brokerForm">
+<label class="wide">Verification mode<select id="brokerPolicy"><option value="auto">Automatic provider audit · advisory (default)</option><option value="require">Require matching HFM W1 · optional strict mode</option></select></label>
 </div>
-<div class="stack">
+<details id="brokerManualDetails" class="manualBrokerDetails"><summary>Optional MT5 / HFM comparison</summary>
+<div class="brokerForm">
+<label class="wide">Previous completed MT5 W1 opening time (selected broker clock)<input id="brokerDate" type="datetime-local" step="60" aria-label="MT5 previous weekly candle opening time"></label>
+<button class="wide" id="brokerCopyDate" type="button">Use provider week start (check MT5 first)</button>
+<label>MT5 Open<input id="brokerO" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="Open"></label>
+<label>MT5 High<input id="brokerH" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="High"></label>
+<label>MT5 Low<input id="brokerL" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="Low"></label>
+<label>MT5 Close<input id="brokerC" type="number" min="0.000001" step="any" inputmode="decimal" placeholder="Close"></label>
+<div class="brokerActions wide"><button class="primary" type="button" id="brokerSave">Compare &amp; save</button><button type="button" id="brokerClear">Clear MT5 reference</button></div>
+</div>
+<p id="brokerFormMessage" class="note" role="status">Optional: enter the previous completed MT5 W1 for comparison.</p></details>
+<p class="note">Automatic mode checks the completed provider week on each scan. BTC requires complete hourly/M5 coverage and reconstructed OHLC agreement; Gold checks the calendar and candle validity (session gaps are not independently verified). Old correctly dated MT5 references expire at weekly rollover without blocking automatic mode. In automatic mode any prior-week coverage or comparison conflict is advisory. Only optional strict mode blocks entry if its required current MT5 reference is missing or mismatched. Comparison tolerance: 0.10% per OHLC field. No direct HFM connection; provider checks are not HFM verification. Historical replay does not apply manual broker verification.</p>
+</section>
+</details>
+<details class="panel fastFold" id="fastTools"><summary><span>Settings, data &amp; backtests</span></summary><div class="stack">
 <details class="panel"><summary>Advanced BBMA &amp; H1 analysis</summary><div class="detailbody"><p id="h1detail">Waiting for analysis.</p><p id="patterns">H4 BBMA patterns: —</p><table><thead><tr><th>TF</th><th>BB mid</th><th>EMA50+5</th><th>EMA200</th><th>History</th></tr></thead><tbody id="indRows"></tbody></table><p class="note" id="history">Route A requires 20 closed candles per structural timeframe. B/C have independent requirements. EMA200 is optional.</p></div></details>
 <details class="panel"><summary>Data &amp; connection details</summary><div class="detailbody"><p id="clock">Last closed M5: —</p><p id="diagnostics">Awaiting data.</p><div class="mtfPreviewBox"><span class="label">Gold history coverage</span><strong id="goldHistoryStatus">Waiting for scan</strong><p class="note" id="goldHistoryDetail">Native H4 and D1 history will load automatically. Closed bars must match the selected clock.</p><p class="note" id="goldGapInfo">Unverified gaps are not treated as market closures.</p><p class="note"><a href="https://api.biquote.io/docs/" target="_blank" rel="noopener">Biquote historical limits and API documentation</a></p></div><p>Gold: Biquote. BTC: Coinbase. No API key required. Refreshes automatically about every 60 seconds while this page is open. iPhone may suspend background tabs; existing Telegram monitoring is separate. Popup alerts require this dashboard to be open. Tap Enable sound to unlock audio; sound can be suspended by the device. A stopped, interrupted or reloaded scan must establish a new pending setup.</p><p id="clockModeInfo">HFM-aligned candle boundaries · source prices remain Coinbase/Biquote, not HFM.</p><p>W1 now begins Sunday 00:00 in the selected clock, including UTC mode. HFM mode rebuilds W1/D1/H12/H8/H4 from hourly and completed M5 data. Weekly history can be shorter than native UTC history; unavailable history is not fabricated. Provider prices, trading interruptions and spreads may differ from your MT5 account. Stale data blocks signals.</p></div></details>
 <details class="panel"><summary>Gold session history · optional verified closures</summary><div class="detailbody">
@@ -470,7 +535,8 @@ Sweep and M5 distance need verified daily data.</div><p id="hTime"></p><div id="
 <p><b>V2.0.6 independent history:</b> A keeps its original 20-candle local structural minimum, 20 H1 and 2 M15. B needs the verified current D1 open, 4 consecutive complete H4 and H1 periods, 22 consecutive closed M5 with ATR20, and 21 or more completed M15 or M30 periods for the selected breakout. C needs the verified current D1 open, the same H4/H1/M5 minimum, 22 consecutive M5 before the current hourly open, continuous M5 from that open and a completed same-hour M15. Missing or interrupted required data blocks that route only. Current D1 open verification, session, freshness, directional alignment, false-breakout protection, ATR limits, locked later M5 confirmation and deduplication remain unchanged. No invented candles or live HFM connection.</p>
 <p><b>V2.0.5 experimental multi-route:</b> A retains the original BBMA setup logic with the new D1 direction. B requires a completed M15/M30 breakout of the prior 8-candle range (compact range or smaller bodies versus older candles), then a later M5 zone retest/rejection. C uses the current H1 open, a one-M5-ATR band on the preferred side, completed same-hour M15 direction and M5 rejection. Both require H4/H1 completed 4-candle directional structure, exact local coverage and the current D1 open bias. Both apply ATR distance/false-break guards even in Classic mode. D detects a closed H4 star proxy or M15 sweep/reclaim; FVG and last opposing candle body (OB proxy) are diagnostic references only. These measurable proxies are not validated predictive patterns. No volume feed or institutional-order claims. Multi-mode prioritizes A then B then C, preserves a locked route, deduplicates B/C episodes and waits 15 minutes after a confirmation before any new route. No automatic orders. Original-only mode restores original A rule behavior.</p><p>Current D1 opening price sets direction (V2.2.0); previous W1 is historical reference only. D1/H12/H8/H4 previous candle body or tail zones: at least two touches and H4 BBMA overlap. H1 narrows the area; M15 reversal and M5 momentum, reversal or base retest provide conditional timing. NY weekday window: 10:30–16:00 by default; broader optional modes are available in Intel settings.</p><p>BB20 (2 deviations), LWMA5/10, EMA50+5 and EMA200 (when available). M5 classic strong-body threshold ≥2× preceding 20-candle mean (Adaptive can change it); sudden volatility ≥3×. Pattern labels are simplified candidates. V1.8 adds M5 market-phase, compression, adaptive threshold and directional false-breakout analysis, plus a frozen ATR extension guard. Quality is a diagnostic count, not a probability.</p><p>Full H1/M15/M5 readiness locks the M5 high (buy) or low (sell). A later completed M5 must close beyond it within three consecutive candles in Classic/Strict, or six in Balanced, while direction, structure, M15 readiness, session and data remain valid. Invalidation or missed candles cancels the setup. Replay has no live alert.</p><p>V2.0.4 shows a local-clock countdown to the configured NY session open or close in MYT, including DST and weekends. The timer is display-only and never approves an entry or bypasses a data/session gate.</p><p>V2.0.3 adds separate multi-timeframe monitoring (MN1 through M1), advisory early-watch sensitivity, range and candle diagnostics. The original M5 setup, source gates, and session remain unchanged. New modes do not change original confirmations. Insufficient data stays unavailable.</p><p>V2.0.2 adds H1 to Dynamic tail detection, including previous and current candle comparison and live preview from the same provider. H1 tail monitoring does not change the entry checklist or strategy.</p><p>V2.0.1 automatically validates the previous provider W1 and renews the reference at the Sunday boundary. In automatic mode older matching-calendar MT5 references expire without blocking new signals. Optional current HFM comparison and strict mode remain available. Since V2.2.0, a previous W1 source or manual conflict blocks only in optional strict mode. No HFM feed is connected; no prices are substituted.</p><p>V1.9.9 compares W1 and current H84 OHLC at the same timestamp before they share a display snapshot and chart scale. After hour 84 H84 is fixed, and differences are expected. Any display conflict is reported, not overwritten, without changing signal rules.</p><p>V1.9.7 counts W1 from Sunday 00:00 through Saturday in the selected candle clock. W0.5 is only the first 84 elapsed hours of that W1; the candle does not restart midweek. Three consecutive weekly first-H84 candles are compared for structure. After the lock, newer candles are monitored against the fixed range. Live previews do not change confirmation rules.</p><p>V1.9.4 Dynamic tail detection compares each prior high/low and body edge with the observed developing candle. It uses the same candle boundaries and source as the existing popup. Tail/recovery states are advisory only and do not enter historical signal comparisons or alter the original rules.</p><p>Unvalidated rule-based signals, not profit probabilities. No automatic orders or guaranteed fills. Illustrative SL/TP omit spread and slippage.</p></div></details>
 </div>
-<footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.6.2 · Strategy I + Three-candle warning</footer>
+</details>
+<a href="#fastTop" id="fastReturn">↑ Back to decision</a><footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.6.2 · Quick view</footer>
 </main>
 <div id="frameOverlay" class="frameOverlay hidden">
 <section id="frameViewer" class="frameViewer" role="dialog" aria-modal="true" aria-labelledby="viewerHeading">
@@ -4043,19 +4109,21 @@ showPrice=function(a){volPrice(a);volDisplay()};
   const s=mtfState,now=Date.now();
   const valid=s&&s===volSource&&s.symbol===$('symbol').value&&s.live===liveMode&&(!s.live||running&&now>=s.end&&now-s.end<HBAR);
   if(!valid){
+   for(const key of ['fastThree','fastStars']){$(key).classList.remove('ready');put(key+'Info','Waiting for fresh candles')}
    put('threeResults','Waiting for fresh candles');$('threeResults').className='note';
    if(dlg.open&&!demo)dlg.close();
    previous=null;shown='';put('starStatus','Waiting for a fresh scan');$('starRows').innerHTML='';return;
   }
   if(s===previous&&(!s.live||!keys.some(k=>mtfPeriod(now,k)!==mtfPeriod(s.end,k))))return;
   previous=s;
-  const hits=[],rows=[],warnings=[],missing=[];
+  const hits=[],rows=[],warnings=[],missing=[],unready=[];
   for(const k of keys){
    const w=s.live&&mtfPeriod(now,k)!==mtfPeriod(s.end,k)?null:three(k,s,volRows[k]?.a||[]);
    if(w===null)missing.push(k);
    else if(w)warnings.push(w);
    const r=assess(k,s,volRows,vSnapshot);
    const strong=r.score>=80;
+   if(r.label==='History wait'||r.label==='Context wait')unready.push(k);
    rows.push('<div><b>'+k+'</b><span class="'+(strong?mtfColor(r.side):'')+'">'+r.label+'</span><small>'+r.detail+'</small>'+(r.why?'<details><summary>Score</summary><small>'+r.why+'</small></details>':'')+'</div>');
    if(strong)hits.push({id:[s.symbol,clockMode,k,r.t].join('/'),line:r.line});
   }
@@ -4064,6 +4132,14 @@ showPrice=function(a){volPrice(a);volDisplay()};
   const notice=s.auditBlock?'Source check blocked. Warnings paused.':warnings.length?warnings.map(x=>x.line).join('\n\n'):'No new three-candle run';
   $('threeResults').className=warnings.length||s.auditBlock?'amber':'note';
   put('threeResults',(s.live?'':'Replay · ')+s.symbol+' · '+notice+(missing.length?'\nHistory wait · '+missing.join(', '):''));
+  const compact=(id,list,none,gaps)=>{
+   const active=list.length>0&&!s.auditBlock;
+   $(id).classList.toggle('ready',active);
+   const note=active?list.join('\n'):gaps.length===7?'Waiting for data on all 7 timeframes':none+(gaps.length?' · '+gaps.length+' waiting for data':'');
+   put(id+'Info',(s.live?'':'Replay · ')+(s.auditBlock?'Source check blocked':note));
+  };
+  compact('fastThree',warnings.map(x=>x.line.split('\n')[0].replace('bullish candles closed','bullish · watch for a drop').replace('bearish candles closed','bearish · watch for a rise')),'No new warning',missing);
+  compact('fastStars',hits.map(x=>x.line.split('\n')[0]),'No score ≥80',unready);
   const alerts=[...(threeOn?warnings:[]),...(on?hits:[])];
   const signature=s.auditBlock?'':alerts.map(h=>h.id).join('|');
   if(dlg.open&&!demo&&shown!==signature)dlg.close();
@@ -4082,5 +4158,20 @@ showPrice=function(a){volPrice(a);volDisplay()};
  update();setInterval(scan,1000);scan();
 })();
 </script>
-</body>
+<script>
+(()=>{
+ const sync=()=>{
+  for(const el of document.querySelectorAll('[data-copy]')){
+   const text=el.dataset.copy.split(' ').map(id=>$(id).textContent).join(' · ');
+   if(text!==el.textContent)el.textContent=text;
+  }
+ };
+ const watch=new MutationObserver(sync);
+ for(const el of document.querySelectorAll('[data-copy]'))for(const id of el.dataset.copy.split(' '))watch.observe($(id),{childList:true,characterData:true,subtree:true});
+ sync();
+ $('fastSettings').onclick=()=>{$('fastTools').open=true;$('fastTools').scrollIntoView({block:'start'})};
+ $('brokerJump').addEventListener('click',()=>{$('fastBroker').open=true},true);
+ $('fastChart').addEventListener('toggle',()=>{if($('fastChart').open)requestAnimationFrame(()=>volDisplay())});
+})();
+</script></body>
 </html>
