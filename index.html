@@ -243,6 +243,19 @@
 #fastTools .stack{margin:0}
 #fastReturn{display:block;text-align:center;padding:12px;color:var(--mint);font-weight:600}
 .fastFold[open]>summary{position:relative}
+</style><style>
+#starRows>div{padding:0;overflow:hidden}#starRows .inspectBar{border:0;background:transparent;color:inherit;text-align:left;width:100%;padding:12px;display:block;border-radius:9px;min-height:44px}
+#starRows .inspectBar:active{background:#23364c}#starRows .inspectBar:disabled{opacity:1;cursor:default}
+#starRows .inspectBar em{display:block;color:#91c6ff;font-style:normal;font-size:13px;font-weight:650;margin-top:9px}
+#starRows details{border-top:1px solid var(--line)}#starRows details small{padding:10px}
+#candleLens{width:min(94vw,460px);padding:14px;max-height:88vh;max-height:88dvh;overflow:auto;border-radius:16px;border:1px solid #4b6179;background:#121e2d;color:#edf5ff;margin:auto;overscroll-behavior:contain}
+#candleLens::backdrop{background:#020914d9}#candleLens header,#lensNav{display:flex;align-items:center;justify-content:space-between;gap:8px}
+#lensTitle{font-size:19px}#lensPattern{font-size:16px;font-weight:700;margin:10px 0 4px}
+#lensChart{background:#0a1320;border-radius:10px;padding:4px;margin-top:12px}#lensChart svg{display:block}
+#candleLens button{min-height:44px;min-width:46px}#lensNav button:disabled{opacity:.4}
+#lensTime,#lensScore{white-space:pre-line}#lensPrices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#lensPrices span{background:#0b1523;padding:8px 10px;border-radius:8px;color:#a3b6ce;font-size:12px}
+#lensPrices b{display:block;font-size:17px;color:#f2f8ff;overflow-wrap:anywhere}
 </style></head>
 <body>
 <main class="shell" id="fastTop">
@@ -288,7 +301,15 @@
 <p class="note">Needs 22 verified bars, daily open and two comparison frames. The latest completed pattern may appear on opening the page. Check its close time. Active page and selected market only, including outside session. Replay is silent. Previous body open is for reference only.</p>
 <button id="starDemo" type="button">Test popup</button></details></section>
 </details>
-</div><dialog id="starDialog" aria-labelledby="starTitle"><div class="label">CANDLE ALERT · ADVISORY</div><h2 id="starTitle"></h2><div id="starMessage"></div><p class="note">Check the separate M5 entry decision. This pattern cannot confirm an entry.</p><button type="button" id="starClose">Dismiss</button></dialog>
+</div><dialog id="candleLens" aria-labelledby="lensTitle">
+<header><b id="lensTitle"></b><button type="button" id="lensClose">Close</button></header>
+<div id="lensPattern"></div><small class="note" id="lensStamp"></small>
+<div id="lensChart"></div><p class="note" id="lensHint"></p>
+<div id="lensNav"><button type="button" id="lensPrev" aria-label="Previous candle">‹</button><b id="lensIndex"></b><button type="button" id="lensNext" aria-label="Next candle">›</button></div>
+<div aria-live="polite"><p class="note" id="lensTime"></p>
+<div id="lensPrices"><span>Open<b id="lenso"></b></span><span>High<b id="lensh"></b></span><span>Low<b id="lensl"></b></span><span>Close<b id="lensc"></b></span></div></div>
+<p class="note" id="lensScore"></p></dialog>
+<dialog id="starDialog" aria-labelledby="starTitle"><div class="label">CANDLE ALERT · ADVISORY</div><h2 id="starTitle"></h2><div id="starMessage"></div><p class="note">Check the separate M5 entry decision. This pattern cannot confirm an entry.</p><button type="button" id="starClose">Dismiss</button></dialog>
 <div class="fastLabel">Market &amp; entry</div>
 <details class="panel fastFold" id="fastChart"><summary><span>Volatility &amp; chart</span><span class="quick" data-copy="volHeading ratio"></span></summary><section class="panel">
 <div class="sectionhead"><h2 id="volHeading">M5 volatility</h2><span id="volTag" class="pill">NO DATA</span></div>
@@ -4047,7 +4068,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
    const band=bb(a.slice(0,a.length-n+i+1));
    return band.sd>0&&b.c>band.lower&&b.c<band.upper&&(side>0?b.l<=band.lower:b.h>=band.upper);
   });
-  return {side,name,reject,sweep:sweep(n),power:size(w)>=.6*range(w)&&w.h-w.c<=.2*range(w)};
+  return {side,name,n,reject,sweep:sweep(n),power:size(w)>=.6*range(w)&&w.h-w.c<=.2*range(w)};
  }
  function grade(r,daily,agree){
   const points=[25,r.reject?20:0,r.sweep?20:0,daily?15:0,agree?10:0,r.power?10:0];
@@ -4071,7 +4092,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
    if(validBrokerBar(b)&&!b.open)votes.push({tf,ok:r.side*(b.c-b.o)>0});
   }
   const detail=r.name+' · '+mytime(t);
-  if(!(Number.isFinite(open)&&open>0)||votes.length<2)return {label:'Context wait',detail:detail+' · '+(!(open>0)?'D1 unavailable':'Need two other frames')};
+  if(!(Number.isFinite(open)&&open>0)||votes.length<2)return {name:r.name,n:r.n,label:'Context wait',detail:detail+' · '+(!(open>0)?'D1 unavailable':'Need two other frames')};
   const aligned=votes.filter(x=>x.ok).map(x=>x.tf);
   const g=grade(r,r.side*(z.c-open)>0,aligned.length>=2);
   const label=(r.side>0?'Bullish':'Bearish')+' · '+g.tier+' '+g.score+'/100';
@@ -4101,6 +4122,58 @@ showPrice=function(a){volPrice(a);volDisplay()};
  $('threeSwitch').onclick=()=>{threeOn=!threeOn;store('bbma-three-on',threeOn?'1':'0');threeUpdate();previous=null;scan()};
  $('threeDemo').onclick=()=>show('Test warning',['H4 · 3 bearish candles closed\nWatch for a possible upward reversal on candle 4.\nSimulated example'],true);
  threeUpdate();
+ const lens=$('candleLens');
+ let views={},snap=null,pos=0;
+ function captureBars(a,k,s,r){
+  const items=a.slice(-8).map(b=>({...b,end:mtfEnd(b.t,k)}));
+  if(!items.length||items.some((b,i)=>!validBrokerBar(b)||b.open||!Number.isFinite(b.end)||b.end>s.end||b.end<=b.t||(i&&items[i-1].end>b.t)))return null;
+  return {items,k,r,symbol:s.symbol,live:s.live,at:s.end};
+ }
+ function paintBar(i){
+  if(!snap)return;
+  const {items:a,r}=snap,n=a.length;
+  pos=Math.max(0,Math.min(n-1,i));
+  const lo=Math.min(...a.map(b=>b.l)),hi=Math.max(...a.map(b=>b.h));
+  const pad=Math.max(.01,(hi-lo)*.09),top=hi+pad,step=(hi-lo+2*pad)/4;
+  const y=p=>14+42*(top-p)/step,w=248/Math.max(n,5),start=254-w*n;
+  let svg='<svg viewBox="0 0 340 210" width="100%" role="img" aria-label="Closed candles, oldest to newest">';
+  if(r.n)svg+='<rect x="'+(254-w*r.n)+'" y="4" width="'+w*r.n+'" height="200" rx="6" fill="#f9c469" fill-opacity=".09" stroke="#926d32"/>';
+  for(let j=0;j<5;j++){
+   const h=14+42*j;
+   svg+='<path stroke="#304155" d="M6 '+h+'H254"/><text x="336" y="'+(h+4)+'" font-size="11" text-anchor="end" fill="#b6c7dd">'+fmt(top-step*j)+'</text>';
+  }
+  a.forEach((b,j)=>{
+   const x=start+w*(j+.5),col=b.o===b.c?'#f7ca79':b.c>b.o?'#55dbb6':'#ff858d';
+   const size=Math.max(2,Math.abs(y(b.c)-y(b.o)));
+   svg+='<g transform="translate('+x+' 0)">';
+   if(j===pos)svg+='<rect x="'+(-w/2+2)+'" y="6" width="'+(w-4)+'" height="198" rx="5" fill="#94beff" fill-opacity=".12" stroke="#abcfff"/>';
+   svg+='<path stroke="'+col+'" stroke-width="1.6" d="M0 '+y(b.h)+' V'+y(b.l)+'"/><rect x="-8" width="16" y="'+((y(b.c)+y(b.o)-size)/2)+'" height="'+size+'" rx="1" fill="'+col+'"/>';
+   svg+='<text y="199" text-anchor="middle" fill="'+(j>=n-(r.n||0)?'#fac969':'#bdd0ec')+'" font-size="12">'+(j+1)+'</text><rect data-bar="'+j+'" x="'+(-w/2)+'" width="'+w+'" height="210" fill="transparent" style="cursor:pointer"/></g>';
+  });
+  $('lensChart').innerHTML=svg+'</svg>';
+  const b=a[pos];
+  put('lensIndex',(pos+1)+' / '+n+' · '+(b.c>b.o?'Bullish':b.c<b.o?'Bearish':'Doji'));
+  put('lensTime','Open '+mytime(b.t)+'\nClose '+mytime(b.end));
+  for(const f of ['o','h','l','c'])put('lens'+f,fmt(b[f]));
+  $('lensPrev').disabled=pos===0;$('lensNext').disabled=pos===n-1;
+ }
+ function inspect(k){
+  if(!views[k])return;
+  snap=views[k];
+  const {r,live,symbol,at,items}=snap;
+  put('lensTitle',symbol+' · '+k);
+  put('lensPattern',(r.name?r.name+' · ':'')+r.label);
+  put('lensStamp',(live?sourceName(symbol):'Replay')+' · Snapshot '+mytime(at));
+  put('lensHint',(r.n?'Gold frame marks the '+r.n+' pattern candles. ':'')+'Tap a candle for prices.');
+  put('lensScore',r.why||r.detail);
+  paintBar(items.length-1);
+  lens.showModal();lens.scrollTop=0;
+ }
+ $('starRows').onclick=e=>{const btn=e.target.closest('[data-lens]');if(btn)inspect(btn.dataset.lens)};
+ $('lensChart').onclick=e=>{const el=e.target.closest('[data-bar]');if(el)paintBar(Number(el.dataset.bar))};
+ $('lensPrev').onclick=()=>paintBar(pos-1);
+ $('lensNext').onclick=()=>paintBar(pos+1);
+ $('lensClose').onclick=()=>lens.close();
  function show(title,lines,test=false){
   if(dlg.open)dlg.close();
   demo=test;put('starTitle',title);put('starMessage',lines.join('\n\n'));dlg.showModal();
@@ -4112,11 +4185,11 @@ showPrice=function(a){volPrice(a);volDisplay()};
    for(const key of ['fastThree','fastStars']){$(key).classList.remove('ready');put(key+'Info','Waiting for fresh candles')}
    put('threeResults','Waiting for fresh candles');$('threeResults').className='note';
    if(dlg.open&&!demo)dlg.close();
-   previous=null;shown='';put('starStatus','Waiting for a fresh scan');$('starRows').innerHTML='';return;
+   views={};previous=null;shown='';put('starStatus','Waiting for a fresh scan');$('starRows').innerHTML='';return;
   }
   if(s===previous&&(!s.live||!keys.some(k=>mtfPeriod(now,k)!==mtfPeriod(s.end,k))))return;
   previous=s;
-  const hits=[],rows=[],warnings=[],missing=[],unready=[];
+  views={};const hits=[],rows=[],warnings=[],missing=[],unready=[];
   for(const k of keys){
    const w=s.live&&mtfPeriod(now,k)!==mtfPeriod(s.end,k)?null:three(k,s,volRows[k]?.a||[]);
    if(w===null)missing.push(k);
@@ -4124,7 +4197,8 @@ showPrice=function(a){volPrice(a);volDisplay()};
    const r=assess(k,s,volRows,vSnapshot);
    const strong=r.score>=80;
    if(r.label==='History wait'||r.label==='Context wait')unready.push(k);
-   rows.push('<div><b>'+k+'</b><span class="'+(strong?mtfColor(r.side):'')+'">'+r.label+'</span><small>'+r.detail+'</small>'+(r.why?'<details><summary>Score</summary><small>'+r.why+'</small></details>':'')+'</div>');
+   views[k]=captureBars(volRows[k]?.a||[],k,s,r);
+   rows.push('<div><button type="button" class="inspectBar" data-lens="'+k+'" '+(views[k]?'':'disabled')+'><b>'+k+'</b><span class="'+(strong?mtfColor(r.side):'')+'">'+r.label+'</span><small>'+r.detail+'</small><em>'+(views[k]?'View candles ›':'No closed bars')+'</em></button>'+(r.why?'<details><summary>Score</summary><small>'+r.why+'</small></details>':'')+'</div>');
    if(strong)hits.push({id:[s.symbol,clockMode,k,r.t].join('/'),line:r.line});
   }
   $('starRows').innerHTML=rows.join('');
