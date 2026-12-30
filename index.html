@@ -304,10 +304,10 @@
 </div><dialog id="candleLens" aria-labelledby="lensTitle">
 <header><b id="lensTitle"></b><button type="button" id="lensClose">Close</button></header>
 <div id="lensPattern"></div><small class="note" id="lensStamp"></small>
-<div id="lensChart"></div><p class="note" id="lensHint"></p>
+<div style="display:flex;gap:8px;align-items:center;margin-top:8px"><small style="flex:1;color:#76daef" id="lensStatus"></small><button type="button" id="lensZoom">Zoom to 8</button></div><div id="lensChart"></div><p class="note" id="lensHint"></p>
 <div id="lensNav"><button type="button" id="lensPrev" aria-label="Previous candle">‹</button><b id="lensIndex"></b><button type="button" id="lensNext" aria-label="Next candle">›</button></div>
 <div aria-live="polite"><p class="note" id="lensTime"></p>
-<div id="lensPrices"><span>Open<b id="lenso"></b></span><span>High<b id="lensh"></b></span><span>Low<b id="lensl"></b></span><span>Close<b id="lensc"></b></span></div></div>
+<div id="lensPrices"><span><em style="font-style:normal" id="lensOpenName">Open</em><b id="lenso"></b></span><span>High<b id="lensh"></b></span><span>Low<b id="lensl"></b></span><span><em style="font-style:normal" id="lensCloseName">Close</em><b id="lensc"></b></span></div></div>
 <p class="note" id="lensScore"></p></dialog>
 <dialog id="starDialog" aria-labelledby="starTitle"><div class="label">CANDLE ALERT · ADVISORY</div><h2 id="starTitle"></h2><div id="starMessage"></div><p class="note">Check the separate M5 entry decision. This pattern cannot confirm an entry.</p><button type="button" id="starClose">Dismiss</button></dialog>
 <div class="fastLabel">Market &amp; entry</div>
@@ -4123,52 +4123,97 @@ showPrice=function(a){volPrice(a);volDisplay()};
  $('threeDemo').onclick=()=>show('Test warning',['H4 · 3 bearish candles closed\nWatch for a possible upward reversal on candle 4.\nSimulated example'],true);
  threeUpdate();
  const lens=$('candleLens');
- let views={},snap=null,pos=0;
+ let views={},snap=null,pos=0,depth=30,follow=true,lastPaint='';
  function captureBars(a,k,s,r){
-  const items=a.slice(-8).map(b=>({...b,end:mtfEnd(b.t,k)}));
-  if(!items.length||items.some((b,i)=>!validBrokerBar(b)||b.open||!Number.isFinite(b.end)||b.end>s.end||b.end<=b.t||(i&&items[i-1].end>b.t)))return null;
-  return {items,k,r,symbol:s.symbol,live:s.live,at:s.end};
+  const items=a.slice(-30).map(b=>({...b,end:mtfEnd(b.t,k)}));
+  if(items.some((b,i)=>!validBrokerBar(b)||b.open||!Number.isFinite(b.end)||b.end>s.end||b.end<=b.t||(i&&items[i-1].end>b.t)))return null;
+  const f=s.frames?.[k],base=f?.current;
+  const cur=validBrokerBar(base)&&base.t===mtfPeriod(s.end,k)?{...base}:null;
+  if(!items.length&&!(s.live&&(cur||f&&f.start===s.end)))return null;
+  return {items,k,r,symbol:s.symbol,live:s.live,at:s.end,cur,mode:clockMode};
+ }
+ function developing(v,now){
+  if(!v.live||!liveMode||!running||v.symbol!==$('symbol').value||v.mode!==clockMode||now<v.at||now-v.at>=HBAR)return null;
+  const t=mtfPeriod(now,v.k),end=mtfEnd(t,v.k);
+  if(t!==mtfPeriod(v.at,v.k)||v.items.at(-1)?.end>t)return null;
+  let b=v.cur?{...v.cur}:null,stamp=v.at,partial=b?!b.complete:t!==v.at;
+  function merge(x,at,tick){
+   if(!validBrokerBar(x)||x.t!==v.at||at<v.at||at>now)return;
+   if(!b){b={...x,t};partial=partial||tick}
+   b.h=Math.max(b.h,x.h);b.l=Math.min(b.l,x.l);
+   if(at>=stamp){b.c=x.c;stamp=at}
+  }
+  if(now-previewSeedAt<90000)merge(previewSeed,previewSeedAt,false);
+  if(v.symbol==='BTC/USD'&&quoteFresh(now)){
+   const q=quoteBuckets.get(v.at);if(q)merge(q,q.last,true);
+  }
+  return b?{...b,end,dev:true,partial,stamp}:null;
  }
  function paintBar(i){
-  if(!snap)return;
-  const {items:a,r}=snap,n=a.length;
+  if(!snap||!snap.visible.length)return;
+  const {visible:a,r}=snap,n=a.length,closed=n-(a.at(-1).dev?1:0);
   pos=Math.max(0,Math.min(n-1,i));
+  follow=pos===n-1;
   const lo=Math.min(...a.map(b=>b.l)),hi=Math.max(...a.map(b=>b.h));
   const pad=Math.max(.01,(hi-lo)*.09),top=hi+pad,step=(hi-lo+2*pad)/4;
-  const y=p=>14+42*(top-p)/step,w=248/Math.max(n,5),start=254-w*n;
-  let svg='<svg viewBox="0 0 340 210" width="100%" role="img" aria-label="Closed candles, oldest to newest">';
-  if(r.n)svg+='<rect x="'+(254-w*r.n)+'" y="4" width="'+w*r.n+'" height="200" rx="6" fill="#f9c469" fill-opacity=".09" stroke="#926d32"/>';
+  const y=p=>14+42*(top-p)/step,w=248/Math.max(n,5),start=254-w*n,bw=Math.min(16,w*.68);
+  let svg='<svg viewBox="0 0 340 216" width="100%" role="img" aria-label="Candles from oldest to newest">';
+  if(r.n)svg+='<rect x="'+(start+w*(closed-r.n))+'" y="4" width="'+w*r.n+'" height="181" rx="3" fill="#f9c469" fill-opacity=".09" stroke="#926d32"/>';
   for(let j=0;j<5;j++){
    const h=14+42*j;
    svg+='<path stroke="#304155" d="M6 '+h+'H254"/><text x="336" y="'+(h+4)+'" font-size="11" text-anchor="end" fill="#b6c7dd">'+fmt(top-step*j)+'</text>';
   }
   a.forEach((b,j)=>{
    const x=start+w*(j+.5),col=b.o===b.c?'#f7ca79':b.c>b.o?'#55dbb6':'#ff858d';
-   const size=Math.max(2,Math.abs(y(b.c)-y(b.o)));
+   const size=Math.max(1.6,Math.abs(y(b.c)-y(b.o)));
    svg+='<g transform="translate('+x+' 0)">';
-   if(j===pos)svg+='<rect x="'+(-w/2+2)+'" y="6" width="'+(w-4)+'" height="198" rx="5" fill="#94beff" fill-opacity=".12" stroke="#abcfff"/>';
-   svg+='<path stroke="'+col+'" stroke-width="1.6" d="M0 '+y(b.h)+' V'+y(b.l)+'"/><rect x="-8" width="16" y="'+((y(b.c)+y(b.o)-size)/2)+'" height="'+size+'" rx="1" fill="'+col+'"/>';
-   svg+='<text y="199" text-anchor="middle" fill="'+(j>=n-(r.n||0)?'#fac969':'#bdd0ec')+'" font-size="12">'+(j+1)+'</text><rect data-bar="'+j+'" x="'+(-w/2)+'" width="'+w+'" height="210" fill="transparent" style="cursor:pointer"/></g>';
+   if(j===pos||b.dev)svg+='<rect x="'+(-w/2+.4)+'" y="6" width="'+(w-.8)+'" height="181" rx="3" fill="#94beff" fill-opacity=".14" stroke="'+(b.dev?'#55e3ff':'#abcfff')+'" '+(b.dev?'stroke-dasharray="4 3"':'')+'/>';
+   svg+='<path stroke="'+col+'" stroke-width="1.35" d="M0 '+y(b.h)+' V'+y(b.l)+'"/><rect x="'+(-bw/2)+'" width="'+bw+'" y="'+((y(b.c)+y(b.o)-size)/2)+'" height="'+size+'" rx="1" fill="'+col+'"/>';
+   svg+='<rect data-bar="'+j+'" x="'+(-w/2)+'" width="'+w+'" height="190" fill="transparent" style="cursor:pointer"/></g>';
   });
+  for(const j of n<5?[0]:[0,Math.floor(n/2),n-1]){
+   const ts=new Date(a[j].t+480*MIN).toISOString(),date=ts.slice(8,10)+'/'+ts.slice(5,7);
+   svg+='<text y="206" x="'+(j===0?start:j===n-1?254:start+(j+.5)*w)+'" text-anchor="'+(j===0?'start':j===n-1?'end':'middle')+'" font-size="10" fill="#bbcce2">'+date+(snap.k==='D1'?'':' '+ts.slice(11,16))+'</text>';
+  }
   $('lensChart').innerHTML=svg+'</svg>';
   const b=a[pos];
-  put('lensIndex',(pos+1)+' / '+n+' · '+(b.c>b.o?'Bullish':b.c<b.o?'Bearish':'Doji'));
-  put('lensTime','Open '+mytime(b.t)+'\nClose '+mytime(b.end));
+  put('lensIndex',(b.dev?'Forming':(pos+1)+' / '+closed)+' · '+(b.c>b.o?'Bullish':b.c<b.o?'Bearish':'Doji'));
+  put('lensTime','Start '+mytime(b.t)+'\n'+(b.dev?'Scheduled close ':'Closed ')+mytime(b.end));
+  put('lensOpenName',b.partial?'First observed':'Open');put('lensCloseName',b.dev?'Last observed':'Close');
   for(const f of ['o','h','l','c'])put('lens'+f,fmt(b[f]));
   $('lensPrev').disabled=pos===0;$('lensNext').disabled=pos===n-1;
  }
+ function updateView(force=false){
+  if(!lens.open||!snap)return;
+  const v=views[snap.k],now=Date.now();
+  if(!v||v.symbol!==snap.symbol||v.mode!==clockMode||v.live!==snap.live||v.live&&(!running||now<v.at||now-v.at>=HBAR)){
+   lens.close();return;
+  }
+  const dev=developing(v,now),history=snap.at===v.at?snap.items:v.items,a=history.slice(-depth),old=snap.visible?.[pos]?.t;
+  const key=JSON.stringify([v.k,v.at,depth,dev,v.r.label,a.at(-1)]);
+  if(!force&&key===lastPaint)return;
+  lastPaint=key;
+  const count=a.length;
+  if(dev)a.push(dev);
+  snap={...v,items:history,visible:a};
+  const {r,k,live,symbol,at}=v;
+  put('lensTitle',symbol+' · '+k);
+  put('lensPattern',(r.name?r.name+' · ':'')+r.label+' · Closed bars');
+  put('lensStamp',(live?sourceName(symbol):'Replay')+' · '+clockDescription(at)+' · '+count+' closed · '+mytime(at));
+  put('lensHint',(r.n?'Gold frame marks the '+r.n+' pattern candles. ':'')+'Tap a candle for prices. Dates DD/MM · MYT.');
+  put('lensScore',r.why||r.detail);
+  put('lensStatus',dev?'Dashed · Developing '+k+' · '+fmt(dev.c)+' · '+mytime(dev.stamp)+(dev.partial?' · Partial coverage':'')+' · Preview only':live?'Developing candle unavailable · closed data only':'Replay · closed candles only');
+  put('lensZoom',depth===30?'Zoom to 8':'Show 30');
+  if(!a.length){lens.close();return}
+  const index=a.findIndex(b=>b.t===old);
+  paintBar(follow||index<0?a.length-1:index);
+ }
  function inspect(k){
   if(!views[k])return;
-  snap=views[k];
-  const {r,live,symbol,at,items}=snap;
-  put('lensTitle',symbol+' · '+k);
-  put('lensPattern',(r.name?r.name+' · ':'')+r.label);
-  put('lensStamp',(live?sourceName(symbol):'Replay')+' · Snapshot '+mytime(at));
-  put('lensHint',(r.n?'Gold frame marks the '+r.n+' pattern candles. ':'')+'Tap a candle for prices.');
-  put('lensScore',r.why||r.detail);
-  paintBar(items.length-1);
-  lens.showModal();lens.scrollTop=0;
+  snap=views[k];follow=true;depth=30;
+  lens.showModal();lens.scrollTop=0;updateView(true);
  }
+ $('lensZoom').onclick=()=>{depth=depth===30?8:30;updateView(true)};
  $('starRows').onclick=e=>{const btn=e.target.closest('[data-lens]');if(btn)inspect(btn.dataset.lens)};
  $('lensChart').onclick=e=>{const el=e.target.closest('[data-bar]');if(el)paintBar(Number(el.dataset.bar))};
  $('lensPrev').onclick=()=>paintBar(pos-1);
@@ -4229,7 +4274,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
  $('starDemo').onclick=()=>show('Test only',['H1 · Bullish · A+ 90/100','Morning Doji Star · simulated example'],true);
  $('starClose').onclick=()=>dlg.close();
  document.addEventListener('visibilitychange',()=>{previous=null;scan()});
- update();setInterval(scan,1000);scan();
+ update();setInterval(()=>{scan();updateView()},1000);scan();
 })();
 </script>
 <script>
