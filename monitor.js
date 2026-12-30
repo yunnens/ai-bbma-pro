@@ -1,6 +1,6 @@
 'use strict';
-// AI BBMA PRO Telegram monitor 3.12 — confirmed entries only.
-// Deploy beside the unmodified V2.5.0 index.html. Existing monitor.yml works.
+// AI BBMA PRO Telegram monitor 3.13 — confirmed entries only.
+// Deploy beside the unmodified V2.5.0 or V2.5.1 index.html. Existing monitor.yml works.
 // Default matches the dashboard's factory settings and the previous BTC monitor.
 // To deliberately change these settings, edit CONFIG to match your dashboard.
 // Browser localStorage is NOT shared with GitHub Actions.
@@ -14,7 +14,9 @@ const CONFIG = Object.freeze({
 });
 const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const crypto=require('node:crypto'), {spawnSync}=require('node:child_process');
-const VERSION='3.12', ENGINE='2.5.0', BAR=300000, STATE='signal-state.json';
+const JOURNAL='bbma-v250-observations';
+const STORAGE_KEYS=Object.freeze(['bbma-v197-sunday-confirmations','bbma-v205-route-memory','bbma-v208-gold-native-archive',JOURNAL]);
+const VERSION='3.13', ENGINE='2.5.0', BAR=300000, STATE='signal-state.json';
 const ENGINE_SHA='5359facd029be1909c145071e381fbeae2d5c23bba96da8aa7cfcede04176aa4';
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 const clone=x=>JSON.parse(JSON.stringify(x));
@@ -66,9 +68,15 @@ function readState(file,c) {
      !(e.pendingSetup===null||validPlan(e.pendingSetup,c))||!(e.currentConfirmation===null||validPlan(e.currentConfirmation,c,true))||
      !(e.cache===null||isObj(e.cache)&&e.cache.symbol===c.symbol&&e.cache.clockMode===c.clock&&Number.isFinite(e.cache.at)&&['h','d','w','nativeH4','nativeD1','nativeErrors'].every(k=>Array.isArray(e.cache[k]))))
     throw fail('STATE_INVALID','Invalid engine memory. No order or alert issued.');
-  const allowedStorage=['bbma-v197-sunday-confirmations','bbma-v205-route-memory','bbma-v208-gold-native-archive'];
-  if(Object.entries(e.storage).some(([k,v])=>!allowedStorage.includes(k)||typeof v!=='string'))throw fail('STATE_INVALID','Invalid engine storage.');
-  for(const v of Object.values(e.storage))try{if(!isObj(JSON.parse(v)))throw 0;}catch{throw fail('STATE_INVALID','Unreadable engine storage.');}
+  for(const [k,v] of Object.entries(e.storage)){
+    if(!STORAGE_KEYS.includes(k)||typeof v!=='string')throw fail('STATE_INVALID','Invalid engine storage.');
+    let parsed;
+    try{parsed=JSON.parse(v)}catch{throw fail('STATE_INVALID','Unreadable engine storage.')}
+    if(k===JOURNAL){
+      if(!Array.isArray(parsed)||parsed.length>200||!parsed.every(item=>isObj(item)&&typeof item.scope==='string'&&Number.isFinite(item.at)&&typeof item.status==='string'&&typeof item.detail==='string'))
+        throw fail('STATE_INVALID','Invalid research journal.');
+    }else if(!isObj(parsed))throw fail('STATE_INVALID','Unreadable engine storage.');
+  }
   return x;
 }
 function saveState(file,s){
@@ -130,7 +138,7 @@ function runtime(source,c,engine,fetchFn,now){
   `,ctx,{timeout:10000});
   function snapshot(){
     const e=vm.runInContext(`({pendingSetup,currentConfirmation,lastCancelledAt,rearmBlocked,cache})`,ctx,{timeout:10000});
-    e.storage=Object.fromEntries(['bbma-v197-sunday-confirmations','bbma-v205-route-memory','bbma-v208-gold-native-archive','bbma-v250-observations'].filter(k=>storage[k]!==undefined).map(k=>[k,storage[k]]));
+    e.storage=Object.fromEntries(STORAGE_KEYS.filter(k=>storage[k]!==undefined).map(k=>[k,storage[k]]));
     return clone(e);
   }
   return {ctx,node,snapshot};
