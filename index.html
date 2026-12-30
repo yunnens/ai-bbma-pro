@@ -256,6 +256,15 @@
 #lensTime,#lensScore{white-space:pre-line}#lensPrices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 #lensPrices span{background:#0b1523;padding:8px 10px;border-radius:8px;color:#a3b6ce;font-size:12px}
 #lensPrices b{display:block;font-size:17px;color:#f2f8ff;overflow-wrap:anywhere}
+</style><style>#dayAudit .daTabs{display:flex;gap:8px}#dayAudit button{min-height:44px;padding:9px 12px;font-weight:650}
+#dayAudit [aria-pressed=true]{color:#64e4c2;border-color:#53b99f;background:#153436}
+#dayAudit p{white-space:pre-line;overflow-wrap:anywhere}
+#dayAudit .daMatrix{display:grid;grid-template-columns:1.45fr 1fr 1fr 1fr;align-items:center;font-size:13px;padding:8px;border-radius:10px;background:#0b1421;gap:10px 3px;text-align:center}
+.daMatrix b{text-align:left}.daMatrix span{font-size:12px;color:#afbed2}
+#dayAudit .daLog{max-height:335px;overflow:auto;white-space:pre-line;line-height:1.55;font-size:13px;padding:8px;background:#0b1421;margin:8px 0}
+#dayAudit .inner>details{border-top:1px solid #293951}
+#dayAudit .inner summary{padding:12px 2px}
+#daCoverage{font-size:16px;font-weight:700}
 </style></head>
 <body>
 <main class="shell" id="fastTop">
@@ -363,6 +372,24 @@
 </div><p id="dwNote"  class="note">Waiting for verified opening prices and completed M5.</p>
 <div class="metric" style="margin-top:8px;white-space:pre-line"><div class="label">Opening reference check · MYT / UTC</div><p id="dwOpenD" class="note" style="margin:5px 0">D1: awaiting scan.</p><p id="dwOpenW" class="note" style="margin:5px 0">W1: awaiting scan.</p><p id="dwRecovery" class="note" style="margin:5px 0">Gold recovery: awaiting scan.</p></div>
 </div></div></details>
+<details class="panel fastFold" id="dayAudit"><summary><span>Daily M5 audit<small id="daMini">Waiting for a fresh scan</small></span><span class="quick">Compare</span></summary>
+<div class="inner">
+<div class="daTabs"><button id="daToday">Today</button><button id="daYesterday">Yesterday</button></div>
+<p id="daCoverage"></p><p class="note" id="daInfo"></p>
+<div id="daStats"></div>
+<p id="daLatest"></p>
+<details><summary>Why no confirmation?</summary><p id="daReasons"></p><p class="note">Each observed close contributes one status per mode. Pending can span several closes. The original route details are in the log below.</p></details>
+<details><summary>What blocked Route A?</summary><p id="daStops"></p><p class="note">Counts can overlap. Other routes can still qualify.</p></details>
+<details><summary>Observed closes &amp; reasons</summary><div class="daLog" id="daLog"></div><button id="daExport">Save audit CSV</button></details>
+<details><summary>Replay available candles · paper only</summary>
+<p class="note">Reconstruct Balanced and Fast with your current settings, including when this page was closed. Uses only available M5 history up to the selected close. Requires the exact daily opening M5. Historical source checks, quote quality and fills cannot be reconstructed.</p>
+<button id="daRun">Run paper comparison</button><div id="daReplay"></div></details>
+<details><summary>Rules &amp; coverage</summary>
+<p>Original shows the existing M5 engine with your chosen routes. An armed trigger is pending. A confirmation is a signal event. The entry summary may still withhold a zone.</p>
+<p>Fast requires a directional M15 close beyond the previous close, aligned with the verified D1 direction. Balanced also requires the last four closed H1 candles to trend that way.</p>
+<p>Both studies require 22 consecutive M5 candles and the configured session. After setup, one of the next three M5 candles must close beyond the M15 high for BUY or low for SELL. The opposite extreme, a change of direction, a missing scan or a failed safety check cancels the setup. The configured ATR limit applies to the distance beyond the trigger.</p>
+<p>These studies run in parallel. They do not send alerts, change live signals or measure profits. A day groups close times in Malaysia time. A fresh scan is counted once per market and M5 timestamp in this browser. Missing slots can include market closures. Today and yesterday are kept locally.</p>
+</details></div></details>
 <details class="panel fastFold" id="fastChecks"><summary><span>Entry checklist</span><span class="quick" data-copy="checkCount"></span></summary><section class="panel">
 <div class="sectionhead"><h2 id="checkTitle">Entry checklist · A</h2><span class="pill" id="checkCount">— / 7</span></div><div class="progress"><span id="progress"></span></div><ul class="checks" id="checks"></ul>
 </section>
@@ -4292,5 +4319,181 @@ showPrice=function(a){volPrice(a);volDisplay()};
  $('brokerJump').addEventListener('click',()=>{$('fastBroker').open=true},true);
  $('fastChart').addEventListener('toggle',()=>{if($('fastChart').open)requestAnimationFrame(()=>volDisplay())});
 })();
-</script></body>
+</script><script>
+(()=>{
+ const B=300000,DAYMS=86400000,offset=8*3600000;
+ const day=t=>Math.floor((t+offset)/DAYMS)*DAYMS-offset;
+ const time=t=>new Date(t+offset).toISOString().slice(11,16);
+ const key=s=>'bbma-daily-j1-'+s;
+ const scope=()=>[clockMode,routeMode,settings.session,settings.adaptive,settings.balanced,settings.maxDistance].join('/');
+ let back=0,volatile=false,cacheLog={},shown=[],lastMarket='',lastDay=0;
+ function get(sym){
+  if(cacheLog[sym])return cacheLog[sym];
+  let rows=[];
+  try{
+   const saved=JSON.parse(localStorage.getItem(key(sym))||'[]');
+   if(!Array.isArray(saved)||!saved.every(x=>x&&Number.isSafeInteger(x.t)&&x.t%B===0&&Array.isArray(x.blocks)&&['o','b','f'].every(k=>x[k]&&typeof x[k].why==='string')))throw Error();
+   rows=saved;
+  }catch(_){volatile=true}
+  return cacheLog[sym]=rows;
+ }
+ const status=(why,p=null,side=0,armed=false)=>({why,p,side,armed});
+ function step(prev,c,balanced){
+  const {t,x,bias,active,block,atr,h,m,limit}=c;
+  const p=prev?.p;
+  if(block)return status('Source blocked');
+  if(!active)return status('Outside session');
+  if(!bias)return status('D1 missing or neutral');
+  if(!(atr>0&&Number.isFinite(atr)&&limit>0))return status('M5 history / ATR');
+  if(p){
+   if(p.bias!==bias||p.day!==bucket(t,1440))return status('Direction or day changed');
+   if(t>p.t+3*B)return status('Expired');
+   if(bias>0?x.l<=p.stop:x.h>=p.stop)return status('Invalidated');
+   const delta=bias*(x.c-p.level);
+   if(delta>0)return delta>p.atr*limit?status('Distance blocked'):status('Paper '+(bias>0?'BUY':'SELL')+' @ '+fmt(x.c),null,bias);
+   return t===p.t+3*B?status('Expired'):status('Pending',p);
+  }
+  if(t!==mtfPeriod(t,'M15'))return status('Await M15 close');
+  if(m.length<2)return status('M15 history');
+  if(!m15Readiness(m,bias,false).ready)return status('M15 not aligned');
+  if(balanced&&(h.length<4||routeTrend(h)!==bias))return status(h.length<4?'H1 history':'H1 not aligned');
+  const z=m.at(-1);
+  return status('Armed',{t,bias,level:bias>0?z.h:z.l,stop:bias>0?z.l:z.h,day:bucket(t,1440),atr},0,true);
+ }
+ function context(a,t,bias,active,block){
+  const tail=a.slice(-64),src=tail.map(x=>({...x,d:B}));
+  const atr=hValid(tail.slice(-22),t,B)&&tail.length>=22?routeAtr(tail):NaN;
+  return {t,x:tail.at(-1),bias,active,block,atr,limit:settings.maxDistance,
+   m:routeClosed(src,'M15',t,2),h:routeClosed(src,'H1',t,4)};
+ }
+ function studies(prev,c,id){
+  const consecutive=prev&&prev.t+B===c.t&&prev.id===id;
+  const pair={};
+  for(const k of ['b','f']){
+   const r=step(consecutive?prev[k]:null,c,k==='b');
+   if(!consecutive&&prev?.[k].p)r.why='Reset after gap or settings change · '+r.why;
+   pair[k]=r;
+  }
+  return pair;
+ }
+ function diagnose(q,active,block){
+  const failures=[];
+  if(!active)failures.push('Outside session');
+  if(block)failures.push('Source blocked');
+  if(!q.bias)failures.push('D1 missing or neutral');
+  if(!active||block||!q.bias)return failures;
+  if(!q.coreOK||q.aHistoryMissing?.length)failures.push('Missing history');
+  if(q.hits<2)failures.push('Structure touches');
+  if(!q.h4)failures.push('H4 overlap');
+  if(!q.trigger)failures.push('No M5 setup');
+  if(!q.rev)failures.push('M15 not ready');
+  if(!q.inside?.length)failures.push('No H1 level');
+  else if(!q.touched||!q.near)failures.push('H1 touch / distance');
+  if(q.broken0||!q.h1Valid&&q.inside?.length)failures.push('Structure or H1 invalid');
+  if(q.smart?.guard)failures.push(q.smart.guard);
+  return failures;
+ }
+ function record(q,t,fresh,active,audit,x){
+  if(!liveMode||!running||!fresh||!validBrokerBar(x)||x.open||x.t+B!==t||t%B!==0||Date.now()<t||Date.now()-t>=B)return;
+  const sym=$('symbol').value,rows=get(sym),id=scope(),prev=rows.at(-1);
+  if(prev&&prev.t>=t){if(lastMarket!==sym)draw();return}
+  const lock=currentConfirmation?.confirmedAt===t?currentConfirmation:null;
+  const plan=lock||pendingSetup;
+  const o=status($('decision').textContent,null,lock?.bias||0,!!plan&&plan.armedAt===t);
+  o.route=plan?.routeId||'';o.trigger=!!q.trigger;
+  o.note=[$('reason').textContent,q.aHistoryMissing?.join(' · '),...['A','B','C','E'].filter(k=>k==='A'||routeMode!=='original'&&(k!=='E'||enableE(routeMode))).map(k=>k+' '+$('route'+k+'State').textContent)].filter(Boolean).join(' / ');
+  const c=context(data,t,q.direction?.d?q.bias:0,active,audit.block);
+  const row={t,id,o,blocks:diagnose(q,active,audit.block),...studies(prev,c,id)};
+  const keep=rows.filter(v=>v.t>=day(Date.now())-DAYMS).concat(row);
+  cacheLog[sym]=keep;
+  try{if(!volatile)localStorage.setItem(key(sym),JSON.stringify(keep))}catch(_){volatile=true}
+  draw();
+ }
+ function matrix(rows,original){
+  let html='<div class="daMatrix"><b>Mode</b><span>Armed</span><span>Buy</span><span>Sell</span>';
+  for(const [k,name] of [['o','Original'],['b','Balanced'],['f','Fast']]){
+   if(k==='o'&&!original)continue;
+   html+='<b>'+name+'</b><strong>'+rows.filter(r=>r[k].armed).length+'</strong><strong>'+rows.filter(r=>r[k].side===1).length+'</strong><strong>'+rows.filter(r=>r[k].side===-1).length+'</strong>';
+  }
+  return html+'</div>';
+ }
+ function desc(r){return r.why+(r.p?' · '+(r.p.bias>0?'above ':'below ')+fmt(r.p.level):'')}
+ function lines(r){
+  return time(r.t)+' MYT · '+r.o.why+' '+r.o.route+'\n'+r.o.note+'\nBalanced · '+desc(r.b)+'\nFast · '+desc(r.f);
+ }
+ function distribution(rows){
+  return [['o','Original'],['b','Balanced · paper'],['f','Fast · paper']].map(([k,title])=>{
+   const counts=new Map();
+   for(const row of rows){
+    const v=row[k],name=v.side?(v.side>0?'Confirmed BUY':'Confirmed SELL'):v.armed?'Armed':v.why||'No status';
+    counts.set(name,(counts.get(name)||0)+1);
+   }
+   return [title,...[...counts].sort((a,b)=>b[1]-a[1]).map(([x,n])=>n+' × '+x)].join('\n');
+  }).join('\n\n');
+ }
+ function draw(){
+  const sym=$('symbol').value,now=Date.now(),today=day(now),start=today-back*DAYMS;
+  const rows=get(sym).filter(r=>r.t>=start&&r.t<start+DAYMS&&r.t<=now);
+  const slots=back?288:1+Math.floor((now-today)/B);
+  const last=rows.at(-1),signals=rows.filter(r=>r.o.side).length;
+  if(lastMarket!==sym||lastDay!==start)$('daReplay').textContent='';
+  lastMarket=sym;lastDay=start;shown=rows;
+  $('daToday').setAttribute('aria-pressed',String(!back));$('daYesterday').setAttribute('aria-pressed',String(!!back));
+  put('daMini',(back?'Yesterday':'Today')+' · '+rows.length+' scanned · '+signals+' original confirmations');
+  put('daCoverage',sym+' · '+new Date(start+offset).toISOString().slice(0,10)+' MYT\n'+rows.length+' / '+slots+' close times observed · '+(slots-rows.length)+' unobserved');
+  put('daInfo',(volatile?'Storage unavailable · memory only. ':'')+(liveMode?'':'Replay mode · showing saved live scans. ')+sessionLabel(settings,sym)+' · '+routeMode+' · '+clockMode+(rows.some(r=>r.id!==scope())?' · Includes earlier settings':'')+'\nBalanced and Fast are paper studies only.');
+  $('daStats').innerHTML=matrix(rows,true);
+  put('daReasons',rows.length?distribution(rows):'No observations yet.');
+  put('daLatest',last?'Last observed '+time(last.t)+' MYT · '+last.o.why+'\nBalanced · '+desc(last.b)+'\nFast · '+desc(last.f):'No fresh closes recorded for this day.');
+  const counts=new Map();
+  for(const r of rows)for(const x of r.blocks)counts.set(x,(counts.get(x)||0)+1);
+  put('daStops','M5 setup candles · '+rows.filter(r=>r.o.trigger).length+'\n'+[...counts].sort((a,b)=>b[1]-a[1]).map(([x,n])=>x+' · '+n).join('\n'));
+  put('daLog',rows.slice().reverse().map(lines).join('\n\n')||'No observations.');
+  $('daExport').disabled=!rows.length;
+ }
+ function reconstruct(a,start,sym){
+  const rows=[],opens=new Map();
+  let prev=null;
+  for(let i=0;i<a.length;i++){
+   const x=a[i],t=x.t+B;
+   if(t>=start+DAYMS)break;
+   if(!validBrokerBar(x)||x.open||x.t%B)continue;
+   if(x.t===bucket(x.t,1440))opens.set(x.t,x.o);
+   if(t<start-3*B)continue;
+   const opening=opens.get(bucket(t,1440)),bias=opening?Math.sign(x.c-opening):0;
+   const c=context(a.slice(Math.max(0,i-63),i+1),t,bias,sessionAllowed(parts(t),settings,sym),false);
+   prev={t,id:'paper',...studies(prev,c,'paper')};
+   if(t>=start)rows.push(prev);
+  }
+  return rows;
+ }
+ $('daRun').onclick=()=>{
+  const sym=$('symbol').value,start=day(Date.now())-back*DAYMS;
+  const a=liveMode?data:replayData.slice(0,+$('idx').value);
+  const box=$('daReplay');box.textContent='';
+  if(!a?.length||(!liveMode&&replaySymbol!==sym)||liveMode&&cache?.symbol!==sym){box.textContent='Load this market first.';return}
+  const rows=reconstruct(a.filter(b=>b.t+B<=Date.now()),start,sym);
+  if(!rows.length){box.textContent='No candles for this day in the current data.';return}
+  const log=rows.flatMap(r=>['b','f'].filter(k=>r[k].side).map(k=>time(r.t)+' · '+(k==='b'?'Balanced':'Fast')+' · '+r[k].why));
+  box.innerHTML='<p>Paper replay · '+rows.length+' available closes · '+time(rows[0].t)+'–'+time(rows.at(-1).t)+' MYT<br>'+rows.filter(r=>r.f.why==='D1 missing or neutral').length+' in-session closes without D1 direction</p>'+matrix(rows,false)+'<p>'+(log.join('<br>')||'No paper confirmations.')+'</p>';
+ };
+ $('daExport').onclick=()=>{
+  const safe=x=>'"'+String(x??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
+  const rows=shown.map(r=>[lastMarket,new Date(r.t+offset).toISOString().slice(0,16),r.id,r.o.route,r.o.why,r.o.note,r.blocks.join(' / '),desc(r.b),desc(r.f)]);
+  const csv=['Market,MYT,Settings,Route,Original,Detail,Route A blockers,Balanced paper,Fast paper',...rows.map(row=>row.map(safe).join(','))].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='BBMA-'+lastMarket.replace('/','')+'-'+new Date(lastDay+offset).toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
+ };
+ $('daToday').onclick=()=>{back=0;draw()};$('daYesterday').onclick=()=>{back=1;draw()};
+ $('dayAudit').addEventListener('toggle',draw);
+ $('symbol').addEventListener('change',draw);
+ const originalCapture=vCapture;
+ vCapture=function(...args){
+  try{return originalCapture(...args)}
+  finally{try{record(...args)}catch(_){put('daMini','Audit unavailable for this close')}}
+ };
+ setInterval(()=>{if(lastDay!==day(Date.now())-back*DAYMS||lastMarket!==$('symbol').value||$('dayAudit').open)draw()},60000);
+ draw();
+})();
+</script>
+</body>
 </html>
