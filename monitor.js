@@ -1,6 +1,6 @@
 'use strict';
-// AI BBMA PRO Telegram monitor 3.15 — confirmed entries only.
-// Deploy beside the unmodified V2.6.1 index.html. Existing monitor.yml works.
+// AI BBMA PRO Telegram monitor 3.16 — confirmed entries only.
+// Deploy beside the unmodified V2.6.2 index.html. Existing monitor.yml works.
 // Default matches the dashboard's factory settings and the previous BTC monitor.
 // To deliberately change these settings, edit CONFIG to match your dashboard.
 // Browser localStorage is NOT shared with GitHub Actions.
@@ -16,8 +16,8 @@ const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const crypto=require('node:crypto'), {spawnSync}=require('node:child_process');
 const JOURNAL='bbma-v250-observations';
 const STORAGE_KEYS=Object.freeze(['bbma-h260','bbma-v197-sunday-confirmations','bbma-v205-route-memory','bbma-v208-gold-native-archive',JOURNAL]);
-const VERSION='3.15', ENGINE='2.6.1', BAR=300000, STATE='signal-state.json';
-const ENGINE_SHA='7bb4b9116811dc0d2dea5758e0ae77f8d3da0065cc80fa9c5e8629e6ef6a276f';
+const VERSION='3.16', ENGINE='2.6.2', BAR=300000, STATE='signal-state.json';
+const ENGINE_SHA='fa60f7f2cdd74a5783075a03dbac90dc30216fe6e5bfcf0503813c888cba3d76';
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 const clone=x=>JSON.parse(JSON.stringify(x));
 // Preserve matching V3.13 storage and alert reservations.
@@ -89,12 +89,12 @@ function saveState(file,s){
   fs.renameSync(file+'.tmp',file);
 }
 function loadEngine(file){
-  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.6.1 dashboard index.html beside this monitor.');}
+  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.6.2 dashboard index.html beside this monitor.');}
   const match=html.match(/<script>([\s\S]*?)<\/script>/);
   if(!match)throw fail('ENGINE_MISSING','Dashboard engine not found.');
   let src=match[1];
   // Pin the signal script rather than unrelated dashboard HTML/CSS.
-  if(digest(src)!==ENGINE_SHA||!src.includes("const SIGNAL_ENGINE_VERSION='"+ENGINE+"';"))throw fail('ENGINE_MISMATCH','Dashboard signal engine does not match verified V2.6.1. Update both files together; no signal generated.');
+  if(digest(src)!==ENGINE_SHA||!src.includes("const SIGNAL_ENGINE_VERSION='"+ENGINE+"';"))throw fail('ENGINE_MISMATCH','Dashboard signal engine does not match verified V2.6.2. Update both files together; no signal generated.');
   // Only suppress browser bootstrap, advisory background M1 and repeat timer.
   // All market loading, checks, setup selection, state transitions and confirmation code remain intact.
   for(const [a,b] of [
