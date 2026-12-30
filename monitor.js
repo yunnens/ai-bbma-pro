@@ -1,6 +1,6 @@
 'use strict';
-// AI BBMA PRO Telegram monitor 3.14 — confirmed entries only.
-// Deploy beside the unmodified V2.6.0 index.html. Existing monitor.yml works.
+// AI BBMA PRO Telegram monitor 3.15 — confirmed entries only.
+// Deploy beside the unmodified V2.6.1 index.html. Existing monitor.yml works.
 // Default matches the dashboard's factory settings and the previous BTC monitor.
 // To deliberately change these settings, edit CONFIG to match your dashboard.
 // Browser localStorage is NOT shared with GitHub Actions.
@@ -16,8 +16,8 @@ const fs=require('node:fs'), path=require('node:path'), vm=require('node:vm');
 const crypto=require('node:crypto'), {spawnSync}=require('node:child_process');
 const JOURNAL='bbma-v250-observations';
 const STORAGE_KEYS=Object.freeze(['bbma-h260','bbma-v197-sunday-confirmations','bbma-v205-route-memory','bbma-v208-gold-native-archive',JOURNAL]);
-const VERSION='3.14', ENGINE='2.6.0', BAR=300000, STATE='signal-state.json';
-const ENGINE_SHA='ddbba837ad5057c0c7295834a83c0d4839f5312bdaec8c5daf53f68bd4a19ede';
+const VERSION='3.15', ENGINE='2.6.1', BAR=300000, STATE='signal-state.json';
+const ENGINE_SHA='7bb4b9116811dc0d2dea5758e0ae77f8d3da0065cc80fa9c5e8629e6ef6a276f';
 const digest=x=>crypto.createHash('sha256').update(x).digest('hex');
 const clone=x=>JSON.parse(JSON.stringify(x));
 // Preserve matching V3.13 storage and alert reservations.
@@ -89,12 +89,12 @@ function saveState(file,s){
   fs.renameSync(file+'.tmp',file);
 }
 function loadEngine(file){
-  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.6.0 dashboard index.html beside this monitor.');}
+  let html;try{html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');}catch{throw fail('ENGINE_MISSING','Upload the original V2.6.1 dashboard index.html beside this monitor.');}
   const match=html.match(/<script>([\s\S]*?)<\/script>/);
   if(!match)throw fail('ENGINE_MISSING','Dashboard engine not found.');
   let src=match[1];
   // Pin the signal script rather than unrelated dashboard HTML/CSS.
-  if(digest(src)!==ENGINE_SHA||!src.includes("const SIGNAL_ENGINE_VERSION='"+ENGINE+"';"))throw fail('ENGINE_MISMATCH','Dashboard signal engine does not match verified V2.6.0. Update both files together; no signal generated.');
+  if(digest(src)!==ENGINE_SHA||!src.includes("const SIGNAL_ENGINE_VERSION='"+ENGINE+"';"))throw fail('ENGINE_MISMATCH','Dashboard signal engine does not match verified V2.6.1. Update both files together; no signal generated.');
   // Only suppress browser bootstrap, advisory background M1 and repeat timer.
   // All market loading, checks, setup selection, state transitions and confirmation code remain intact.
   for(const [a,b] of [
@@ -164,7 +164,9 @@ async function scan(source,c,engine,fetchFn,now){
     vm.runInContext('mtfM1Controller?.abort()',rt.ctx);
   }
   const recovery=vm.runInContext('hNow',rt.ctx),minute=vm.runInContext('hMinute',rt.ctx);
-  return {recovery,minute,engine:next,decision:state,end,confirmed,verification:rt.node('brokerVerdict').textContent,
+  const overview=['vMain','vRoute','vCheck','vRange','vConflict'].map(id=>rt.node(id).textContent).filter(Boolean).join(' · ');
+  const quoteWait=rt.node('vCheck').textContent==='QUOTE WAIT';
+  return {overview,quoteWait,recovery,minute,engine:next,decision:state,end,confirmed,verification:rt.node('brokerVerdict').textContent,
     research:rt.node('researchStatus').textContent+' · F '+rt.node('researchF').textContent+' · G '+rt.node('researchG').textContent+' · '+rt.node('researchConflict').textContent, tailLifecycle:vm.runInContext('tailLifecycleLog()',rt.ctx),routeMode:c.routeMode,routeGate:rt.node('routeGlobal').textContent,historyRepair:rt.node('routeHistoryRepair').textContent,historyGaps:rt.node('routeHistoryGaps').textContent,historyAlternate:rt.node('routeHistoryAlternate').textContent,historyCoverage:rt.node('routeHistoryCoverage').textContent,routeStates:['A','B','C','E'].map(id=>id+': '+rt.node('route'+id+'State').textContent+' ('+rt.node('route'+id+'Why').textContent+')').join(' | '),pullback:rt.node('pbState').textContent,cisd:rt.node('routeEState').textContent+' · '+rt.node('routeELevel').textContent+' · '+rt.node('routeEWhy').textContent,direction:rt.node('dwMomentum').textContent,openD:rt.node('dwOpenD').textContent,openW:rt.node('dwOpenW').textContent,openRecovery:rt.node('dwRecovery').textContent,cross:rt.node('dwCross').textContent,session:vm.runInContext('sessionLabel(settings,$("symbol").value)',rt.ctx)};
 }
 function eligible(result,state,c,now){
@@ -206,6 +208,7 @@ async function run({config=CONFIG,statePath=STATE,enginePath='index.html',fetchF
     summary('SCAN',config.symbol+' · '+result.decision+' · '+(result.session||'session check')+' · dashboard engine '+ENGINE);
     summary('HEARTBEAT',new Date(now()).toISOString()+' · monitor '+VERSION+' · pinned engine '+ENGINE);
     summary('PAPER RESEARCH',result.research||'Unavailable');
+    summary('A-H SUMMARY',result.overview||'Unavailable');
     summary('H PAPER',result.recovery?result.recovery.state+' · '+result.recovery.why+' · '+(result.minute?.text||'M1 unavailable'):'No current scan');
     summary('ROUTE MODE',result.routeMode+' · '+(result.routeGate||'Unavailable'));
     summary('ROUTES',result.routeStates||'Unavailable');
@@ -254,7 +257,7 @@ async function run({config=CONFIG,statePath=STATE,enginePath='index.html',fetchF
     if(Math.floor(now()/BAR)*BAR!==p.confirmedAt){
       state.lastReserved.status='expired';saveState(statePath,state);summary('SILENT','M5 advanced while saving; expired confirmation not sent.');return 0;
     }
-    try{await telegram(token,chat,'sendMessage',fetchFn,{chat_id:chat,text:formatMessage(p,config)});}
+    try{await telegram(token,chat,'sendMessage',fetchFn,{chat_id:chat,text:formatMessage(p,config)+(result.overview?'\n\nEntry review at scan: '+result.overview+(result.quoteWait?'\nRetest unverified. Check the live dashboard and broker quote.':'\nCheck the current broker quote.'):'')});}
     catch(e){state.lastReserved.status=e.code==='TELEGRAM_REJECTED'?'rejected':'uncertain';throw e;}
     state.lastReserved.status='delivered';saveState(statePath,state);
     summary('DELIVERED',config.symbol+' · '+(p.bias>0?'CONFIRMED BUY':'CONFIRMED SELL')+' · '+new Date(p.confirmedAt).toISOString());
