@@ -4217,9 +4217,13 @@ showPrice=function(a){volPrice(a);volDisplay()};
   if([d,w].some(f=>f.start!==mtfPeriod(s.end,f.name)))return null;
   const at=s.live?now:s.end;
   if(mtfPeriod(at,'D1')!==d.start||mtfPeriod(at,'W1')!==w.start)return null;
-  const prior=d.last;
-  const prev=validBrokerBar(prior)&&!prior.open&&prior.complete!==false&&mtfEnd(prior.t,'D1')<=d.start?
-    {...prior,end:mtfEnd(prior.t,'D1'),older:mtfEnd(prior.t,'D1')!==d.start}:null;
+  // Display-only copy. Leave the engine's verified d.last and direction checks untouched.
+  const prevStart=mtfPrior(d.start,'D1');
+  const exact=b=>validBrokerBar(b)&&!b.open&&b.t===prevStart&&mtfEnd(b.t,'D1')===d.start;
+  const verified=validBrokerBar(d.last)&&!d.last.open&&d.last.complete!==false&&mtfEnd(d.last.t,'D1')<=d.start?d.last:null;
+  const observed=exact(d.previous)&&d.previous.complete===false&&d.previous.coverage>0&&d.previous.coverage<=1?d.previous:null;
+  const prior=exact(verified)?verified:(observed||verified);
+  const prev=prior?{...prior,partial:prior===observed,end:mtfEnd(prior.t,'D1'),older:prior.t!==prevStart}:null;
   function forming(f){
    const cur=validBrokerBar(f.current)&&f.current.t===f.start?f.current:null;
    if(!s.live)return cur?{...cur,partial:!cur.complete,stamp:s.end,end:f.finish}:null;
@@ -4258,19 +4262,22 @@ showPrice=function(a){volPrice(a);volDisplay()};
   const labels=['D1','D1','W1'];
   const names=[data[0]?.older?'Last session':'Previous day','Today','This week'];
   const dir=b=>!b?'Waiting':b.c>b.o?'Bullish':b.c<b.o?'Bearish':'Flat';
-  const tag=(b,i)=>!b?'No data':!i?'Closed':b.partial?'Partial':!s.live?'Replay':b.stamp>s.end?'Live':'M5 scan';
+  const tag=(b,i)=>!b?'No data':b.partial?'Partial':!i?'Closed':!s.live?'Replay':b.stamp>s.end?'Live':'M5 scan';
   $('triMini').innerHTML='<span class="triCols">'+data.map((b,i)=>'<span>'+labels[i]+(b?.partial?'*':'')+'</span>').join('')+'</span>'+tripSvg(data,false)+'<span class="triCols subTrip"><span>Prev</span><span>Today</span><span>Week</span></span>';
   $('triMini').setAttribute('aria-label','Compare candles. '+data.map((b,i)=>names[i]+' '+dir(b)+' '+tag(b,i)).join('. '));
   $('triBig').innerHTML=tripSvg(data,true);
   $('triHead').innerHTML=data.map((b,i)=>'<div>'+names[i]+'<strong style="color:'+(!b?'#a5b5cc':b.c>b.o?'#59deba':b.c<b.o?'#ff858e':'#f4c569')+'">'+dir(b)+'</strong>'+tag(b,i)+'</div>').join('');
-  $('triNumbers').innerHTML=data.map((b,i)=>'<div>'+(b?[[b.partial?'Seen':'O',b.o],['H',b.h],['L',b.l],[i?'Last':'C',b.c]].map(([k,p])=>'<span>'+k+' <b>'+fmt(p)+'</b></span>').join('')+'<small>'+mytime(b.t)+'</small>':'—')+'</div>').join('');
+  $('triNumbers').innerHTML=data.map((b,i)=>'<div>'+(b?[[b.partial?'Seen':'O',b.o],['H',b.h],['L',b.l],[i||b.partial?'Last':'C',b.c]].map(([k,p])=>'<span>'+k+' <b>'+fmt(p)+'</b></span>').join('')+'<small>'+mytime(b.t)+'</small>':'—')+'</div>').join('');
   const stamp=Math.max(s?.end||0,...data.slice(1).map(b=>b?.stamp||0));
   const state=!bars?'Waiting for a fresh scan':!s.live?'Replay':stamp>s.end?'Live preview':'M5 snapshot';
-  put('triState',state+(bars&&data.some(b=>b?.partial)?' · partial':''));
+  const limited=bars&&data.some(b=>b?.partial);
+  put('triState',state+(limited?' · partial*':''));
+  $('triState').style.color=limited?'#f5c66f':'#a6cde9';
   put('triNote',!bars?'Candle comparison will resume on the next valid scan.':
     s.symbol+' · '+(s.live?sourceName(s.symbol):'Replay')+' · '+mytime(stamp)+' · '+clockDescription(s.end)+
     (s.auditBlock?' · Source check blocked.':'')+
-    (data.some(b=>b?.partial)?' * Partial range. Seen is the first observed price, and the actual open may differ.':'')+
+    (data.some(b=>b?.partial)?' * Partial range. Seen and Last are the first and last observed prices. Gaps can hide highs or lows. Display only.':'')+
+    (data[0]?.partial?' Previous D1 coverage '+(100*data[0].coverage).toFixed(1)+'% of the selected day.':'')+
     (data[0]?.older?' Last available trading day closed '+mytime(data[0].end)+'.':''));
  }
  $('triMini').onclick=()=>{
