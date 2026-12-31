@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101722">
-<title>AI BBMA PRO V2.7.0 · Signal audit</title>
+<title>AI BBMA PRO V2.7.1 · Signal audit</title>
 <style>
 :root{color-scheme:dark;--bg:#0b111a;--panel:#131d2a;--line:#273548;--text:#eaf1fa;--muted:#99adc3;--mint:#55d6b7;--red:#ff8990;--amber:#f5c66f;--blue:#81acff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{color:var(--mint)}.shell{max-width:1080px;margin:auto;padding:20px 15px max(28px,env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;height:40px;width:40px;border-radius:11px;background:#123a38;color:var(--mint);font-weight:900;font-size:15px;border:1px solid #28625a}.title{font-size:19px;font-weight:750;letter-spacing:-.5px;line-height:1.15}.sub{font-size:11px;color:var(--muted);margin-top:4px}.version{font-size:11px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--muted);white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;overflow:hidden}.market{padding:14px}.marketrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.symbol{font-size:16px;font-weight:750}.symbol small{display:block;color:var(--muted);font-size:11px;font-weight:500}.price{font-size:29px;font-weight:750;letter-spacing:-.9px;line-height:1.15;text-align:right}.label{font-size:11px;color:var(--muted);font-weight:600}.market-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:14px 0 10px}button,select,input[type=number],input[type=file]{border:1px solid #3a4b60;background:#1b293b;color:var(--text);border-radius:8px;padding:10px;min-height:42px;max-width:100%}button.primary{background:var(--mint);color:#092b26;font-weight:750;border-color:var(--mint)}button.secondary{color:var(--muted);font-weight:650}.statusline{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.dot{width:8px;height:8px;background:var(--amber);border-radius:50%;flex:none;margin-top:5px}.dot.green{background:var(--mint)}.dot.red{background:var(--red)}.dot.gray{background:#728398}.grid{display:grid;gap:12px;grid-template-columns:1fr}.grid .panel{margin:0}.hero{position:relative;border-top:3px solid var(--amber)}.hero[data-tone=green]{border-top-color:var(--mint)}.hero[data-tone=red]{border-top-color:var(--red)}.herohead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#233043;color:var(--muted);white-space:nowrap}.pill.green{color:var(--mint);background:#133b36}.pill.red{color:var(--red);background:#3e252f}.pill.amber{color:var(--amber);background:#383020}.decision{font-size:24px;line-height:1.15;letter-spacing:-.6px;margin:10px 0 8px;font-weight:800;color:var(--amber);overflow-wrap:anywhere}.green{color:var(--mint)}.red{color:var(--red)}.amber{color:var(--amber)}.reason{font-size:13px;color:#c6d2e0;min-height:18px;margin:0 0 14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric{border:1px solid var(--line);border-radius:9px;background:#101927;padding:9px 8px;min-width:0}.metric .value{font-weight:750;font-size:15px;margin-top:4px;overflow-wrap:anywhere}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}.sectionhead h2{font-size:15px;letter-spacing:-.2px;margin:0}.sectionhead .muted{font-size:11px;color:var(--muted)}.planzone{border-radius:10px;background:#101927;border:1px solid var(--line);padding:12px;margin-bottom:10px}.zoneval{font-size:20px;letter-spacing:-.4px;font-weight:750;margin:3px 0 0;overflow-wrap:anywhere}.planwatch{font-size:12px;color:var(--muted);margin-top:6px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.level strong{display:block;font-size:17px;letter-spacing:-.25px;margin-top:3px;overflow-wrap:anywhere}.level.entry{border-color:#3b806f;background:#142d2b}.note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.5}.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.checks li{display:flex;align-items:center;gap:7px;font-size:12px;border-bottom:1px solid #233143;padding:7px 0;min-width:0;color:#d7e2ed}.ico{width:17px;height:17px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:800;background:#343027;color:var(--amber)}.ico.ok{background:#153b35;color:var(--mint)}.progress{height:5px;overflow:hidden;border-radius:5px;background:#29384a;margin-bottom:10px}.progress span{display:block;height:100%;background:var(--mint);width:0;transition:width .25s}.table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.table th{font-size:10px;color:var(--muted);font-weight:650;text-align:left;padding:8px 3px;line-height:1.3}.table td{padding:10px 3px;border-top:1px solid var(--line);white-space:nowrap;letter-spacing:-.2px}.table th:nth-child(1){width:13%}.table th:nth-child(2){width:18%}.table th:nth-child(3),.table th:nth-child(4){width:24%}.table th:nth-child(5){width:21%;text-align:right}.table td:last-child{text-align:right}.tag{font-size:10px;font-weight:750;display:inline-block;padding:3px 6px;border-radius:5px;color:var(--muted);background:#243143}.tag.yes{color:var(--mint);background:#173935}.tag.no{color:var(--amber);background:#383020}.chartwrap{height:120px;border-radius:9px;background:#101927;overflow:hidden;position:relative}.chartwrap canvas{width:100%;height:100%;display:block}.emptychart{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;pointer-events:none}.volstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.volstats>div{background:#101927;border-radius:8px;padding:9px}.volstats strong{display:block;font-size:17px;margin-top:3px}details.panel{padding:0}details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;cursor:pointer;font-size:14px;font-weight:700}details summary::-webkit-details-marker{display:none}details summary::after{content:'+';font-size:19px;color:var(--muted);line-height:1}details[open] summary::after{content:'−'}details[open] summary{border-bottom:1px solid var(--line)}.detailbody{padding:14px 16px}.detailbody p{margin:0 0 10px;font-size:12px;color:#bdcbd9}.detailbody table{border-collapse:collapse;width:100%;font-size:11px}.detailbody td,.detailbody th{text-align:left;border-bottom:1px solid var(--line);padding:8px 2px;overflow-wrap:anywhere}.detailbody th{color:var(--muted)}.replayrow{display:flex;gap:8px;align-items:center;margin-top:10px}.replayrow input{width:100px}.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}.stack{margin-top:12px}.hidden{display:none!important}
@@ -403,7 +403,7 @@
 </style></head>
 <body>
 <main class="shell" id="fastTop">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><button type="button" aria-controls="deep" id="auditJump" style="display:block;background:transparent;border:0;color:#79e4cf;font-size:12px;padding:5px 0;min-height:30px;text-align:left;font-weight:650">V2.7.0 · Signal Audit ↗</button></div></div><div id="quickControls"><button id="fastSettings" type="button">Settings</button></div></header>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><button type="button" aria-controls="deep" id="auditJump" style="display:block;background:transparent;border:0;color:#79e4cf;font-size:12px;padding:5px 0;min-height:30px;text-align:left;font-weight:650">V2.7.1 · Signal Audit ↗</button></div></div><div id="quickControls"><button id="fastSettings" type="button">Settings</button></div></header>
 <section class="panel market" aria-label="Market controls">
 <div class="marketrow"><div class="symbol" id="marketName">XAU/USD<small id="provider">Biquote · closed M5</small></div><div><div class="price" id="price">—</div><div class="label" style="text-align:right" id="priceTime">Last completed candle</div></div></div>
 <p id="liveQuote" class="note" style="margin:6px 0 8px">Live quote: awaiting provider.</p><div class="market-actions"><select id="symbol" aria-label="Market"><option>XAU/USD</option><option>BTC/USD</option></select><button class="primary" id="start">Start</button><button class="secondary" id="stop">Stop</button></div>
@@ -575,12 +575,14 @@
 <details class="panel fastFold" id="fastStars"><summary><span>Strong reversals · I<small id="fastStarsInfo">Waiting for scan</small></span><span class="quick" data-copy="starOn"></span></summary><section class="panel" id="stars">
 <div class="herohead"><b>I · Strong reversals</b><button id="starOn" type="button">Popups on</button></div>
 <p class="note" id="starStatus">Waiting for closed candles</p>
-<div id="starRows"></div>
+<p class="note">Early previews use 1–21 closed candles. Only full scores of 80+ can trigger Strategy I alerts.</p><div id="starRows"></div>
 <details><summary>Pattern rules &amp; popup test</summary>
+<p class="note">One closed candle shows body direction. A rejection wick must cover at least half the range, measure at least twice the body and exceed the opposite wick. Two candles add body engulfing. Three add Morning and Evening Stars, Three Outside and hammer or shooting star confirmation. From four, the chart also checks whether the latest candle swept and reclaimed an extreme of the preceding 3–5 bars.</p>
+<p class="note">Previews use the latest uninterrupted sequence. A wick can oppose the body. These observations carry no score and cannot trigger an entry or popup. Tap a timeframe for close time and details.</p>
 <p class="note">A+ 90–100 · A 80–89 · B 70–79 · Weak below 70. Only A and A+ produce alerts. Scores measure rule agreement, not win probability.</p>
 <p class="note">One pattern +25. Sweep with body engulfing, Morning or Evening Star (including Doji), Three Outside Up or Down, or Hammer or Shooting Star with a close beyond its extreme. Stars require recovery past the first body midpoint. No price gap required.</p>
 <p class="note">Outer Bollinger Band touch and close back inside +20 (20 closes, 2 standard deviations). Sweep beyond the prior five bars and reclaim +20. D1 direction at pattern close +15. Two matching closed H4/H8/H12 candles excluding this frame +10. Final body ≥60% of range and close in the outer 20% +10.</p>
-<p class="note">Needs 22 verified bars, daily open and two comparison frames. The latest completed pattern may appear on opening the page. Check its close time. Active page and selected market only, including outside session. Replay is silent. Previous body open is for reference only.</p>
+<p class="note">Full scoring needs 22 verified bars, daily open and two comparison frames. The latest completed pattern may appear on opening the page. Check its close time. Active page and selected market only, including outside session. Replay is silent. Previous body open is for reference only.</p>
 <button id="starDemo" type="button">Test popup</button></details></section>
 </details>
 </div><dialog id="candleLens" aria-labelledby="lensTitle">
@@ -866,7 +868,7 @@ Sweep and M5 distance need verified daily data.</div><p id="hTime"></p><div id="
 <p><b>V2.0.5 experimental multi-route:</b> A retains the original BBMA setup logic with the new D1 direction. B requires a completed M15/M30 breakout of the prior 8-candle range (compact range or smaller bodies versus older candles), then a later M5 zone retest/rejection. C uses the current H1 open, a one-M5-ATR band on the preferred side, completed same-hour M15 direction and M5 rejection. Both require H4/H1 completed 4-candle directional structure, exact local coverage and the current D1 open bias. Both apply ATR distance/false-break guards even in Classic mode. D detects a closed H4 star proxy or M15 sweep/reclaim; FVG and last opposing candle body (OB proxy) are diagnostic references only. These measurable proxies are not validated predictive patterns. No volume feed or institutional-order claims. Multi-mode prioritizes A then B then C, preserves a locked route, deduplicates B/C episodes and waits 15 minutes after a confirmation before any new route. No automatic orders. Original-only mode restores original A rule behavior.</p><p>Current D1 opening price sets direction (V2.2.0); previous W1 is historical reference only. D1/H12/H8/H4 previous candle body or tail zones: at least two touches and H4 BBMA overlap. H1 narrows the area; M15 reversal and M5 momentum, reversal or base retest provide conditional timing. NY weekday window: 10:30–16:00 by default; broader optional modes are available in Intel settings.</p><p>BB20 (2 deviations), LWMA5/10, EMA50+5 and EMA200 (when available). M5 classic strong-body threshold ≥2× preceding 20-candle mean (Adaptive can change it); sudden volatility ≥3×. Pattern labels are simplified candidates. V1.8 adds M5 market-phase, compression, adaptive threshold and directional false-breakout analysis, plus a frozen ATR extension guard. Quality is a diagnostic count, not a probability.</p><p>Full H1/M15/M5 readiness locks the M5 high (buy) or low (sell). A later completed M5 must close beyond it within three consecutive candles in Classic/Strict, or six in Balanced, while direction, structure, M15 readiness, session and data remain valid. Invalidation or missed candles cancels the setup. Replay has no live alert.</p><p>V2.0.4 shows a local-clock countdown to the configured NY session open or close in MYT, including DST and weekends. The timer is display-only and never approves an entry or bypasses a data/session gate.</p><p>V2.0.3 adds separate multi-timeframe monitoring (MN1 through M1), advisory early-watch sensitivity, range and candle diagnostics. The original M5 setup, source gates, and session remain unchanged. New modes do not change original confirmations. Insufficient data stays unavailable.</p><p>V2.0.2 adds H1 to Dynamic tail detection, including previous and current candle comparison and live preview from the same provider. H1 tail monitoring does not change the entry checklist or strategy.</p><p>V2.0.1 automatically validates the previous provider W1 and renews the reference at the Sunday boundary. In automatic mode older matching-calendar MT5 references expire without blocking new signals. Optional current HFM comparison and strict mode remain available. Since V2.2.0, a previous W1 source or manual conflict blocks only in optional strict mode. No HFM feed is connected; no prices are substituted.</p><p>V1.9.9 compares W1 and current H84 OHLC at the same timestamp before they share a display snapshot and chart scale. After hour 84 H84 is fixed, and differences are expected. Any display conflict is reported, not overwritten, without changing signal rules.</p><p>V1.9.7 counts W1 from Sunday 00:00 through Saturday in the selected candle clock. W0.5 is only the first 84 elapsed hours of that W1; the candle does not restart midweek. Three consecutive weekly first-H84 candles are compared for structure. After the lock, newer candles are monitored against the fixed range. Live previews do not change confirmation rules.</p><p>V1.9.4 Dynamic tail detection compares each prior high/low and body edge with the observed developing candle. It uses the same candle boundaries and source as the existing popup. Tail/recovery states are advisory only and do not enter historical signal comparisons or alter the original rules.</p><p>Unvalidated rule-based signals, not profit probabilities. No automatic orders or guaranteed fills. Illustrative SL/TP omit spread and slippage.</p></div></details>
 </div>
 </details>
-<a href="#fastTop" id="fastReturn">↑ Back to decision</a><footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.7.0 · Signal Audit</footer>
+<a href="#fastTop" id="fastReturn">↑ Back to decision</a><footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.7.1 · Signal Audit</footer>
 </main>
 <div id="frameOverlay" class="frameOverlay hidden">
 <section id="frameViewer" class="frameViewer" role="dialog" aria-modal="true" aria-labelledby="viewerHeading">
@@ -4441,7 +4443,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
  let on=true,seen=[],previous=null,shown='',demo=false;
  try{on=localStorage.getItem('bbma-stars-on')!=='0';const a=JSON.parse(localStorage.getItem('bbma-strong-I-history')||'[]');if(Array.isArray(a))seen=a.slice(-160)}catch{}
  const store=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
- function detect(a){
+ function detect(a,early=false){
   const [x,y,z]=a.slice(-3);
   const side=Math.sign(z.c-z.o);
   if(!side)return null;
@@ -4454,18 +4456,46 @@ showPrice=function(a){volPrice(a);volDisplay()};
    return Math.min(...a.slice(-n).map(b=>norm(b).l))<level&&w.c>level;
   };
   let name,n=2;
-  if(engulf(v,w)&&sweep(2))name=side>0?'Sweep + Bullish Engulfing':'Sweep + Bearish Engulfing';
+  if(engulf(v,w)&&(!early||a.length>=7)&&sweep(2))name=side>0?'Sweep + Bullish Engulfing':'Sweep + Bearish Engulfing';
   else if(u.c<u.o&&size(u)>=.5*range(u)&&size(v)<=.3*size(u)&&Math.max(Math.abs(v.c-u.c),Math.abs(v.o-u.c))<=.35*size(u)&&w.c>(u.o+u.c)/2&&w.c>Math.max(v.o,v.c)){
    name=(side>0?'Morning':'Evening')+(size(v)<=.1*range(v)?' Doji':'')+' Star';n=3;
   }else if(engulf(u,v)&&w.c>v.c){name=side>0?'Three Outside Up':'Three Outside Down';n=3}
   else if(size(v)>0&&Math.min(v.c,v.o)-v.l>=2*size(v)&&v.h-Math.max(v.o,v.c)<=size(v)&&w.c>v.h&&u.c<u.o){
    name=side>0?'Hammer + confirmation':'Shooting Star + confirmation';
   }else return null;
+  if(early)return {name,n,side};
   const reject=a.slice(-n).some((b,i)=>{
    const band=bb(a.slice(0,a.length-n+i+1));
    return band.sd>0&&b.c>band.lower&&b.c<band.upper&&(side>0?b.l<=band.lower:b.h>=band.upper);
   });
   return {side,name,n,reject,sweep:sweep(n),power:size(w)>=.6*range(w)&&w.h-w.c<=.2*range(w)};
+ }
+ // Display only. The replay engine continues to call the original assess().
+ function early271(k,s,source){
+  const end=mtfPeriod(s.end,k),a=[];
+  let expected=end;
+  for(const b of source.slice(-22).reverse()){
+   if(!validBrokerBar(b)||b.open||b.complete===false||mtfPeriod(b.t,k)!==b.t||mtfEnd(b.t,k)!==expected)break;
+   a.unshift(b);expected=b.t
+  }
+  if(!a.length)return {label:'History wait',detail:source.length?'Latest close unverified':'No verified closed candle'};
+  const z=a.at(-1),y=a.at(-2),count=a.length,up=z.c>z.o;
+  const body=Math.abs(z.c-z.o),dir=body?(up?'Bullish':'Bearish'):'Doji';
+  const low=Math.min(z.c,z.o)-z.l,high=z.h-Math.max(z.c,z.o),wick=Math.max(low,high);
+  const rejection=wick>=2*body&&wick>Math.min(low,high)&&wick>=(z.h-z.l)/2?(low>high?'Lower wick rejection':'Upper wick rejection'):'';
+  let pattern=count>=3?detect(a,true):null;
+  if(!pattern&&y&&(z.c-z.o)*(y.c-y.o)<0&&body>Math.abs(y.c-y.o)&&(up?z.o<=y.c&&z.c>=y.o:z.o>=y.c&&z.c<=y.o))
+   pattern={name:dir+' engulfing',n:2};
+  let sweep='';
+  if(count>=4){
+   const prior=a.slice(-6,-1),l=Math.min(...prior.map(b=>b.l)),h=Math.max(...prior.map(b=>b.h));
+   const bottom=z.l<l&&z.c>l,top=z.h>h&&z.c<h;
+   sweep=bottom&&top?'Both sides swept':bottom?'Low reclaimed':top?'High rejected':'';
+  }
+  const label=count===1?'Preview · '+dir:count<=3?'Early · '+dir:'Preliminary · '+dir;
+  const notes=[pattern?.name,sweep,rejection].filter(Boolean).join(' · ')||'No reversal pattern';
+  return {preview:true,label,n:pattern?.n||(rejection||sweep?1:0),detail:count+' closed · '+notes,
+   why:notes+' · '+mytime(end)+' · '+count+' of 22 closed · Preview only. No score or entry.'};
  }
  function grade(r,daily,agree){
   const points=[25,r.reject?20:0,r.sweep?20:0,daily?15:0,agree?10:0,r.power?10:0];
@@ -4742,23 +4772,27 @@ showPrice=function(a){volPrice(a);volDisplay()};
   }
   if(s===previous&&(!s.live||!keys.some(k=>mtfPeriod(now,k)!==mtfPeriod(s.end,k))))return;
   previous=s;
-  views={};const hits=[],rows=[],warnings=[],missing=[],unready=[];
+  views={};const hits=[],rows=[],warnings=[],missing=[],unready=[],previews=[];
   for(const k of keys){
    const w=s.live&&mtfPeriod(now,k)!==mtfPeriod(s.end,k)?null:three(k,s,volRows[k]?.a||[]);
    if(w===null)missing.push(k);
    else if(w)warnings.push(w);
-   const r=assess(k,s,volRows,vSnapshot);
+   let r=assess(k,s,volRows,vSnapshot);
+   if(r.label==='History wait'&&!s.auditBlock){
+    r=s.live&&mtfPeriod(now,k)!==mtfPeriod(s.end,k)?{label:'Updating',detail:'Await latest close'}:early271(k,s,volRows[k]?.a||[]);
+   }
+   if(r.preview)previews.push(k);
    const strong=r.score>=80;
-   if(r.label==='History wait'||r.label==='Context wait')unready.push(k);
+   if(!r.preview&&r.label!=='No pattern'&&!Number.isFinite(r.score))unready.push(k);
    views[k]=captureBars(volRows[k]?.a||[],k,s,r);
-   rows.push('<div><button type="button" class="inspectBar" data-lens="'+k+'" '+(views[k]?'':'disabled')+'><b>'+k+'</b><span class="'+(strong?mtfColor(r.side):'')+'">'+r.label+'</span><small>'+r.detail+'</small><em>'+(views[k]?'View candles ›':'No closed bars')+'</em></button>'+(r.why?'<details><summary>Score</summary><small>'+r.why+'</small></details>':'')+'</div>');
+   rows.push('<div><button type="button" class="inspectBar" data-lens="'+k+'" '+(views[k]?'':'disabled')+'><b>'+k+'</b><span class="'+(r.preview?'amber':strong?mtfColor(r.side):'')+'">'+r.label+'</span><small>'+r.detail+'</small><em>'+(views[k]?'View candles ›':'No closed bars')+'</em></button>'+(r.why?'<details><summary>Score</summary><small>'+r.why+'</small></details>':'')+'</div>');
    if(strong)hits.push({id:[s.symbol,clockMode,k,r.t].join('/'),line:r.line});
   }
   const available=s.auditBlock?[]:warnings.filter(w=>views[w.k]?.items.length>=3&&views[w.k].items.at(-1).end===w.t);
   runs=Object.fromEntries(available.map(w=>[w.k,w]));
   $('runLinks').innerHTML=links(available);
   $('starRows').innerHTML=rows.join('');
-  put('starStatus',(s.live?'':'Replay · ')+s.symbol+' · '+mytime(s.end)+' · '+hits.length+' strong · 80+ only'+(s.auditBlock?' · source check blocked':''));
+  put('starStatus',(s.live?'':'Replay · ')+s.symbol+' · '+mytime(s.end)+' · '+hits.length+' strong · '+previews.length+' previews'+(s.auditBlock?' · source check blocked':''));
   const notice=s.auditBlock?'Source check blocked. Warnings paused.':warnings.length?warnings.map(x=>x.line).join('\n\n'):'No new three-candle run';
   $('threeResults').className=warnings.length||s.auditBlock?'amber':'note';
   put('threeResults',(s.live?'':'Replay · ')+s.symbol+' · '+notice+(missing.length?'\nHistory wait · '+missing.join(', '):''));
@@ -4769,7 +4803,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
    put(id+'Info',(s.live?'':'Replay · ')+(s.auditBlock?'Source check blocked':note));
   };
   compact('fastThree',warnings.map(x=>x.line.split('\n')[0].replace('bullish candles closed','bullish · watch for a drop').replace('bearish candles closed','bearish · watch for a rise')),'No new warning',missing);
-  compact('fastStars',hits.map(x=>x.line.split('\n')[0]),'No score ≥80',unready);
+  compact('fastStars',hits.map(x=>x.line.split('\n')[0]),previews.length?'Preview · '+previews.join(', ')+' · 0 strong':'No score ≥80',unready);
   const alerts=[...(threeOn?warnings:[]),...(on?hits:[])];
   const signature=s.auditBlock?'':alerts.map(h=>h.id).join('|');
   if(dlg.open&&!demo&&shown!==signature)dlg.close();
