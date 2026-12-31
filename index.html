@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101722">
-<title>AI BBMA PRO V2.6.6 · Signal audit</title>
+<title>AI BBMA PRO V2.6.7 · Signal audit</title>
 <style>
 :root{color-scheme:dark;--bg:#0b111a;--panel:#131d2a;--line:#273548;--text:#eaf1fa;--muted:#99adc3;--mint:#55d6b7;--red:#ff8990;--amber:#f5c66f;--blue:#81acff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{color:var(--mint)}.shell{max-width:1080px;margin:auto;padding:20px 15px max(28px,env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;height:40px;width:40px;border-radius:11px;background:#123a38;color:var(--mint);font-weight:900;font-size:15px;border:1px solid #28625a}.title{font-size:19px;font-weight:750;letter-spacing:-.5px;line-height:1.15}.sub{font-size:11px;color:var(--muted);margin-top:4px}.version{font-size:11px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--muted);white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;overflow:hidden}.market{padding:14px}.marketrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.symbol{font-size:16px;font-weight:750}.symbol small{display:block;color:var(--muted);font-size:11px;font-weight:500}.price{font-size:29px;font-weight:750;letter-spacing:-.9px;line-height:1.15;text-align:right}.label{font-size:11px;color:var(--muted);font-weight:600}.market-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:14px 0 10px}button,select,input[type=number],input[type=file]{border:1px solid #3a4b60;background:#1b293b;color:var(--text);border-radius:8px;padding:10px;min-height:42px;max-width:100%}button.primary{background:var(--mint);color:#092b26;font-weight:750;border-color:var(--mint)}button.secondary{color:var(--muted);font-weight:650}.statusline{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.dot{width:8px;height:8px;background:var(--amber);border-radius:50%;flex:none;margin-top:5px}.dot.green{background:var(--mint)}.dot.red{background:var(--red)}.dot.gray{background:#728398}.grid{display:grid;gap:12px;grid-template-columns:1fr}.grid .panel{margin:0}.hero{position:relative;border-top:3px solid var(--amber)}.hero[data-tone=green]{border-top-color:var(--mint)}.hero[data-tone=red]{border-top-color:var(--red)}.herohead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#233043;color:var(--muted);white-space:nowrap}.pill.green{color:var(--mint);background:#133b36}.pill.red{color:var(--red);background:#3e252f}.pill.amber{color:var(--amber);background:#383020}.decision{font-size:24px;line-height:1.15;letter-spacing:-.6px;margin:10px 0 8px;font-weight:800;color:var(--amber);overflow-wrap:anywhere}.green{color:var(--mint)}.red{color:var(--red)}.amber{color:var(--amber)}.reason{font-size:13px;color:#c6d2e0;min-height:18px;margin:0 0 14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric{border:1px solid var(--line);border-radius:9px;background:#101927;padding:9px 8px;min-width:0}.metric .value{font-weight:750;font-size:15px;margin-top:4px;overflow-wrap:anywhere}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}.sectionhead h2{font-size:15px;letter-spacing:-.2px;margin:0}.sectionhead .muted{font-size:11px;color:var(--muted)}.planzone{border-radius:10px;background:#101927;border:1px solid var(--line);padding:12px;margin-bottom:10px}.zoneval{font-size:20px;letter-spacing:-.4px;font-weight:750;margin:3px 0 0;overflow-wrap:anywhere}.planwatch{font-size:12px;color:var(--muted);margin-top:6px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.level strong{display:block;font-size:17px;letter-spacing:-.25px;margin-top:3px;overflow-wrap:anywhere}.level.entry{border-color:#3b806f;background:#142d2b}.note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.5}.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.checks li{display:flex;align-items:center;gap:7px;font-size:12px;border-bottom:1px solid #233143;padding:7px 0;min-width:0;color:#d7e2ed}.ico{width:17px;height:17px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:800;background:#343027;color:var(--amber)}.ico.ok{background:#153b35;color:var(--mint)}.progress{height:5px;overflow:hidden;border-radius:5px;background:#29384a;margin-bottom:10px}.progress span{display:block;height:100%;background:var(--mint);width:0;transition:width .25s}.table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.table th{font-size:10px;color:var(--muted);font-weight:650;text-align:left;padding:8px 3px;line-height:1.3}.table td{padding:10px 3px;border-top:1px solid var(--line);white-space:nowrap;letter-spacing:-.2px}.table th:nth-child(1){width:13%}.table th:nth-child(2){width:18%}.table th:nth-child(3),.table th:nth-child(4){width:24%}.table th:nth-child(5){width:21%;text-align:right}.table td:last-child{text-align:right}.tag{font-size:10px;font-weight:750;display:inline-block;padding:3px 6px;border-radius:5px;color:var(--muted);background:#243143}.tag.yes{color:var(--mint);background:#173935}.tag.no{color:var(--amber);background:#383020}.chartwrap{height:120px;border-radius:9px;background:#101927;overflow:hidden;position:relative}.chartwrap canvas{width:100%;height:100%;display:block}.emptychart{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;pointer-events:none}.volstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.volstats>div{background:#101927;border-radius:8px;padding:9px}.volstats strong{display:block;font-size:17px;margin-top:3px}details.panel{padding:0}details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;cursor:pointer;font-size:14px;font-weight:700}details summary::-webkit-details-marker{display:none}details summary::after{content:'+';font-size:19px;color:var(--muted);line-height:1}details[open] summary::after{content:'−'}details[open] summary{border-bottom:1px solid var(--line)}.detailbody{padding:14px 16px}.detailbody p{margin:0 0 10px;font-size:12px;color:#bdcbd9}.detailbody table{border-collapse:collapse;width:100%;font-size:11px}.detailbody td,.detailbody th{text-align:left;border-bottom:1px solid var(--line);padding:8px 2px;overflow-wrap:anywhere}.detailbody th{color:var(--muted)}.replayrow{display:flex;gap:8px;align-items:center;margin-top:10px}.replayrow input{width:100px}.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}.stack{margin-top:12px}.hidden{display:none!important}
@@ -368,10 +368,27 @@
 #history266 .hc266{display:grid;text-align:left;gap:3px;width:100%;background:#0c1522;color:#dbe7f4;font-weight:400;border:1px solid #354762;padding:12px;margin:0 0 8px;border-radius:12px;overflow-wrap:anywhere}
 .hc266 b{color:#78e4c1}
 @media(max-height:520px){#history266[open]{display:block}#histList{max-height:48vh}}
+</style><style>
+#pw267{background:#0e1927;border:1px solid #30495b;border-radius:12px;margin:9px 0;padding:11px;color:#dfeaf5;font-size:13px;line-height:1.45;font-variant-numeric:tabular-nums}
+#pw267 .pwRow{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:4px 0}
+#pw267 .pwRow>:last-child{text-align:right;max-width:65%}
+#pw267 small,#pw267 p{color:#adbed2;font-size:12px}
+#pw267 #pwBias{font-size:19px}
+#pwUp{color:#70dfbf}#pwDown{color:#ff969e}
+.pwMeter{height:7px;background:#ef838d;overflow:hidden;border-radius:5px;margin:4px 0}
+#pwFill{height:100%;background:#68d7b6}
+#pwOutlook{margin-top:7px}
+.pwZones{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:7px 0}
+.pwZones div{background:#192738;border-radius:7px;padding:7px;font-size:11px;color:#b9ccde}
+.pwZones b{display:block;color:#eef6ff;font-size:12px;overflow-wrap:anywhere}
+#pwInvalid{font-size:12px;color:#ffda99;margin-bottom:7px}
+#pw267 details{border-top:1px solid #29394c}
+#pw267 summary{padding:8px 0;min-height:44px;font-size:13px;gap:6px;flex-wrap:wrap}
+#pwList,#pwSplit{white-space:pre-line}#pwList{max-height:200px;overflow:auto;font-size:12px}
 </style></head>
 <body>
 <main class="shell" id="fastTop">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><button type="button" aria-controls="deep" id="auditJump" style="display:block;background:transparent;border:0;color:#79e4cf;font-size:12px;padding:5px 0;min-height:30px;text-align:left;font-weight:650">V2.6.6 · Signal Audit ↗</button></div></div><div id="quickControls"><button id="fastSettings" type="button">Settings</button></div></header>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><button type="button" aria-controls="deep" id="auditJump" style="display:block;background:transparent;border:0;color:#79e4cf;font-size:12px;padding:5px 0;min-height:30px;text-align:left;font-weight:650">V2.6.7 · Signal Audit ↗</button></div></div><div id="quickControls"><button id="fastSettings" type="button">Settings</button></div></header>
 <section class="panel market" aria-label="Market controls">
 <div class="marketrow"><div class="symbol" id="marketName">XAU/USD<small id="provider">Biquote · closed M5</small></div><div><div class="price" id="price">—</div><div class="label" style="text-align:right" id="priceTime">Last completed candle</div></div></div>
 <p id="liveQuote" class="note" style="margin:6px 0 8px">Live quote: awaiting provider.</p><div class="market-actions"><select id="symbol" aria-label="Market"><option>XAU/USD</option><option>BTC/USD</option></select><button class="primary" id="start">Start</button><button class="secondary" id="stop">Stop</button></div>
@@ -393,7 +410,30 @@
 <div id="vPrice">No validated setup</div>
 <div class="vLevels"><div>Locked trigger<b id="vTrigger">—</b></div><div>Invalidation<b id="vInvalid">—</b></div></div>
 <p id="vGuard">Wait for an eligible route.</p></div>
-<div id="vConflict"></div>
+<div id="vConflict"></div><section id="pw267" aria-label="Predictive watch">
+<div class="pwRow"><b>Predictive Watch</b><small id="pwTag">Awaiting M5</small></div>
+<div id="pwBody" hidden>
+<div class="pwRow"><strong id="pwBias"></strong><small id="pwWhen"></small></div>
+<div class="pwRow"><b id="pwUp"></b><b id="pwDown"></b></div>
+<div class="pwMeter"><div id="pwFill"></div></div>
+<small>Pressure score only · No entry confirmation</small>
+<div id="pwOutlook"></div>
+<div class="pwZones"><div>Support · BUY watch<b id="pwSupport"></b></div><div>Resistance · SELL watch<b id="pwResistance"></b></div></div>
+<div id="pwInvalid"></div>
+<details><summary>Pressure &amp; reversal checks</summary>
+<div class="pwRow">M5 sweep<b id="pwSweep"></b></div>
+<div class="pwRow">Momentum<b id="pwAccel"></b></div>
+<div class="pwRow">Reversal risk<b id="pwRisk"></b></div>
+<div class="pwRow">J · Price action<b id="pwFlow"></b></div>
+<p>J flags price patterns. Candle data cannot identify institutions. Momentum compares the latest two 15-minute price changes in units of prior M5 ATR20.</p>
+<p>The bull score starts at 50. Six candle bodies contribute up to ±20, the latest 15-minute move ±15, position in the prior 12-bar range ±10 and a sweep ±5. Bear is the remainder. Scores of 60 or more give a directional bias. These scores do not estimate win probability.</p>
+<p>Zone edges use the prior 12 M5 highs and lows, extending inward by the smaller of ¼ ATR or ¼ range. Each fresh close replaces the outlook. The invalidation level is one prior ATR against the forecast.</p>
+</details>
+<details><summary>30-min replay <span id="pwRate"></span></summary>
+<p id="pwSplit"></p><p>Uses up to 600 loaded M5 candles. At :00 and :30, a match requires a move in the predicted direction after six bars without an intervening close at or beyond the invalidation level. Excludes neutral, incomplete and gapped windows. No orders or trading costs.</p>
+<div id="pwList"></div></details>
+</div></section>
+
 <div class="sessionCountdown" id="sessionCountdown" data-window="wait" aria-label="Configured session countdown">
  <div><div class="label">Trading window countdown</div><div class="clockTitle" id="sessionCountLabel">Checking time…</div></div>
  <strong class="clockValue" id="sessionCountValue">—</strong>
@@ -801,7 +841,7 @@ Sweep and M5 distance need verified daily data.</div><p id="hTime"></p><div id="
 <p><b>V2.0.5 experimental multi-route:</b> A retains the original BBMA setup logic with the new D1 direction. B requires a completed M15/M30 breakout of the prior 8-candle range (compact range or smaller bodies versus older candles), then a later M5 zone retest/rejection. C uses the current H1 open, a one-M5-ATR band on the preferred side, completed same-hour M15 direction and M5 rejection. Both require H4/H1 completed 4-candle directional structure, exact local coverage and the current D1 open bias. Both apply ATR distance/false-break guards even in Classic mode. D detects a closed H4 star proxy or M15 sweep/reclaim; FVG and last opposing candle body (OB proxy) are diagnostic references only. These measurable proxies are not validated predictive patterns. No volume feed or institutional-order claims. Multi-mode prioritizes A then B then C, preserves a locked route, deduplicates B/C episodes and waits 15 minutes after a confirmation before any new route. No automatic orders. Original-only mode restores original A rule behavior.</p><p>Current D1 opening price sets direction (V2.2.0); previous W1 is historical reference only. D1/H12/H8/H4 previous candle body or tail zones: at least two touches and H4 BBMA overlap. H1 narrows the area; M15 reversal and M5 momentum, reversal or base retest provide conditional timing. NY weekday window: 10:30–16:00 by default; broader optional modes are available in Intel settings.</p><p>BB20 (2 deviations), LWMA5/10, EMA50+5 and EMA200 (when available). M5 classic strong-body threshold ≥2× preceding 20-candle mean (Adaptive can change it); sudden volatility ≥3×. Pattern labels are simplified candidates. V1.8 adds M5 market-phase, compression, adaptive threshold and directional false-breakout analysis, plus a frozen ATR extension guard. Quality is a diagnostic count, not a probability.</p><p>Full H1/M15/M5 readiness locks the M5 high (buy) or low (sell). A later completed M5 must close beyond it within three consecutive candles in Classic/Strict, or six in Balanced, while direction, structure, M15 readiness, session and data remain valid. Invalidation or missed candles cancels the setup. Replay has no live alert.</p><p>V2.0.4 shows a local-clock countdown to the configured NY session open or close in MYT, including DST and weekends. The timer is display-only and never approves an entry or bypasses a data/session gate.</p><p>V2.0.3 adds separate multi-timeframe monitoring (MN1 through M1), advisory early-watch sensitivity, range and candle diagnostics. The original M5 setup, source gates, and session remain unchanged. New modes do not change original confirmations. Insufficient data stays unavailable.</p><p>V2.0.2 adds H1 to Dynamic tail detection, including previous and current candle comparison and live preview from the same provider. H1 tail monitoring does not change the entry checklist or strategy.</p><p>V2.0.1 automatically validates the previous provider W1 and renews the reference at the Sunday boundary. In automatic mode older matching-calendar MT5 references expire without blocking new signals. Optional current HFM comparison and strict mode remain available. Since V2.2.0, a previous W1 source or manual conflict blocks only in optional strict mode. No HFM feed is connected; no prices are substituted.</p><p>V1.9.9 compares W1 and current H84 OHLC at the same timestamp before they share a display snapshot and chart scale. After hour 84 H84 is fixed, and differences are expected. Any display conflict is reported, not overwritten, without changing signal rules.</p><p>V1.9.7 counts W1 from Sunday 00:00 through Saturday in the selected candle clock. W0.5 is only the first 84 elapsed hours of that W1; the candle does not restart midweek. Three consecutive weekly first-H84 candles are compared for structure. After the lock, newer candles are monitored against the fixed range. Live previews do not change confirmation rules.</p><p>V1.9.4 Dynamic tail detection compares each prior high/low and body edge with the observed developing candle. It uses the same candle boundaries and source as the existing popup. Tail/recovery states are advisory only and do not enter historical signal comparisons or alter the original rules.</p><p>Unvalidated rule-based signals, not profit probabilities. No automatic orders or guaranteed fills. Illustrative SL/TP omit spread and slippage.</p></div></details>
 </div>
 </details>
-<a href="#fastTop" id="fastReturn">↑ Back to decision</a><footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.6.6 · Signal Audit</footer>
+<a href="#fastTop" id="fastReturn">↑ Back to decision</a><footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.6.7 · Signal Audit</footer>
 </main>
 <div id="frameOverlay" class="frameOverlay hidden">
 <section id="frameViewer" class="frameViewer" role="dialog" aria-modal="true" aria-labelledby="viewerHeading">
@@ -5650,6 +5690,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
   const conflict=p?.dir*f?.dir<0;
   const state=(conflict?'Mixed pressure · ':'')+(events.map(label).join(' / ')||
     (!live&&liveMode?'Stopped':!s?'Waiting for fresh M5':!p?'History incomplete':'No new pattern'));
+  try{pwPaint(s)}catch(e){$('pwBody').hidden=true;put('pwTag','Check history');console.warn(e)}
   const mixEvents=mixPaint(s);
   try{window.viewSession265?.(s)}catch(e){console.warn(e)}
   const currentKey=events.concat(mixEvents).map(b=>label(b)+b.stamp).join('|');
@@ -5749,6 +5790,78 @@ showPrice=function(a){volPrice(a);volDisplay()};
   return {...combineSignals(seq),five,quarter,JH5:five.side,JH15:quarter.side}
  };
  const mixLabels={JD:'J + D',JH:'J + H1',JD5:'J + D + M5',JH5:'J + H1 + M5',JH15:'J + H1 + M15'};
+ // Read-only M5 research. Every input ends at or before the displayed close.
+ const pwStep=300000;
+ function pwPoint(a,end){
+  const b=a.slice(-22);
+  if(b.length!==22||!hValid(b,end,pwStep))return null;
+  const atr=routeAtr(b);if(!(atr>0&&Number.isFinite(atr)))return null;
+  const x=b.at(-1),p=b.at(-2),prior=b.slice(-13,-1);
+  const hi=Math.max(...prior.map(v=>v.h)),lo=Math.min(...prior.map(v=>v.l));
+  if(!(hi>lo))return null;
+  const lower=x.l<lo&&x.c>lo,upper=x.h>hi&&x.c<hi;
+  const highFail=p.c>Math.max(...b.slice(-14,-2).map(v=>v.h))&&x.c<=Math.max(...b.slice(-14,-2).map(v=>v.h));
+  const lowFail=p.c<Math.min(...b.slice(-14,-2).map(v=>v.l))&&x.c>=Math.min(...b.slice(-14,-2).map(v=>v.l));
+  const clamp=v=>Math.max(-1,Math.min(1,v));
+  const bodies=b.slice(-6).reduce((s,v)=>s+(v.c-v.o),0)/(3*atr);
+  const jump=x.c-b.at(-4).c,prev=b.at(-4).c-b.at(-7).c,acc=(jump-prev)/atr;
+  const pos=2*(x.c-lo)/(hi-lo)-1;
+  const score=Math.round(50+20*clamp(bodies)+15*clamp(jump/(2*atr))+10*clamp(pos)+5*(+lower-+upper));
+  const dir=score>=60?1:score<=40?-1:0;
+  const width=Math.min(atr*.25,(hi-lo)/4);
+  const limit=dir?x.c-dir*atr:null;
+  const reversal=highFail||lowFail?'Failed '+(highFail?'upside':'downside')+' break':lower&&upper?'Both extremes rejected':upper?'High rejected':lower?'Low rejected':dir&&dir*acc<-.75?'Momentum fading':'No warning';
+  const pace=Math.abs(jump)<.15*atr?'Flat':(jump>0?'Up':'Down')+(Math.abs(jump)>Math.abs(prev)&&jump*prev>=0?' · accelerating':jump*prev<0?' · direction changed':' · slowing');
+  return {t:end,c:x.c,hi,lo,width,dir,score,atr,limit,acc,pace,reversal,lower,upper};
+ }
+ function pwStudy(a,end){
+  const b=a.slice(-600),now=pwPoint(b,end);
+  if(!now)return null;
+  const tests=[];
+  for(let i=21;i+6<b.length;i++){
+   const t=b[i].t+pwStep;if(t%(6*pwStep)||t+6*pwStep>end)continue;
+   const f=b.slice(i+1,i+7);if(!hValid(f,t+6*pwStep,pwStep))continue;
+   const q=pwPoint(b.slice(i-21,i+1),t);if(!q?.dir)continue;
+   const invalid=f.some(v=>q.dir*(v.c-q.limit)<=0);
+   const close=f[5].c;
+   tests.push({...q,close,invalid,hit:!invalid&&q.dir*(close-q.c)>0})
+  }
+  return {now,tests}
+ }
+ const pwWord=d=>d>0?'Bullish':d<0?'Bearish':'Neutral';
+ const pwStats=rows=>{
+  const hits=rows.filter(v=>v.hit).length;
+  return rows.length?hits+'/'+rows.length+' · '+(100*hits/rows.length).toFixed(1)+'%':'No completed tests'
+ };
+ let pwLast;
+ function pwPaint(s){
+  const valid=s&&s.watchLive===liveMode&&s.watchClock===clockMode&&!s.block;
+  const pack=valid?s.watch:null;
+  const why=!s?'Waiting for fresh M5':s.block?'Source check blocked':!valid?'Waiting for fresh scan':'Need 22 continuous closed M5 bars and a price range';
+  const key=pack||why;
+  if(key===pwLast)return;pwLast=key;
+  $('pwBody').hidden=!pack;
+  put('pwTag',pack?(liveMode?'Paper':'Replay')+' · 30 min':why);
+  if(!pack){put('pwList','');return}
+  const {now:q,tests}=pack;
+  const up=q.score,down=100-up;
+  put('pwBias',pwWord(q.dir));$('pwBias').style.color=q.dir>0?'#75e0c1':q.dir<0?'#ff98a0':'#ffd17d';
+  put('pwWhen',sym()+' · '+mytime(q.t));
+  put('pwUp','Bull '+up+'/100');put('pwDown','Bear '+down+'/100');
+  $('pwFill').style.width=up+'%';
+  const zone=(a,b)=>fmt(a)+' – '+fmt(b);
+  put('pwSupport',q.c<q.lo?'Broken below '+fmt(q.lo):zone(q.lo,q.lo+q.width));
+  put('pwResistance',q.c>q.hi?'Broken above '+fmt(q.hi):zone(q.hi-q.width,q.hi));
+  put('pwOutlook',!q.dir?'Mixed pressure. Watch the range edges.':q.dir>0?(q.c>q.hi?'Above resistance. Watch for a retest.':'Upward pressure toward resistance.'):(q.c<q.lo?'Below support. Watch for a retest.':'Downward pressure toward support.'));
+  put('pwInvalid',q.dir?'Invalid if M5 closes '+(q.dir>0?'at or below ':'at or above ')+fmt(q.limit)+' by '+mytime(q.t+6*pwStep):'No directional prediction.');
+  put('pwSweep',q.lower&&q.upper?'Both sides':q.lower?'Low reclaimed':q.upper?'High rejected':'None');
+  put('pwAccel',q.pace+' · Δ '+(q.acc>0?'+':'')+q.acc.toFixed(2)+' ATR');
+  put('pwRisk',q.reversal);
+  put('pwFlow',s.p?s.p.title||'No J pattern':'M15 history unavailable');
+  put('pwRate',pwStats(tests));
+  put('pwSplit','Bullish '+pwStats(tests.filter(v=>v.dir>0))+'\nBearish '+pwStats(tests.filter(v=>v.dir<0))+'\n'+(tests.length<30?'Small sample. ':'')+'Historical price direction only.');
+  put('pwList',tests.slice().reverse().map(v=>mytime(v.t)+' · '+pwWord(v.dir)+' · '+(v.invalid?'Invalidated':v.hit?'Matched':'Miss')+'\n'+fmt(v.c)+' → '+fmt(v.close)+' · Limit '+fmt(v.limit)).join('\n\n')||'No completed directional windows yet.')
+ }
  function mixPaint(s){
   const v=s?.mix,allowed=!!v&&!s.block;
   const side=d=>d>0?'BUY':d<0?'SELL':'WAIT',prefix=liveMode?'Paper':'Replay';
@@ -5786,7 +5899,8 @@ showPrice=function(a){volPrice(a);volDisplay()};
     ctx+=line(k+' prior low / high',b?n(b.l)+' / '+n(b.h):'Unavailable')
    }
    const p=window.dpPrice(a,m);
-   snapshot={market:sym(),gen:generation,end,ctx,p,block,mix:window.jMix(a),recent:a.slice(-9)};
+   snapshot={market:sym(),gen:generation,end,ctx,p,block,mix:window.jMix(a),recent:a.slice(-9),watchLive:liveMode,watchClock:clockMode};
+   if(!block)try{snapshot.watch=pwStudy(a,end)}catch(e){console.warn(e)}
    if(liveMode&&running){journal(a);try{window.track265?.(snapshot,a,Date.now())}catch(e){console.warn(e);put('fwdInfo','Journal unavailable')}}
   }
   lastDraw='';draw()
