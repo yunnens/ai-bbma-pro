@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101722">
-<title>AI BBMA PRO V2.6.2 · M5 Recovery</title>
+<title>AI BBMA PRO V2.6.2 · Signal audit</title>
 <style>
 :root{color-scheme:dark;--bg:#0b111a;--panel:#131d2a;--line:#273548;--text:#eaf1fa;--muted:#99adc3;--mint:#55d6b7;--red:#ff8990;--amber:#f5c66f;--blue:#81acff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{color:var(--mint)}.shell{max-width:1080px;margin:auto;padding:20px 15px max(28px,env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;height:40px;width:40px;border-radius:11px;background:#123a38;color:var(--mint);font-weight:900;font-size:15px;border:1px solid #28625a}.title{font-size:19px;font-weight:750;letter-spacing:-.5px;line-height:1.15}.sub{font-size:11px;color:var(--muted);margin-top:4px}.version{font-size:11px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--muted);white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;overflow:hidden}.market{padding:14px}.marketrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.symbol{font-size:16px;font-weight:750}.symbol small{display:block;color:var(--muted);font-size:11px;font-weight:500}.price{font-size:29px;font-weight:750;letter-spacing:-.9px;line-height:1.15;text-align:right}.label{font-size:11px;color:var(--muted);font-weight:600}.market-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:14px 0 10px}button,select,input[type=number],input[type=file]{border:1px solid #3a4b60;background:#1b293b;color:var(--text);border-radius:8px;padding:10px;min-height:42px;max-width:100%}button.primary{background:var(--mint);color:#092b26;font-weight:750;border-color:var(--mint)}button.secondary{color:var(--muted);font-weight:650}.statusline{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.dot{width:8px;height:8px;background:var(--amber);border-radius:50%;flex:none;margin-top:5px}.dot.green{background:var(--mint)}.dot.red{background:var(--red)}.dot.gray{background:#728398}.grid{display:grid;gap:12px;grid-template-columns:1fr}.grid .panel{margin:0}.hero{position:relative;border-top:3px solid var(--amber)}.hero[data-tone=green]{border-top-color:var(--mint)}.hero[data-tone=red]{border-top-color:var(--red)}.herohead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#233043;color:var(--muted);white-space:nowrap}.pill.green{color:var(--mint);background:#133b36}.pill.red{color:var(--red);background:#3e252f}.pill.amber{color:var(--amber);background:#383020}.decision{font-size:24px;line-height:1.15;letter-spacing:-.6px;margin:10px 0 8px;font-weight:800;color:var(--amber);overflow-wrap:anywhere}.green{color:var(--mint)}.red{color:var(--red)}.amber{color:var(--amber)}.reason{font-size:13px;color:#c6d2e0;min-height:18px;margin:0 0 14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric{border:1px solid var(--line);border-radius:9px;background:#101927;padding:9px 8px;min-width:0}.metric .value{font-weight:750;font-size:15px;margin-top:4px;overflow-wrap:anywhere}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}.sectionhead h2{font-size:15px;letter-spacing:-.2px;margin:0}.sectionhead .muted{font-size:11px;color:var(--muted)}.planzone{border-radius:10px;background:#101927;border:1px solid var(--line);padding:12px;margin-bottom:10px}.zoneval{font-size:20px;letter-spacing:-.4px;font-weight:750;margin:3px 0 0;overflow-wrap:anywhere}.planwatch{font-size:12px;color:var(--muted);margin-top:6px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.level strong{display:block;font-size:17px;letter-spacing:-.25px;margin-top:3px;overflow-wrap:anywhere}.level.entry{border-color:#3b806f;background:#142d2b}.note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.5}.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.checks li{display:flex;align-items:center;gap:7px;font-size:12px;border-bottom:1px solid #233143;padding:7px 0;min-width:0;color:#d7e2ed}.ico{width:17px;height:17px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:800;background:#343027;color:var(--amber)}.ico.ok{background:#153b35;color:var(--mint)}.progress{height:5px;overflow:hidden;border-radius:5px;background:#29384a;margin-bottom:10px}.progress span{display:block;height:100%;background:var(--mint);width:0;transition:width .25s}.table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.table th{font-size:10px;color:var(--muted);font-weight:650;text-align:left;padding:8px 3px;line-height:1.3}.table td{padding:10px 3px;border-top:1px solid var(--line);white-space:nowrap;letter-spacing:-.2px}.table th:nth-child(1){width:13%}.table th:nth-child(2){width:18%}.table th:nth-child(3),.table th:nth-child(4){width:24%}.table th:nth-child(5){width:21%;text-align:right}.table td:last-child{text-align:right}.tag{font-size:10px;font-weight:750;display:inline-block;padding:3px 6px;border-radius:5px;color:var(--muted);background:#243143}.tag.yes{color:var(--mint);background:#173935}.tag.no{color:var(--amber);background:#383020}.chartwrap{height:120px;border-radius:9px;background:#101927;overflow:hidden;position:relative}.chartwrap canvas{width:100%;height:100%;display:block}.emptychart{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;pointer-events:none}.volstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.volstats>div{background:#101927;border-radius:8px;padding:9px}.volstats strong{display:block;font-size:17px;margin-top:3px}details.panel{padding:0}details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;cursor:pointer;font-size:14px;font-weight:700}details summary::-webkit-details-marker{display:none}details summary::after{content:'+';font-size:19px;color:var(--muted);line-height:1}details[open] summary::after{content:'−'}details[open] summary{border-bottom:1px solid var(--line)}.detailbody{padding:14px 16px}.detailbody p{margin:0 0 10px;font-size:12px;color:#bdcbd9}.detailbody table{border-collapse:collapse;width:100%;font-size:11px}.detailbody td,.detailbody th{text-align:left;border-bottom:1px solid var(--line);padding:8px 2px;overflow-wrap:anywhere}.detailbody th{color:var(--muted)}.replayrow{display:flex;gap:8px;align-items:center;margin-top:10px}.replayrow input{width:100px}.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}.stack{margin-top:12px}.hidden{display:none!important}
@@ -315,10 +315,20 @@
 .rxCard{background:#0b1421;padding:14px;border:1px solid #33465c;border-radius:12px;margin-bottom:12px}
 #rxResult{display:block;font-size:19px;line-height:1.3;margin:9px 0}
 #rxCoverage{font-size:14px;color:#8be1ce}
+</style><style>
+#deep .inner{font-size:14px;line-height:1.55;color:#c2d2e6}
+#deep p,.dpList{white-space:pre-line;overflow-wrap:anywhere}
+#deep .herohead{display:grid;grid-template-columns:1fr 1fr}
+#deep input,#deep select,#deep button{width:100%;min-height:44px;font-size:16px}
+#deep button{color:#092325;background:#71dbbf}
+#deep summary{line-height:1.45}
+#deep .dpList{overflow:auto;max-height:320px;font-size:13px;padding:10px;background:#0c1420}
+#dpBadge:not([hidden]){color:#bcd9ff;background:#122942;border-radius:8px;padding:7px 10px;margin:8px 0;font-size:13px}
+#dpBig{font-size:19px;color:#ffe1a5}
 </style></head>
 <body>
 <main class="shell" id="fastTop">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><div class="sub">Structure &amp; volatility · multi-route</div></div></div><div id="quickControls"><button id="fastSettings" type="button">Settings</button></div></header>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><button type="button" aria-controls="deep" id="auditJump" style="display:block;background:transparent;border:0;color:#79e4cf;font-size:12px;padding:5px 0;min-height:30px;text-align:left;font-weight:650">V2.6.2 · Signal Audit ↗</button></div></div><div id="quickControls"><button id="fastSettings" type="button">Settings</button></div></header>
 <section class="panel market" aria-label="Market controls">
 <div class="marketrow"><div class="symbol" id="marketName">XAU/USD<small id="provider">Biquote · closed M5</small></div><div><div class="price" id="price">—</div><div class="label" style="text-align:right" id="priceTime">Last completed candle</div></div></div>
 <p id="liveQuote" class="note" style="margin:6px 0 8px">Live quote: awaiting provider.</p><div class="market-actions"><select id="symbol" aria-label="Market"><option>XAU/USD</option><option>BTC/USD</option></select><button class="primary" id="start">Start</button><button class="secondary" id="stop">Stop</button></div>
@@ -333,7 +343,7 @@
 <div id="triHead" class="triCols"></div><div id="triBig"></div><div id="triNumbers" class="triCols"></div>
 <p id="triNote"></p><small>Shared price scale · Start times in MYT. Today and this week are developing. The entry decision uses closed candles.</small></div>
 
-<div id="vBias">Waiting for a verified daily open</div>
+<div id="dpBadge" hidden></div><div id="vBias">Waiting for a verified daily open</div>
 <p id="vReason">Checking the latest closed M5 candle.</p>
 <div class="vZone"><div class="vhead"><span id="vLabel">Entry zone</span><b id="vCheck">WITHHELD</b></div>
 <strong id="vRange">—</strong><div id="vBar" hidden><i id="vPoint"></i></div>
@@ -363,6 +373,31 @@
 <p id="rxFetch"></p>
 <p>Four complete H1 bars set direction from the first to last close with at least two moves that way. A directional M15 close beyond the prior close arms the watch. One of the next three M5 closes must break the M15 extreme within your ATR distance limit. An opposite extreme touch, gap, day change or lost H1 direction cancels it.</p>
 <p>Uses closed bars from the selected provider. No D1 requirement for this study. Keep Safari active for current updates. Reopening replays available candles separately under Daily M5 audit. Replay cannot restore historical broker checks, fills or missing bars.</p>
+</details></div></details>
+<details class="panel fastFold" id="deep">
+<summary><span>Signal performance audit<small id="dpMini">Check missed moves and timing</small></span><span class="quick">A–J</span></summary>
+<div class="inner">
+<div class="label">Recorded by this browser · today MYT</div>
+<p id="dpActual"></p><p id="dpSource" class="note"></p>
+<div class="herohead"><label>Closed M5 bars<select id="dpSpan"><option>288</option><option>576</option><option>1440</option><option>3000</option></select></label>
+<label>Round trip, bps<input id="dpCost" type="number" inputmode="decimal" min="0" max="500" step=".1" value="0"></label></div>
+<p class="note">Enter total spread, fees and slippage in basis points. 10 bps = 0.10%. Zero shows gross results.</p>
+<button type="button" id="dpGo">Run audit</button>
+<p id="dpMsg" role="status">Uses available provider history or your M5 replay up to the slider.</p>
+<div id="dpBody" hidden>
+<div class="rxCard"><div class="label">30-minute moves · at least 2 ATR</div><strong id="dpBig"></strong><p id="dpMoves"></p></div>
+<details open><summary>What blocked the setup?</summary><p id="dpBlock"></p></details>
+<details><summary>Missed moves &amp; timing</summary><div class="dpList" id="dpList"></div></details>
+<details open><summary>Signals &amp; filter comparison</summary><p class="note">Tap a row for outcomes. Independent tests can overlap each other.</p><div id="dpStats"></div></details>
+<details><summary>Every M5 decision</summary><div class="dpList" id="dpLog"></div></details>
+<button id="dpSave" type="button">Save analysis CSV</button>
+</div>
+<details><summary>How to read the audit</summary>
+<p>Live counts come only from this browser. A confirmed M5 can still wait for a quote, retest or conflict check. Zone seen means at least one observed BUY or SELL in the main card. Earlier records can lack this detail.</p>
+<p>Replay uses current settings, complete time windows and exact daily openings. It cannot reconstruct broker checks, verified closures, quote changes, execution or every live alert. A gap clears pending setups. Warm-up bars are excluded from scoring. Missing history can limit A, H and I.</p>
+<p>Moves start at an M5 close and end six bars later. The first qualifying window is kept and overlapping windows skipped. Timing compares the selected route simulation at the start and the next five closes. Signals already issued before the start are excluded. A miss requires at least one in-session close with D1 direction, ATR and history for an enabled route, and no same-direction confirmation. A setup may still fail other checks. Future prices classify results only.</p>
+<p>For each series, one position at a time from the following M5 open to the sixth close, one unit, minus the entered cost. No stop or target in this comparison. A nonpositive result is a failed follow-through. Profit factor divides gains by absolute losses. Drawdown uses cumulative closed USD per unit. Missing exits are unresolved. A small sample is inconclusive.</p>
+<p>A/B/C/E run separately with the selected strictness and their own cooldown. D uses fresh H4 stars and M15 sweeps. F/G use eligible matches. H uses daily recovery. I uses new 80+ patterns. J uses directional price events only. No historical trade pressure is inferred. Research rows never authorize an order.</p>
 </details></div></details>
 <div class="fastLabel">Candle alerts</div>
 <div class="fastAlerts"><details class="panel fastFold" id="jWatch">
@@ -683,7 +718,7 @@ Sweep and M5 distance need verified daily data.</div><p id="hTime"></p><div id="
 <p><b>V2.0.5 experimental multi-route:</b> A retains the original BBMA setup logic with the new D1 direction. B requires a completed M15/M30 breakout of the prior 8-candle range (compact range or smaller bodies versus older candles), then a later M5 zone retest/rejection. C uses the current H1 open, a one-M5-ATR band on the preferred side, completed same-hour M15 direction and M5 rejection. Both require H4/H1 completed 4-candle directional structure, exact local coverage and the current D1 open bias. Both apply ATR distance/false-break guards even in Classic mode. D detects a closed H4 star proxy or M15 sweep/reclaim; FVG and last opposing candle body (OB proxy) are diagnostic references only. These measurable proxies are not validated predictive patterns. No volume feed or institutional-order claims. Multi-mode prioritizes A then B then C, preserves a locked route, deduplicates B/C episodes and waits 15 minutes after a confirmation before any new route. No automatic orders. Original-only mode restores original A rule behavior.</p><p>Current D1 opening price sets direction (V2.2.0); previous W1 is historical reference only. D1/H12/H8/H4 previous candle body or tail zones: at least two touches and H4 BBMA overlap. H1 narrows the area; M15 reversal and M5 momentum, reversal or base retest provide conditional timing. NY weekday window: 10:30–16:00 by default; broader optional modes are available in Intel settings.</p><p>BB20 (2 deviations), LWMA5/10, EMA50+5 and EMA200 (when available). M5 classic strong-body threshold ≥2× preceding 20-candle mean (Adaptive can change it); sudden volatility ≥3×. Pattern labels are simplified candidates. V1.8 adds M5 market-phase, compression, adaptive threshold and directional false-breakout analysis, plus a frozen ATR extension guard. Quality is a diagnostic count, not a probability.</p><p>Full H1/M15/M5 readiness locks the M5 high (buy) or low (sell). A later completed M5 must close beyond it within three consecutive candles in Classic/Strict, or six in Balanced, while direction, structure, M15 readiness, session and data remain valid. Invalidation or missed candles cancels the setup. Replay has no live alert.</p><p>V2.0.4 shows a local-clock countdown to the configured NY session open or close in MYT, including DST and weekends. The timer is display-only and never approves an entry or bypasses a data/session gate.</p><p>V2.0.3 adds separate multi-timeframe monitoring (MN1 through M1), advisory early-watch sensitivity, range and candle diagnostics. The original M5 setup, source gates, and session remain unchanged. New modes do not change original confirmations. Insufficient data stays unavailable.</p><p>V2.0.2 adds H1 to Dynamic tail detection, including previous and current candle comparison and live preview from the same provider. H1 tail monitoring does not change the entry checklist or strategy.</p><p>V2.0.1 automatically validates the previous provider W1 and renews the reference at the Sunday boundary. In automatic mode older matching-calendar MT5 references expire without blocking new signals. Optional current HFM comparison and strict mode remain available. Since V2.2.0, a previous W1 source or manual conflict blocks only in optional strict mode. No HFM feed is connected; no prices are substituted.</p><p>V1.9.9 compares W1 and current H84 OHLC at the same timestamp before they share a display snapshot and chart scale. After hour 84 H84 is fixed, and differences are expected. Any display conflict is reported, not overwritten, without changing signal rules.</p><p>V1.9.7 counts W1 from Sunday 00:00 through Saturday in the selected candle clock. W0.5 is only the first 84 elapsed hours of that W1; the candle does not restart midweek. Three consecutive weekly first-H84 candles are compared for structure. After the lock, newer candles are monitored against the fixed range. Live previews do not change confirmation rules.</p><p>V1.9.4 Dynamic tail detection compares each prior high/low and body edge with the observed developing candle. It uses the same candle boundaries and source as the existing popup. Tail/recovery states are advisory only and do not enter historical signal comparisons or alter the original rules.</p><p>Unvalidated rule-based signals, not profit probabilities. No automatic orders or guaranteed fills. Illustrative SL/TP omit spread and slippage.</p></div></details>
 </div>
 </details>
-<a href="#fastTop" id="fastReturn">↑ Back to decision</a><footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.6.2 · Flow Watch J</footer>
+<a href="#fastTop" id="fastReturn">↑ Back to decision</a><footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.6.2 · Signal Audit</footer>
 </main>
 <div id="frameOverlay" class="frameOverlay hidden">
 <section id="frameViewer" class="frameViewer" role="dialog" aria-modal="true" aria-labelledby="viewerHeading">
@@ -4227,6 +4262,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
  }
  let threeOn=true;
  try{threeOn=localStorage.getItem('bbma-three-on')!=='0'}catch{}
+ window.dpPattern=assess;
  function three(k,s,a){
   const bars=a.slice(-3),t=mtfPeriod(s.end,k);
   if(bars.length!==3||bars.some((b,i)=>!validBrokerBar(b)||b.open||mtfEnd(b.t,k)!==(bars[i+1]?.t??t)))return null;
@@ -4764,11 +4800,231 @@ showPrice=function(a){volPrice(a);volDisplay()};
  const reset0=resetAnalysis;
  resetAnalysis=function(...args){try{resetRx()}catch{}return reset0(...args)};
  setInterval(()=>{if(latest&&(latest.t+B<=Date.now()||!running||latest.gen!==generation))displayRx()},3000);
+ let ticket=0,exportText='',finished='',busy=false;
+ const stamp=t=>new Date(t+offset).toISOString().slice(0,16).replace('T',' ');
+ const signature=()=>[market(),scope(),generation,liveMode,liveMode?'':$('idx').value,$('dpCost').value,$('dpSpan').value].join('|');
+ function invalidate(){
+  ticket++;busy=false;finished='';exportText='';$('dpBody').hidden=true;
+  put('dpGo','Run audit');put('dpMsg','Run again for the selected market and settings.');
+ }
+ function actual(){
+  const rows=get(market()).filter(r=>r.t>=day(Date.now())&&r.t<=Date.now()),sig=rows.filter(x=>x.o.side);
+  const got=sig.filter(x=>x.o.inZone).length,untracked=sig.filter(x=>!x.o.check).length;
+  const latestSource=rows.at(-1)?.o.source;
+  put('dpSource',latestSource?'Last W1 source check · '+latestSource:'No recorded W1 comparison yet.');
+  put('dpActual',rows.length+' observed closes · '+sig.length+' M5 confirmations\n'+got+' zone seen · '+(sig.length-got-untracked)+' zone unseen · '+untracked+' unknown'+(sig.length?'\n'+sig.slice(-3).map(x=>time(x.t)+' '+x.o.route+' '+(x.o.side>0?'BUY':'SELL')+' · '+(x.o.check||'no quote log')+(x.o.delay!=null?' · '+x.o.delay+' min from setup':'')).join('\n'):''));
+  put('dpMini',rows.length+' observed · '+sig.length+' confirmed · '+got+' zone seen')
+ }
+ const oldRender=vRender;
+ vRender=function(v){
+  const ret=oldRender(v);
+  try{
+   const s=vSnapshot,ok=s?.live&&s.confirmed&&s.symbol===market()&&s.plan;
+   const text=ok?'M5 '+s.plan.routeId+' confirmed '+(s.plan.bias>0?'BUY':'SELL')+' · '+v.check:'';
+   $('dpBadge').hidden=!text;put('dpBadge',text);
+   if(ok){
+    const rows=get(s.symbol),row=rows.at(-1);
+    if(row?.t===s.end&&row.o.side===s.plan.bias&&row.id===scope()&&row.o.check!==v.check){
+     row.o.check=v.check;
+     if(v.check==='IN ZONE'&&v.ok)row.o.inZone=true;
+     if(!volatile&&!write(key(s.symbol),JSON.stringify(rows)))volatile=true;
+     actual()
+    }
+   }
+  }catch{}
+  return ret
+ };
+ function group(name){return {name,ready:0,events:[],unresolved:0,skip:0,wins:0,n:0,profit:0,loss:0,high:0,dd:0,free:0}}
+ function outcome(g,a,i,side,cost,delay){
+  const t=a[i].t+B,e={t,side,delay,state:'Unresolved'};g.events.push(e);
+  if(i<g.free){g.skip++;e.state='Overlap';return}
+  const future=a.slice(i+1,i+7);
+  if(future.length!==6||!hValid(future,t+6*B,B)){g.unresolved++;return}
+  const open=future[0].o,net=side*(future[5].c-open)-cost*open/10000;
+  g.free=i+6;g.n++;e.net=net;e.state=net>0?'Positive':'Nonpositive';
+  if(net>0){g.wins++;g.profit+=net}else g.loss-=net;
+  const total=g.profit-g.loss;g.high=Math.max(g.high,total);g.dd=Math.max(g.dd,g.high-total)
+ }
+ function advance(s,r,id,mode,x,t,sym){
+  let pool=r;
+  if(id!=='Mix'){
+   pool={...r,A:id==='A'?r.A:{...r.A,ready:false,allowed:false},B:id==='B'?r.B:[],C:id==='C'?r.C:[],E:id==='E'?r.E:{...r.E,ready:false,allowed:false}}
+  }
+  const pick=selectRoute(pool,s.pending,null,mode,s.mem);
+  const q={...pick,x,end:t,symbol:sym,mode:'replay'};
+  if(!q.ready)s.rearm=false;
+  let z=advancePending(s.pending,q);
+  if(z.kind==='none'&&q.routeId==='E'){const plan=cisdPlan(q);if(plan)z={kind:'confirmed',plan}}
+  s.pending=null;
+  if(z.kind==='confirmed'){
+   const p=z.plan;s.rearm=true;s.mem={at:t,episodes:[...s.mem.episodes.filter(e=>t-e.at<=72*B),...(p.episode?[routeEpisode(p)]:[])]};
+   return {side:p.bias,delay:(t-p.armedAt)/MIN,why:p.routeId+' confirmed '+(p.bias>0?'BUY':'SELL')}
+  }
+  if(z.kind==='cancel')return {why:'Cancelled · '+z.why};
+  if(z.kind==='pending')s.pending=z.plan;
+  else if(q.routeId!=='E'&&q.ready&&q.allowed&&!s.rearm)s.pending=armPlan(q);
+  return {why:s.pending?s.pending.routeId+' pending':s.rearm?'Waiting for new setup':null}
+ }
+ function describe(g){
+  const lat=g.events.filter(e=>Number.isFinite(e.delay));
+  return [g.ready+' eligible checks · '+g.events.length+' events',g.n+' measured · '+g.skip+' overlaps · '+g.unresolved+' unresolved',
+   g.n?g.wins+' positive · '+(g.n-g.wins)+' failed · '+fmt(100*g.wins/g.n)+'% positive':'No completed sample',
+   'Profit factor '+(g.loss?fmt(g.profit/g.loss):'—')+' · Net '+(g.n?fmt(g.profit-g.loss):'—')+' USD',
+   'Max drawdown '+(g.n?fmt(g.dd):'—')+' USD per unit',
+   lat.length?'Mean setup to confirmation '+fmt(lat.reduce((n,e)=>n+e.delay,0)/lat.length)+' min':'',g.n<30?'Small sample · interpret cautiously':''].filter(Boolean).join('\n')
+ }
+ function moves(a,rows){
+  const out=[];let next=0;
+  for(const r of rows){
+   const i=r.i;if(i<next||!(r.atr>0)||i+6>=a.length||a[i+6].t!==a[i].t+6*B)continue;
+   const change=(a[i+6].c-a[i].c)/r.atr;if(Math.abs(change)<2)continue;
+   const side=Math.sign(change),windowRows=rows.filter(v=>v.i>=i&&v.i<i+6),hit=windowRows.find(v=>v.side===side);
+   const eligible=windowRows.some(v=>v.eligible);
+   const category=hit?(hit.i===i?'At start':'Later'):!windowRows.some(v=>v.active)?'Outside session':!eligible?'History or direction blocked':'Missed';
+   const delay=hit?(hit.i-i)*5:null;
+   out.push({...r,change,delay,category});next=i+6
+  }
+  return out
+ }
+ function tally(blocks,k){blocks[k]=(blocks[k]||0)+1}
+ function showResult(a,rows,groups,blocks,sym,cost,obs,missing,feed){
+  const m=moves(a,rows),got=m.filter(x=>x.delay===0).length,late=m.filter(x=>x.delay>0).length;
+  const missed=m.filter(x=>x.category==='Missed').length,closed=m.filter(x=>x.category==='Outside session').length;
+  put('dpBig',m.length+' large moves · '+missed+' eligible misses');
+  put('dpMoves',got+' at start · '+late+' later in move\n'+closed+' outside session · '+(m.length-got-late-missed-closed)+' history or direction blocked\n'+groups.Mix.events.length+' selected-route confirmations in replay');
+  put('dpList',m.map(x=>stamp(x.t)+' · '+fmt(x.change)+' ATR · '+(x.delay==null?x.category:x.delay?'After '+x.delay+' min':'At start')+'\n'+x.why+'\n'+x.live).join('\n\n')||'No qualifying complete window.');
+  put('dpBlock',Object.entries(blocks).sort((a,b)=>b[1]-a[1]).map(([k,v])=>v+' × '+k).join('\n')+'\nChecks can overlap. Missing M5 slots · '+missing);
+  put('dpLog',rows.slice().reverse().map(x=>stamp(x.t)+' · '+x.why+'\n'+x.live+'\n'+x.detail).join('\n\n'));
+  const box=$('dpStats');box.replaceChildren();
+  for(const g of Object.values(groups)){
+   const d=document.createElement('details'),h=document.createElement('summary'),p=document.createElement('p');
+   h.textContent=g.name+' · '+g.events.length+' events';p.textContent=describe(g);d.append(h,p);box.append(d)
+  }
+  const esc=v=>'"'+String(v??'').replaceAll('"','""')+'"';
+  const lines=[['Market','MYT close','Model','Side','Status','Delay min','USD per unit','Cost bps','Observed','Checks']];
+  for(const x of rows)lines.push([sym,stamp(x.t),'Replay',x.side||'',x.why,'','',cost,x.live,x.detail]);
+  for(const g of Object.values(groups))for(const e of g.events)lines.push([sym,stamp(e.t),g.name,e.side,e.state,e.delay,e.net,cost,'','']);
+  for(const x of m)lines.push([sym,stamp(x.t),'Large move',Math.sign(x.change),x.category,x.delay,'',cost,x.live,fmt(x.change)+' ATR']);
+  exportText=lines.map(r=>r.map(esc).join(',')).join('\r\n');
+  put('dpMsg',sym+' · '+feed+' · '+clockMode+' · '+routeMode+'\n'+stamp(rows[0].t)+' – '+stamp(rows.at(-1).t)+' MYT\n'+rows.length+' replayed · '+obs+' with browser records · '+(cost?cost+' bps cost':'Gross · no costs'));
+  $('dpBody').hidden=false
+ }
+ async function runDeep(){
+  if(busy){invalidate();return}
+  invalidate();const task=ticket,tag=signature(),sym=market(),cost=Number($('dpCost').value);
+  if(!Number.isFinite(cost)||cost<0||cost>500||!$('dpCost').value.trim()){put('dpMsg','Enter cost from 0 to 500 bps.');return}
+  const live=liveMode;
+  if(live?latest?.sym!==sym||!running:replaySymbol!==sym){put('dpMsg','Wait for a fresh scan or load an M5 replay for this symbol.');return}
+  const cutoff=live?latest.t:Date.now();
+  const a=clean((live?book:replayData.slice(0,+$('idx').value)).filter(x=>usable(x,cutoff)));
+  const recorded=live?get(sym).map(x=>({...x,o:{...x.o}})):[];
+  if(a.length<28){put('dpMsg','Need at least 28 closed M5 bars, including warm-up.');return}
+  busy=true;put('dpGo','Cancel audit');
+  try{
+   const start=Math.max(21,a.length-(+$('dpSpan').value||288)),warm=Math.max(21,start-72);
+   const end=a.at(-1).t+B,policy={...settings},feed=live?sourceName(sym):'CSV';
+   const src=mtfSource(a,end,live,live?{...cache,goldPrior:[]}:null);
+   const memo={},groups={},blocks=Object.create(null),rows=[],states={},papers={},log=new Map(recorded.map(x=>[x.t,x]));
+   const names={Mix:'Selected routes',A:'A · BBMA',B:'B · Breakout',C:'C · Hourly',D:'D · Reversal watch',E:'E · CISD',F:'F · Tail',G:'G · Expansion',H:'H · Daily recovery',I:'I · Strong reversals',J:'J · Price only',All:'H1 fast · All hours',Session:'H1 fast · Session',Daily:'H1 fast · Session + D1',Fast:'Fast · D1 + M15',Balanced:'Balanced · D1 + H1 + M15'};
+   for(const id in names)groups[id]=group(names[id]);
+   const modes={Mix:routeMode,A:routeMode==='minimum'?'minimum':'original',B:routeMode==='minimum'?'minimum':'multi',C:routeMode==='minimum'?'minimum':'multi',E:'cisd'};
+   const reset=()=>{for(const id in modes)states[id]={mem:{at:0,episodes:[]},pending:null,rearm:false};for(const k in papers)papers[k]=null};
+   reset();
+   let obs=0,gaps=0;
+   const frames=['H1','H2','H4','H6','H8','H12','D1'];
+   for(let i=warm;i<a.length;i++){
+    if((i-warm)%25===0){
+     put('dpMsg','Replaying '+(i-warm)+' / '+(a.length-warm)+' candles…');await pause(1);
+     if(task!==ticket)return;
+     if(tag!==signature()){invalidate();return}
+    }
+    const x=a[i],t=x.t+B,score=i>=start,tail=a.slice(Math.max(0,i-499),i+1);
+    const active=sessionAllowed(parts(t),policy,sym);
+    if(x.t!==a[i-1].t+B){reset();if(i>start)gaps+=(x.t-a[i-1].t)/B-1}
+    const hist=(k,n=22)=>checkedSeries(src.all,k,t,null,memo,n);
+    const sets=tf.map(([name])=>{
+     const closed=hist(name,200),from=mtfPeriod(t,name);
+     return {name,closed,p:closed.at(-1),cur:from<t?intelWindow(src.all,from,t):null}
+    });
+    const q=checkedSetup(tail.slice(-40),sets,src.all,src.m,t,active,true,policy,null,t,memo);
+    const verified=!!q.direction?.d,bias=q.bias,atr=routeAtr(tail);
+    const r=routeCandidates(tail,src.all,t,q,active,true,false,policy,verified,src.m,null,routeMode);
+    const hit=(id,ready,side,delay)=>{
+     if(!score)return;
+     const g=groups[id];if(ready)g.ready++;
+     if(side===1||side===-1)outcome(g,a,i,side,cost,delay)
+    };
+    let mix,eligible=false;
+    for(const id in modes){
+     const z=advance(states[id],r,id,modes[id],x,t,sym);
+     const ids=id==='Mix'?(routeMode==='original'?['A']:enableE(routeMode)?['A','B','C','E']:['A','B','C']):[id];
+     hit(id,active&&bias&&ids.some(k=>r.history[k]?.ok),z.side,z.delay);
+     if(id==='Mix'){mix=z;eligible=!!(active&&bias&&atr>0&&ids.some(k=>r.history[k]?.ok))}
+    }
+    const c=context(tail,t,bias,active,false);
+    for(const id of ['All','Session','Daily','Fast','Balanced']){
+     const prev=papers[id],local=id==='All'||id==='Session'||id==='Daily';
+     const aligned=id!=='Daily'||bias&&routeTrend(c.h)===bias;
+     const z=!aligned?status('D1 conflict'):local?independent(prev,c,id==='All'?'all':'session'):step(prev,c,id==='Balanced');
+     hit(id,aligned&&c.atr>0&&c.m.length>=2&&(id==='All'||active)&&(local||bias)&&(id==='Fast'||c.h.length===4),z.side,z.side&&prev?.p?(t-prev.p.t)/MIN:null);
+     papers[id]=z
+    }
+    if(!score)continue;
+    const dirs=[t===mtfPeriod(t,'H4')?r.D.star:0,t===mtfPeriod(t,'M15')?r.D.sweep:0].filter(Boolean);
+    hit('D',r.D.available,dirs.length&&new Set(dirs).size===1?dirs[0]:0);
+    const fg=researchEvaluate(tail,t,{fresh:true,active,bias,auditBlock:false});
+    for(const k of ['F','G'])hit(k,!fg.blocked,fg.eligible.includes(fg[k])?fg[k].side:0);
+    const prior=sets.find(z=>z.name==='D1').p;
+    const h=hEval(tail,t,prior,q.direction.d,{fresh:true,btc:sym==='BTC/USD',policy,block:false});
+    hit('H',h.open&&prior&&verified,h.hit?.at===t&&h.hit.match?h.hit.side:0);
+    if(t===mtfPeriod(t,'H1')){
+     const bars=Object.fromEntries(frames.map(k=>[k,{a:hist(k)}]));
+     const checks=frames.filter(k=>t===mtfPeriod(t,k)).map(k=>window.dpPattern(k,{end:t,symbol:sym},bars,{end:t,symbol:sym,clock:clockMode,open:q.direction.d?.price}));
+     const sides=new Set(checks.filter(z=>z.score>=80).map(z=>z.side));
+     hit('I',checks.some(z=>!z.label.endsWith('wait')),sides.size===1?[...sides][0]:0)
+    }
+    const j=window.dpPrice(tail,checkedSeries(src.m,'M15',t,null,memo,24));
+    hit('J',!!j,j?.dir);
+    const seen=log.get(t);if(seen)obs++;
+    const stops=[];
+    if(!active)stops.push('Outside session');
+    if(!verified)stops.push('Missing exact D1 open');else if(!bias)stops.push('D1 neutral');
+    if(!(atr>0))stops.push('M5 gap or ATR unavailable');
+    if(score){
+     for(const name of stops)tally(blocks,name);
+     if(active&&bias&&atr>0){
+      for(const id of ['A','B','C','E'])if(!r.history[id].ok)tally(blocks,id+' · history unavailable');
+      if(r.history.A.ok)for(const item of diagnose(q,active,false))tally(blocks,'A · '+item);
+      if(mix.why?.startsWith('Cancelled'))tally(blocks,mix.why);
+      for(const [id,cands] of [['B',r.B],['C',r.C]])if(r.history[id].ok&&routeMode!=='original'){
+       if(!cands.length)tally(blocks,id+' · no candidate');
+       else if(!cands.some(v=>v.allowed))tally(blocks,id+' · alignment or structure');
+       else if(!cands.some(v=>v.ready))tally(blocks,id+' · '+(cands.find(v=>v.allowed&&v.guard)?.guard||'retest or rejection pending'))
+      }
+      if(!mix.why)tally(blocks,eligible?'No selected route armed':'No enabled route history')
+     }
+    }
+    const detail=['A','B','C','E'].map(id=>id+' · '+(!r.history[id].ok?r.history[id].missing.join(', '):id==='A'?diagnose(q,active,false).join(', ')||'Checks passed':id==='B'?r.bReason:id==='C'?r.cReason:r.E.why)).join('\n');
+    rows.push({t,i,atr,active,eligible,side:mix.side,why:mix.why||stops.join(' · ')||'No selected setup',detail,live:seen?'Observed · '+seen.o.why+(seen.o.check?' · '+seen.o.check:'')+(seen.o.source?' · '+seen.o.source:'')+(seen.id!==scope()?' · settings differed':''):live?'No browser record':'CSV only'})
+   }
+   showResult(a,rows,groups,blocks,sym,cost,obs,gaps,feed);
+   finished=tag
+  }catch(e){put('dpMsg','Audit stopped · '+e.message);console.warn(e)}
+  finally{if(task===ticket){busy=false;put('dpGo','Run audit')}}
+ }
+ $('auditJump').onclick=()=>{const panel=$('deep');panel.open=true;panel.scrollIntoView({block:'start'})};
+ $('dpGo').onclick=runDeep;
+ $('dpSave').onclick=()=>{
+  if(!exportText||signature()!==finished){invalidate();return}
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+exportText],{type:'text/csv;charset=utf-8'}));a.download='Signal-audit-'+market().replace('/','')+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+ };
+ for(const k of ['dpCost','dpSpan','symbol','idx','routeMode'])$(k).addEventListener('change',invalidate);
+ setInterval(()=>{if(finished&&finished!==signature())invalidate()},2500);
  function diagnose(q,active,block){
   const failures=[];
   if(!active)failures.push('Outside session');
   if(block)failures.push('Source blocked');
-  if(!q.bias)failures.push('D1 missing or neutral');
+  if(!q.bias)failures.push(q.direction?.d?'D1 neutral':'D1 unavailable');
   if(!active||block||!q.bias){if(!q.coreOK||q.aHistoryMissing?.length)failures.push('Missing history');return failures}
   if(!q.coreOK||q.aHistoryMissing?.length)failures.push('Missing history');
   if(q.hits<2)failures.push('Structure touches');
@@ -4789,6 +5045,8 @@ showPrice=function(a){volPrice(a);volDisplay()};
   const plan=lock||pendingSetup;
   const o=status($('decision').textContent,null,lock?.bias||0,!!plan&&plan.armedAt===t);
   o.route=plan?.routeId||'';o.trigger=!!q.trigger;
+  o.evaluated=!!q.bias;o.source=audit?.label||'';
+  if(lock){o.delay=(t-lock.armedAt)/MIN;o.check=$('vCheck').textContent;o.inZone=o.check==='IN ZONE'&&$('vMain').textContent!=='WAIT'}
   o.note=[$('reason').textContent,q.aHistoryMissing?.join(' · '),...['A','B','C','E'].filter(k=>k==='A'||routeMode!=='original'&&(k!=='E'||enableE(routeMode))).map(k=>k+' '+$('route'+k+'State').textContent+' · '+$('route'+k+'Why').textContent)].filter(Boolean).join(' / ');
   const c=context(data,t,q.direction?.d?q.bias:0,active,audit.block);
   const row={t,id,o,blocks:diagnose(q,active,audit.block),...studies(prev,c,id)};
@@ -4835,10 +5093,10 @@ showPrice=function(a){volPrice(a);volDisplay()};
   put('daLatest',last?'Last observed '+time(last.t)+' MYT · '+last.o.why+'\nBalanced · '+desc(last.b)+'\nFast · '+desc(last.f):'No fresh closes recorded for this day.');
   const counts=new Map();
   for(const r of rows)for(const x of r.blocks)counts.set(x,(counts.get(x)||0)+1);
-  put('daStops','Route A directional triggers · '+rows.filter(r=>r.o.trigger).length+'\n'+[...counts].sort((a,b)=>b[1]-a[1]).map(([x,n])=>x+' · '+n).join('\n'));
+  put('daStops','Route A directional triggers · '+rows.filter(r=>r.o.trigger).length+'\nD1 direction unavailable or flat · '+rows.filter(r=>r.o.evaluated===false).length+'\nOlder records without evaluation flag · '+rows.filter(r=>r.o.evaluated==null).length+'\n'+[...counts].sort((a,b)=>b[1]-a[1]).map(([x,n])=>x+' · '+n).join('\n'));
   put('daLog',rows.slice().reverse().map(lines).join('\n\n')||'No observations.');
   $('daExport').disabled=!rows.length;
-  renderHistory(start,sym,rows,slots);
+  actual();renderHistory(start,sym,rows,slots);
  }
  function reconstruct(a,start,sym){
   const rows=[],opens=new Map();
@@ -4868,8 +5126,8 @@ showPrice=function(a){volPrice(a);volDisplay()};
  };
  $('daExport').onclick=()=>{
   const safe=x=>'"'+String(x??'').replace(/^[=+@-]/,"'$&").replaceAll('"','""')+'"';
-  const rows=shown.map(r=>[lastMarket,new Date(r.t+offset).toISOString().slice(0,16),r.id,r.o.route,r.o.why,r.o.note,r.blocks.join(' / '),desc(r.b),desc(r.f)]);
-  const csv=['Market,MYT,Settings,Route,Original,Detail,Route A blockers,Balanced paper,Fast paper',...rows.map(row=>row.map(safe).join(','))].join('\r\n');
+  const rows=shown.map(r=>[lastMarket,new Date(r.t+offset).toISOString().slice(0,16),r.id,r.o.route,r.o.why,r.o.note,r.blocks.join(' / '),desc(r.b),desc(r.f),r.o.source,r.o.delay,r.o.check,r.o.inZone,r.o.evaluated]);
+  const csv=['Market,MYT,Settings,Route,Original,Detail,Route A blockers,Balanced paper,Fast paper,Source check,Setup delay minutes,Last zone check,Zone seen,D1 directional',...rows.map(row=>row.map(safe).join(','))].join('\r\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF'+csv],{type:'text/csv;charset=utf-8'}));a.download='BBMA-'+lastMarket.replace('/','')+'-'+new Date(lastDay+offset).toISOString().slice(0,10)+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000);
  };
  $('daToday').onclick=()=>{back=0;draw()};$('daYesterday').onclick=()=>{back=1;draw()};
@@ -5051,15 +5309,8 @@ showPrice=function(a){volPrice(a);volDisplay()};
   if(live)notify(events,now);
   logDraw()
  }
- function capture(a,m,end,q,fresh){
-  snapshot=null;
-  if(fresh){
-   const d=q.direction,side=v=>v>0?'Bullish':v<0?'Bearish':'Flat';
-   let ctx=line('D1 / W1',(d?.d?side(q.bias):'Unknown')+' / '+(d?.w?side(d.weekly):'Unknown'));
-   for(const k of ['H1','H4']){
-    const b=mtfState?.end===end&&mtfState?.frames[k]?.last;
-    ctx+=line(k+' prior low / high',b?n(b.l)+' / '+n(b.h):'Unavailable')
-   }
+ window.dpPrice=function(a,m){
+  const end=a.at(-1).t+5*M;
    let p=priceCheck(a,m);
    const prior=priceCheck(a.slice(0,-1),m);
    if(p&&prior?.title==='4 · M5 breakout'){
@@ -5071,6 +5322,18 @@ showPrice=function(a){volPrice(a);volDisplay()};
       status:failed?'Failed':'Retest held',sweep:'Review prior breakout'}
     }
    }
+  return p
+ };
+ function capture(a,m,end,q,fresh){
+  snapshot=null;
+  if(fresh){
+   const d=q.direction,side=v=>v>0?'Bullish':v<0?'Bearish':'Flat';
+   let ctx=line('D1 / W1',(d?.d?side(q.bias):'Unknown')+' / '+(d?.w?side(d.weekly):'Unknown'));
+   for(const k of ['H1','H4']){
+    const b=mtfState?.end===end&&mtfState?.frames[k]?.last;
+    ctx+=line(k+' prior low / high',b?n(b.l)+' / '+n(b.h):'Unavailable')
+   }
+   const p=window.dpPrice(a,m);
    snapshot={market:sym(),gen:generation,end,ctx,p};
    if(liveMode&&running)journal(a)
   }
