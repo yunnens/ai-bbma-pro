@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#101722">
-<title>AI BBMA PRO V2.8.0 · Signal audit</title>
+<title>AI BBMA PRO V2.8.1 · Signal audit</title>
 <style>
 :root{color-scheme:dark;--bg:#0b111a;--panel:#131d2a;--line:#273548;--text:#eaf1fa;--muted:#99adc3;--mint:#55d6b7;--red:#ff8990;--amber:#f5c66f;--blue:#81acff}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:14px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}button,input,select{font:inherit}button{cursor:pointer}button:disabled{opacity:.5;cursor:default}button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--mint);outline-offset:3px}a{color:var(--mint)}.shell{max-width:1080px;margin:auto;padding:20px 15px max(28px,env(safe-area-inset-bottom))}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:18px}.brand{display:flex;align-items:center;gap:10px}.mark{display:grid;place-items:center;height:40px;width:40px;border-radius:11px;background:#123a38;color:var(--mint);font-weight:900;font-size:15px;border:1px solid #28625a}.title{font-size:19px;font-weight:750;letter-spacing:-.5px;line-height:1.15}.sub{font-size:11px;color:var(--muted);margin-top:4px}.version{font-size:11px;border:1px solid var(--line);border-radius:7px;padding:5px 8px;color:var(--muted);white-space:nowrap}.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:12px;overflow:hidden}.market{padding:14px}.marketrow{display:flex;align-items:center;justify-content:space-between;gap:10px}.symbol{font-size:16px;font-weight:750}.symbol small{display:block;color:var(--muted);font-size:11px;font-weight:500}.price{font-size:29px;font-weight:750;letter-spacing:-.9px;line-height:1.15;text-align:right}.label{font-size:11px;color:var(--muted);font-weight:600}.market-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:7px;margin:14px 0 10px}button,select,input[type=number],input[type=file]{border:1px solid #3a4b60;background:#1b293b;color:var(--text);border-radius:8px;padding:10px;min-height:42px;max-width:100%}button.primary{background:var(--mint);color:#092b26;font-weight:750;border-color:var(--mint)}button.secondary{color:var(--muted);font-weight:650}.statusline{display:flex;align-items:flex-start;gap:8px;font-size:12px;color:var(--muted);overflow-wrap:anywhere}.dot{width:8px;height:8px;background:var(--amber);border-radius:50%;flex:none;margin-top:5px}.dot.green{background:var(--mint)}.dot.red{background:var(--red)}.dot.gray{background:#728398}.grid{display:grid;gap:12px;grid-template-columns:1fr}.grid .panel{margin:0}.hero{position:relative;border-top:3px solid var(--amber)}.hero[data-tone=green]{border-top-color:var(--mint)}.hero[data-tone=red]{border-top-color:var(--red)}.herohead{display:flex;justify-content:space-between;align-items:center;gap:8px}.pill{display:inline-flex;align-items:center;padding:4px 8px;border-radius:6px;font-size:11px;font-weight:700;background:#233043;color:var(--muted);white-space:nowrap}.pill.green{color:var(--mint);background:#133b36}.pill.red{color:var(--red);background:#3e252f}.pill.amber{color:var(--amber);background:#383020}.decision{font-size:24px;line-height:1.15;letter-spacing:-.6px;margin:10px 0 8px;font-weight:800;color:var(--amber);overflow-wrap:anywhere}.green{color:var(--mint)}.red{color:var(--red)}.amber{color:var(--amber)}.reason{font-size:13px;color:#c6d2e0;min-height:18px;margin:0 0 14px}.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.metric{border:1px solid var(--line);border-radius:9px;background:#101927;padding:9px 8px;min-width:0}.metric .value{font-weight:750;font-size:15px;margin-top:4px;overflow-wrap:anywhere}.sectionhead{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 12px}.sectionhead h2{font-size:15px;letter-spacing:-.2px;margin:0}.sectionhead .muted{font-size:11px;color:var(--muted)}.planzone{border-radius:10px;background:#101927;border:1px solid var(--line);padding:12px;margin-bottom:10px}.zoneval{font-size:20px;letter-spacing:-.4px;font-weight:750;margin:3px 0 0;overflow-wrap:anywhere}.planwatch{font-size:12px;color:var(--muted);margin-top:6px}.levels{display:grid;grid-template-columns:1fr 1fr;gap:8px}.level{border:1px solid var(--line);border-radius:9px;padding:10px;min-width:0}.level strong{display:block;font-size:17px;letter-spacing:-.25px;margin-top:3px;overflow-wrap:anywhere}.level.entry{border-color:#3b806f;background:#142d2b}.note{font-size:11px;color:var(--muted);margin:10px 0 0;line-height:1.5}.checks{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:8px}.checks li{display:flex;align-items:center;gap:7px;font-size:12px;border-bottom:1px solid #233143;padding:7px 0;min-width:0;color:#d7e2ed}.ico{width:17px;height:17px;flex:none;display:grid;place-items:center;border-radius:50%;font-size:11px;font-weight:800;background:#343027;color:var(--amber)}.ico.ok{background:#153b35;color:var(--mint)}.progress{height:5px;overflow:hidden;border-radius:5px;background:#29384a;margin-bottom:10px}.progress span{display:block;height:100%;background:var(--mint);width:0;transition:width .25s}.table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12px}.table th{font-size:10px;color:var(--muted);font-weight:650;text-align:left;padding:8px 3px;line-height:1.3}.table td{padding:10px 3px;border-top:1px solid var(--line);white-space:nowrap;letter-spacing:-.2px}.table th:nth-child(1){width:13%}.table th:nth-child(2){width:18%}.table th:nth-child(3),.table th:nth-child(4){width:24%}.table th:nth-child(5){width:21%;text-align:right}.table td:last-child{text-align:right}.tag{font-size:10px;font-weight:750;display:inline-block;padding:3px 6px;border-radius:5px;color:var(--muted);background:#243143}.tag.yes{color:var(--mint);background:#173935}.tag.no{color:var(--amber);background:#383020}.chartwrap{height:120px;border-radius:9px;background:#101927;overflow:hidden;position:relative}.chartwrap canvas{width:100%;height:100%;display:block}.emptychart{position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:12px;pointer-events:none}.volstats{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:9px}.volstats>div{background:#101927;border-radius:8px;padding:9px}.volstats strong{display:block;font-size:17px;margin-top:3px}details.panel{padding:0}details summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:15px 16px;cursor:pointer;font-size:14px;font-weight:700}details summary::-webkit-details-marker{display:none}details summary::after{content:'+';font-size:19px;color:var(--muted);line-height:1}details[open] summary::after{content:'−'}details[open] summary{border-bottom:1px solid var(--line)}.detailbody{padding:14px 16px}.detailbody p{margin:0 0 10px;font-size:12px;color:#bdcbd9}.detailbody table{border-collapse:collapse;width:100%;font-size:11px}.detailbody td,.detailbody th{text-align:left;border-bottom:1px solid var(--line);padding:8px 2px;overflow-wrap:anywhere}.detailbody th{color:var(--muted)}.replayrow{display:flex;gap:8px;align-items:center;margin-top:10px}.replayrow input{width:100px}.footer{text-align:center;font-size:11px;color:var(--muted);margin-top:18px}.stack{margin-top:12px}.hidden{display:none!important}
@@ -407,11 +407,11 @@
 .labBox{padding:13px;background:#101a29;border:1px solid #354963;border-radius:12px}
 #labPanel select,#labPanel button{width:100%;max-width:100%;margin:5px 0;font-size:16px}
 #labResults summary{font-size:14px;flex-wrap:wrap;gap:5px;padding:13px 2px}#labResults summary span{font-variant-numeric:tabular-nums;margin-left:auto}
-#labResults details{border-bottom:1px solid #334258;min-width:0}#labZones{max-height:235px;overflow:auto}#labRun{background:#75dec2;color:#071924}
+#six281{margin:14px 0}#labRank button[data-choice]{display:grid;gap:4px;text-align:left;padding:12px;background:#182536;border:1px solid #34495d;line-height:1.45;white-space:normal;height:auto}#labRank button span{font-size:14px}#labRank small{font-size:13px}#labRank strong{font-size:19px;font-variant-numeric:tabular-nums}#labPanel input[type=number]{width:100%;min-width:0;font-size:16px}#labResults details{border-bottom:1px solid #334258;min-width:0}#labZones{max-height:235px;overflow:auto}#labRun{background:#75dec2;color:#071924}
 </style></head>
 <body>
 <main class="shell" id="fastTop">
-<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><button type="button" aria-controls="deep" id="auditJump" style="display:block;background:transparent;border:0;color:#79e4cf;font-size:12px;padding:5px 0;min-height:30px;text-align:left;font-weight:650">V2.8.0 · Signal Audit ↗</button></div></div><div id="quickControls"><button id="fastSettings" type="button">Settings</button></div></header>
+<header class="top"><div class="brand"><span class="mark" aria-hidden="true">BB</span><div><div class="title">AI BBMA PRO</div><button type="button" aria-controls="deep" id="auditJump" style="display:block;background:transparent;border:0;color:#79e4cf;font-size:12px;padding:5px 0;min-height:30px;text-align:left;font-weight:650">V2.8.1 · Signal Audit ↗</button></div></div><div id="quickControls"><button id="fastSettings" type="button">Settings</button></div></header>
 <section class="panel market" aria-label="Market controls">
 <div class="marketrow"><div class="symbol" id="marketName">XAU/USD<small id="provider">Biquote · closed M5</small></div><div><div class="price" id="price">—</div><div class="label" style="text-align:right" id="priceTime">Last completed candle</div></div></div>
 <p id="liveQuote" class="note" style="margin:6px 0 8px">Live quote: awaiting provider.</p><div class="market-actions"><select id="symbol" aria-label="Market"><option>XAU/USD</option><option>BTC/USD</option></select><button class="primary" id="start">Start</button><button class="secondary" id="stop">Stop</button></div>
@@ -530,14 +530,31 @@
 <div class="labBox"><div class="label">Latest live scan · paper only</div><strong id="labCurrent">WAIT</strong>
 <small id="labAt"></small><p id="labPath"></p><p id="labFlow"></p>
 <details><summary>M15 order blocks &amp; gaps</summary><p id="labZones"></p></details></div>
-<h3>Compare with J</h3>
+<h3>Compare J–N · Six holding times</h3>
 <div class="labGrid"><label>Data<select id="labMode"><option value="live">Forward</option><option value="replay">Audit replay</option></select></label>
-<label>Hold<select id="labHold"><option>5</option><option>15</option><option selected>30</option><option>60</option></select></label>
+<label>History · min<select id="labHold"><option>5</option><option>15</option><option selected>30</option><option>60</option><option>120</option><option>240</option></select></label>
 <label>Session<select id="labSession"><option>All</option><option>Tokyo</option><option>London</option><option>New York</option></select></label>
 <label>Direction<select id="labSide"><option value="0">Both</option><option value="1">BUY</option><option value="-1">SELL</option></select></label></div>
 <label><input type="checkbox" id="labMatch" style="width:auto"> Only closes with recorded BTC delta</label>
-<button type="button" id="labRun">Run audit with settings below</button>
+<div class="labGrid"><label>Replay M5 bars<select id="labSpan"><option>288</option><option>576</option><option>1440</option><option>3000</option></select></label>
+<label>Round trip · bps<input type="number" id="labCost" inputmode="decimal" min="0" max="500" step="any"></label>
+<label>Extra spread · USD<input type="number" id="labSpread" inputmode="decimal" min="0" step="any"></label></div>
+<button type="button" id="labRun">Run all six holds</button>
 <p id="labInfo" class="note"></p>
+<div class="labBox" id="six281">
+<div class="label">Holding time comparison</div>
+<h3>5 · 15 · 30 · 60 · 120 · 240 min</h3>
+<div class="labGrid">
+<label>Rank by<select id="labSort"><option value="net">Net USD</option><option value="rate">Win rate</option><option value="dd">Lowest drawdown</option><option value="pf">Profit factor</option><option value="count">Trade count</option><option value="avg">USD per trade</option></select></label>
+<label>Min. trades<select id="labMin"><option>1</option><option>5</option><option selected>10</option><option>30</option><option>50</option><option>100</option></select></label></div>
+<label>Strategy<select id="labModel"></select></label>
+<label><input id="labSame" type="checkbox" style="width:auto"> Same entries across all six holds</label>
+<p class="note" id="labMethod"></p>
+<div id="labRank"></div>
+<button type="button" disabled id="labSave">Save all six holds CSV</button>
+<small>Paper results per unit. Zero costs show gross results. Under 30 trades is flagged as a small sample. Drawdown uses closed results. PF is gains divided by absolute losses, unavailable without losses. Compare rows separately.</small>
+</div>
+<h3 id="labDetail">Signal history</h3>
 <div class="label">Model · Measured · Win rate · Net USD</div>
 <div id="labResults"></div>
 <button id="labExport" type="button" disabled>Save comparison CSV</button>
@@ -905,7 +922,7 @@ Sweep and M5 distance need verified daily data.</div><p id="hTime"></p><div id="
 <p><b>V2.0.5 experimental multi-route:</b> A retains the original BBMA setup logic with the new D1 direction. B requires a completed M15/M30 breakout of the prior 8-candle range (compact range or smaller bodies versus older candles), then a later M5 zone retest/rejection. C uses the current H1 open, a one-M5-ATR band on the preferred side, completed same-hour M15 direction and M5 rejection. Both require H4/H1 completed 4-candle directional structure, exact local coverage and the current D1 open bias. Both apply ATR distance/false-break guards even in Classic mode. D detects a closed H4 star proxy or M15 sweep/reclaim; FVG and last opposing candle body (OB proxy) are diagnostic references only. These measurable proxies are not validated predictive patterns. No volume feed or institutional-order claims. Multi-mode prioritizes A then B then C, preserves a locked route, deduplicates B/C episodes and waits 15 minutes after a confirmation before any new route. No automatic orders. Original-only mode restores original A rule behavior.</p><p>Current D1 opening price sets direction (V2.2.0); previous W1 is historical reference only. D1/H12/H8/H4 previous candle body or tail zones: at least two touches and H4 BBMA overlap. H1 narrows the area; M15 reversal and M5 momentum, reversal or base retest provide conditional timing. NY weekday window: 10:30–16:00 by default; broader optional modes are available in Intel settings.</p><p>BB20 (2 deviations), LWMA5/10, EMA50+5 and EMA200 (when available). M5 classic strong-body threshold ≥2× preceding 20-candle mean (Adaptive can change it); sudden volatility ≥3×. Pattern labels are simplified candidates. V1.8 adds M5 market-phase, compression, adaptive threshold and directional false-breakout analysis, plus a frozen ATR extension guard. Quality is a diagnostic count, not a probability.</p><p>Full H1/M15/M5 readiness locks the M5 high (buy) or low (sell). A later completed M5 must close beyond it within three consecutive candles in Classic/Strict, or six in Balanced, while direction, structure, M15 readiness, session and data remain valid. Invalidation or missed candles cancels the setup. Replay has no live alert.</p><p>V2.0.4 shows a local-clock countdown to the configured NY session open or close in MYT, including DST and weekends. The timer is display-only and never approves an entry or bypasses a data/session gate.</p><p>V2.0.3 adds separate multi-timeframe monitoring (MN1 through M1), advisory early-watch sensitivity, range and candle diagnostics. The original M5 setup, source gates, and session remain unchanged. New modes do not change original confirmations. Insufficient data stays unavailable.</p><p>V2.0.2 adds H1 to Dynamic tail detection, including previous and current candle comparison and live preview from the same provider. H1 tail monitoring does not change the entry checklist or strategy.</p><p>V2.0.1 automatically validates the previous provider W1 and renews the reference at the Sunday boundary. In automatic mode older matching-calendar MT5 references expire without blocking new signals. Optional current HFM comparison and strict mode remain available. Since V2.2.0, a previous W1 source or manual conflict blocks only in optional strict mode. No HFM feed is connected; no prices are substituted.</p><p>V1.9.9 compares W1 and current H84 OHLC at the same timestamp before they share a display snapshot and chart scale. After hour 84 H84 is fixed, and differences are expected. Any display conflict is reported, not overwritten, without changing signal rules.</p><p>V1.9.7 counts W1 from Sunday 00:00 through Saturday in the selected candle clock. W0.5 is only the first 84 elapsed hours of that W1; the candle does not restart midweek. Three consecutive weekly first-H84 candles are compared for structure. After the lock, newer candles are monitored against the fixed range. Live previews do not change confirmation rules.</p><p>V1.9.4 Dynamic tail detection compares each prior high/low and body edge with the observed developing candle. It uses the same candle boundaries and source as the existing popup. Tail/recovery states are advisory only and do not enter historical signal comparisons or alter the original rules.</p><p>Unvalidated rule-based signals, not profit probabilities. No automatic orders or guaranteed fills. Illustrative SL/TP omit spread and slippage.</p></div></details>
 </div>
 </details>
-<a href="#fastTop" id="fastReturn">↑ Back to decision</a><footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.8.0 · Signal Audit</footer>
+<a href="#fastTop" id="fastReturn">↑ Back to decision</a><footer class="footer">Closed-candle signals · Sunday W1 · H84 intelligence · Auto W1 · Multi-route · V2.8.1 · Signal Audit</footer>
 </main>
 <div id="frameOverlay" class="frameOverlay hidden">
 <section id="frameViewer" class="frameViewer" role="dialog" aria-modal="true" aria-labelledby="viewerHeading">
@@ -5449,7 +5466,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
   const key='bbma280/'+market()+'/'+clockMode;
   if(storeKey!==key){
    storeKey=key;current=null;lastLive='';saved=true;
-   try{const a=JSON.parse(read(key,'[]'));archive=Array.isArray(a)?a.filter(r=>Number.isSafeInteger(r?.t)&&r.signals&&Array.isArray(r.bars)):[]}catch{archive=[]}
+   try{const raw=JSON.parse(read(key,'[]')),a=Array.isArray(raw)?raw:raw.rows.map(r=>({...r,bars:r.bars.map(i=>raw.pool[i])}));archive=Array.isArray(a)?a.filter(r=>Number.isSafeInteger(r?.t)&&r.signals&&Array.isArray(r.bars)):[]}catch{archive=[]}
   }
   return archive
  }
@@ -5485,7 +5502,7 @@ showPrice=function(a){volPrice(a);volDisplay()};
   const flow=x&&['o','h','l','c'].every(k=>x[k]===a[i][k])?stored.flow:null;
   const z=evaluate(tail,t,hist,daily,j,flow);
   if(!report.checked)report.first=t;report.checked++;if(flow)report.flow++;
-  if(Object.keys(z.signals).length)report.rows.push(row(t,t,z,j,a.slice(Math.max(0,i-5),i+13),report.end))
+  if(Object.keys(z.signals).length)report.rows.push(row(t,t,z,j,a.slice(Math.max(0,i-5),i+49),report.end))
  }
  function observe(s,a,q,now,flow){
   if(!running||!liveMode||s.block||s.gen!==generation||s.market!==market()||s.watchClock!==clockMode||now<s.end||now>=s.end+B||!hValid(a.slice(-2),s.end,B)){current=null;paintLive();return}
@@ -5498,14 +5515,14 @@ showPrice=function(a){volPrice(a);volDisplay()};
   const z=evaluate(a,t,hist,q.bias,s.mix,flow||old?.t===t&&old.flow||null);
   current={...z,t,gen:generation,price:a.at(-1).c};
   for(let i=list.length-1;i>=0;i--){
-   const r=list[i];if(r.end>=r.entry+12*B)break;
-   const fresh=a.slice(intelFirstIndex(a,r.t)).filter(b=>b.t<r.entry+12*B&&b.t+B<=t&&valid(b));
+   const r=list[i];if(r.end>=r.entry+48*B)break;
+   const fresh=a.slice(intelFirstIndex(a,r.t)).filter(b=>b.t<r.entry+48*B&&b.t+B<=t&&valid(b));
    r.bars=Array.from(new Map([...fresh.map(slim265),...r.bars].map(b=>[b.t,b])).values()).sort((u,v)=>u.t-v.t);r.end=t
   }
   const r=row(t,t+B,z,s.mix,a.slice(-6).map(slim265),t);
   if(old?.t===t){if(flow&&!old.flow){old.flow=flow;for(const k of ['L','N1','N3','N4','N6'])if(r.signals[k])old.signals[k]=r.signals[k]}}
   else list.push(r);
-  list.splice(0,Math.max(0,list.length-400));saved=write(storeKey,JSON.stringify(list));paintLive();if(mode==='live')render()
+  list.splice(0,Math.max(0,list.length-400));saved=write(storeKey,compact(list));paintLive();if(mode==='live')render()
  }
  function paintLive(){
   book();
@@ -5520,19 +5537,81 @@ showPrice=function(a){volPrice(a);volDisplay()};
   put('labFlow',ok&&Number.isFinite(z.proxy)?'Trade delta '+(z.flow?signed(z.flow.net)+' BTC · '+z.delta:'unavailable')+'\nPrice estimate '+signed(100*z.proxy)+' / 100 · '+z.estimate:'');
   put('labZones',ok?z.zones.map(v=>v.labels.join('/')+' · '+(v.d>0?'Demand':'Supply')+' '+fmt(v.lo)+'–'+fmt(v.hi)+' · '+v.state+' · '+stamp(v.from)).join('\n')||'No confirmed departure · forming or missing history':'Await live data')
  }
+ const holds=[5,15,30,60,120,240];
+ let summaryRows=[],expanded=false;
+ const modelSelect=byId('Model');
+ modelSelect.innerHTML='<option value="">All strategies</option>'+Object.entries(models).map(([k,v])=>'<option value="'+k+'">'+v+'</option>').join('');
+ function compact(list){
+  const pool=[],keys=new Map();
+  const rows=list.map(r=>({...r,bars:r.bars.map(b=>{
+   const key=JSON.stringify(b);
+   if(!keys.has(key))keys.set(key,pool.push(b)-1);
+   return keys.get(key)
+  })}));
+  return JSON.stringify({rows,pool})
+ }
+ function compare(data,fees,extra,session,side,matched,coverage){
+  const same=byId('Same').checked, results=[],detail={};
+  for(const k of Object.keys(models)){
+   const missing=!coverage&&(matched||['L','N1','N3','N4','N6'].includes(k));
+   const calc=(list,m)=>stats(list,k,m/5,fees,extra,session,side,matched);
+   const full=same?calc(data,240):null;
+   const list=same?full.rows.filter(e=>Number.isFinite(e.net)).map(e=>e.r):data;
+   for(const m of holds){
+    const g=calc(list,m),count=g.count,net=g.net;
+    if(m===Number(byId('Hold').value||30))detail[k]=g;
+    results.push({k,m,missing,count,net,dd:g.dd,wins:g.wins,losses:g.losses,rate:count?100*g.wins/count:null,avg:count?net/count:null,pf:g.negative?g.positive/g.negative:null,skip:(full||g).skip,pending:(full||g).pending})
+   }
+  }
+  return {results,detail}
+ }
+ function rank(){
+  const key=byId('Sort').value||'net',min=Number(byId('Min').value||10),model=modelSelect.value;
+  const rows=summaryRows.filter(x=>!model||x.k===model);
+  const valid=x=>x.count>=min&&Number.isFinite(x[key]);
+  const sorted=rows.filter(valid).sort((a,b)=>(key==='dd'?-1:1)*(b[key]-a[key])||b.count-a.count||b.net-a.net||a.m-b.m);
+  const view=model?[...sorted,...rows.filter(x=>!valid(x))]:expanded?sorted:sorted.slice(0,6);
+  put('labMethod',(byId('Same').checked?'Each strategy uses only complete, non-overlapping 240 min entries for every exit.':'Each hold skips its own overlaps. Trade counts can differ.')+' Tap a result for history. Select one strategy to see all six holds.');
+  byId('Rank').innerHTML='<p>'+sorted.length+' ranked · '+min+'+ trades required'+(sorted.length?'':' · Try a longer replay or lower the minimum.')+'</p>'+view.map((x,i)=>{
+   const value=x.missing?'No delta':!x.count?'No result':signed(x.net)+' USD';
+   return '<button type="button" data-choice="'+x.k+'" data-minutes="'+x.m+'"><span>'+(valid(x)?'#'+(i+1)+' · ':'')+models[x.k]+' · '+x.m+'m</span><strong class="'+(x.net>0?'green':x.net<0?'red':'')+'">'+value+'</strong><small>'+x.count+(x.count===1?' trade':' trades')+(x.count?' · '+fmt(x.rate)+'% wins · PF '+(x.pf===null?'—':fmt(x.pf))+'<br>Drawdown '+fmt(x.dd)+' · Avg '+signed(x.avg)+(x.count<30?' · Small sample':''):'')+(!valid(x)?' · Unranked':'')+'</small></button>'
+  }).join('')+(!model&&sorted.length>6?'<button type="button" data-more="1">'+(expanded?'Show top six':'Show all '+sorted.length)+'</button>':'')
+ }
+ byId('Rank').onclick=e=>{
+  const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.more){expanded=!expanded;rank();return}
+  byId('Hold').value=b.dataset.minutes;render();
+  const row=byId('Results').querySelector('[data-model="'+b.dataset.choice+'"]');
+  if(row){row.open=true;row.scrollIntoView({block:'center'})}
+ };
+ for(const id of ['Min','Model','Sort'])byId(id).onchange=()=>{expanded=false;if(summaryRows.length)rank()};
+ for(const id of ['Span','Cost','Spread']){
+  const target=$('dp'+id),input=byId(id);
+  input.value=target.value;
+  target.addEventListener('change',()=>input.value=target.value);
+  input.onchange=()=>{target.value=input.value;target.dispatchEvent(new Event('change'))}
+ }
  function render(){
   const list=book(),live=mode==='live',data=live?list:replay?.sym===market()&&replay.clock===clockMode?replay.rows:null;
   const n=Number(byId('Hold').value||30)/5,fees=cost(),extra=spread(),matched=!!byId('Match').checked;
   const session=byId('Session').value||'All',side=Number(byId('Side').value||0);
   const open=new Set(Array.from(byId('Results').querySelectorAll?.('details[open]')||[]).map(x=>x.dataset.model));
-  byId('Results').innerHTML='';events=[];exportRows=[];byId('Export').disabled=true;
+  byId('Results').innerHTML='';summaryRows=[];byId('Save').disabled=true;byId('Rank').innerHTML='';put('labMethod','');events=[];exportRows=[];byId('Export').disabled=true;
   if(!data){put('labInfo','Run the signal performance audit for this market.');return}
   if(!Number.isFinite(fees+extra)||fees<0||fees>500||extra<0){put('labInfo','Correct the audit costs before comparing.');return}
   const count=live?list.length:replay.checked,coverage=live?list.filter(r=>r.flow).length:replay.flow;
   put('labInfo',market()+' · '+(live?'Forward · '+(saved?'local':'temporary'):'Replay')+' · '+count+' scans · '+coverage+' with delta\n'+fees+' bps + '+extra+' USD spread · '+n*5+' min · USD per unit'+(data.length?'\n'+stamp(live?data[0].t:replay.first)+' – '+stamp(live?data.at(-1).t:replay.end)+' MYT':'')+(matched?' · Delta coverage only':''));
   
+  const batch=compare(data,fees,extra,session,side,matched,coverage);
+  summaryRows=batch.results;
+  put('labDetail','Signal history · '+n*5+' min'+(byId('Same').checked?' · Same entries':''));
+  rank();
+  const first=live?data[0]?.t:replay.first,last=live?data.at(-1)?.t:replay.end;
+  byId('Save').disabled=!count;
+  const settings=[market(),mode,first?stamp(first):'',last?stamp(last):'',count,coverage,session,side,matched,!!byId('Same').checked,fees,extra];
+  byId('Save').onclick=()=>download([['Market','Source','From MYT','To MYT','Scans','Delta scans','Session','Side','Delta only','Same entries','Bps','Spread','Model','Minutes','Status','Trades','Wins','Losses','Win %','Net USD per unit','Average','Profit factor','Max drawdown','Overlaps','Missing or pending'],...batch.results.map(x=>[...settings,models[x.k],x.m,x.missing?'No delta':!x.count?'No result':x.count<30?'Small sample':'Measured',x.count,x.wins,x.losses,x.rate,x.count?x.net:null,x.avg,x.pf,x.count?x.dd:null,x.skip,x.pending])],'six-holds');
   byId('Results').innerHTML=Object.entries(models).map(([k,name])=>{
-   const g=stats(data,k,n,fees,extra,session,side,matched),c=g.count,missing=(!coverage&&['L','N1','N3','N4','N6'].includes(k))||(matched&&!coverage);
+   const g=batch.detail[k],c=g.count,missing=(!coverage&&['L','N1','N3','N4','N6'].includes(k))||(matched&&!coverage);
    const pct=c?fmt(100*g.wins/c)+'%':'—',net=c?signed(g.net):'—',tone=!c||!g.net?'':g.net>0?'green':'red';
    const summary='<summary><b>'+name+'</b><span class="'+tone+'">'+(missing?'No delta':c+' · '+pct+' · '+net)+'</span></summary>';
    const text=missing?'Needs recorded BTC trade flow.':g.rows.length+' signals · '+g.skip+' overlaps · '+g.pending+' pending or missing'+(c?'\n'+g.wins+' wins · '+g.losses+' losses · '+(c-g.wins-g.losses)+' flat\nGains '+signed(g.positive)+' · Losses '+signed(-g.negative)+'\nProfit factor '+(g.negative?fmt(g.positive/g.negative):'—')+' · Max drawdown '+fmt(g.dd)+(c<30?'\nSmall sample':''):'');
@@ -5554,15 +5633,18 @@ showPrice=function(a){volPrice(a);volDisplay()};
  };
  byId('Export').onclick=()=>{
   const rows=[['Market','Source','Model','Signal MYT','Side','Prior M5 open','Entry MYT','Minutes','Status','Entry','Exit','Gross','Net','MFE','MAE','Bps','Spread','Sessions','Zones','BTC delta','Price estimate'],...exportRows];
-  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));link.download='BBMA-'+mode+'-280.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+  download(rows,'history')
  };
- for(const id of ['Mode','Hold','Session','Side','Match'])byId(id).onchange=()=>{mode=byId('Mode').value||'live';render()};
+ function download(rows,kind){
+  const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([rows.map(r=>r.map(x=>'"'+String(x??'').replaceAll('"','""')+'"').join(',')).join('\r\n')],{type:'text/csv'}));link.download='BBMA-'+mode+'-'+kind+'-281.csv';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),30000)
+ };
+ for(const id of ['Mode','Hold','Session','Side','Match','Same'])byId(id).onchange=()=>{mode=byId('Mode').value||'live';render()};
  for(const id of ['symbol','brokerClock','dpSpread','dpCost'])$(id).addEventListener('change',()=>{paintLive();render()});
  byId('Run').onclick=async()=>{
   if(busy)return;
   byId('Run').disabled=true;put('labRun','Running audit…');
   try{await runDeep();if(!replay)put('labInfo',$('dpMsg').textContent)}
-  finally{byId('Run').disabled=false;put('labRun','Run audit with settings below')}
+  finally{byId('Run').disabled=false;put('labRun','Run all six holds')}
  };
  byId('Panel').addEventListener('toggle',()=>{if(byId('Panel').open){paintLive();render()}});
  setInterval(paintLive,2000);
